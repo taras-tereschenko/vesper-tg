@@ -1,5 +1,57 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center">
+  <img src="assets/icon.svg" width="64" height="64" alt="Vesper for Telegram">
+</p>
 
-# vesper-tg
+<h1 align="center">Vesper for Telegram</h1>
 
-Created in [T3 Code](https://t3.codes).
+<p align="center">
+  Peppermint and orange flavored dark theme for <a href="https://macos.telegram.org/">Telegram for macOS</a> and Telegram for iOS, inspired by <a href="https://github.com/raunofreiberg/vesper">Rauno Freiberg's Vesper</a>.
+</p>
+
+<p align="center">
+  <a href="https://t.me/addtheme/tg_vesper_macos"><strong>Install for macOS →</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://t.me/addtheme/tg_vesper"><strong>Install for iOS →</strong></a>
+</p>
+
+<p align="center">
+  <img src="assets/preview.svg" alt="Vesper for Telegram preview" width="880">
+</p>
+
+## Installation
+
+### Telegram for macOS
+
+- **One-click install (recommended):** Open [t.me/addtheme/tg_vesper_macos](https://t.me/addtheme/tg_vesper_macos) in Telegram for macOS and click **Apply**.
+- **From file:** Download [`vesper.palette`](./vesper.palette), then open **Settings → Appearance → `...` → Create New Theme → Edit → Update from file** and load `vesper.palette`. *(Note: Telegram macOS's local Edit Theme saver strips outgoing bubble colors on cloud sync — use the one-click link above for intact peppermint outgoing bubbles.)*
+
+### Telegram for iOS
+
+- **One-click install (recommended):** Open [t.me/addtheme/tg_vesper](https://t.me/addtheme/tg_vesper) in Telegram for iOS and tap **Apply**.
+- **From file:** Send [`vesper.tgios-theme`](./vesper.tgios-theme) to **Saved Messages** (or AirDrop it), tap the file, and tap **Apply**.
+
+## Color Palette
+
+All core UI tokens are taken from the original [`Vesper-dark-color-theme.json`](https://github.com/raunofreiberg/vesper/blob/main/themes/Vesper-dark-color-theme.json):
+
+| Role | Hex | Original Vesper Token |
+| --- | --- | --- |
+| Primary Canvas | `#101010` | `editor.background`, `sideBar.background` |
+| Settings Backdrop | `#0B0B0B` | Outer dark surface behind Settings cards |
+| Sidebar & Cards | `#141414` | Deep matte charcoal panels & Liquid Glass |
+| Incoming Bubbles | `#191919` | `input.background` (`#242424` hairline border) |
+| Outgoing Bubbles (macOS) | `#172622 → #13201D` | `diffEditor.insertedLineBackground` (`#99FFE415` tint) |
+| Outgoing Bubbles (iOS) | `#99FFE4` | Signature peppermint with `#000000` text |
+| Primary Accent (Orange) | `#FFC799` | `button.background`, `badge.background`, `textLink.foreground` |
+| Secondary Accent (Peppermint) | `#99FFE4` | `editorGutter.addedBackground`, strings, outgoing accents |
+| Primary Text | `#FFFFFF` | `editor.foreground` |
+| Muted Text & Icons | `#A0A0A0` / `#7E7E7E` | `sideBarTitle.foreground`, `titleBar.activeForeground` |
+| Destructive / Error (Coral) | `#FF8080` | `editorError.foreground`, `list.errorForeground` |
+
+## Credits
+
+- Original Vesper theme by [Rauno Freiberg](https://github.com/raunofreiberg/vesper).
+
+## License
+
+[MIT](./LICENSE)
