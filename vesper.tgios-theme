@@ -171,7 +171,7 @@ chatList:
       top: 222222
       bottom: 181818
     foreground: 7e7e7e
-  onlineDot: 99ffe4
+  onlineDot: ffc799
   storyUnseen:
     top: ffc799
     bottom: 99ffe4
@@ -192,23 +192,23 @@ chat:
           gradientBg: 191919
           highlightedBg: 242424
           stroke: clear
-          reactionInactiveBg: 14ffffff
-          reactionInactiveFg: a0a0a0
-          reactionActiveBg: 40ffc799
-          reactionActiveFg: ffc799
+          reactionInactiveBg: 12ffffff
+          reactionInactiveFg: 8a8a8a
+          reactionActiveBg: d99e4e18
+          reactionActiveFg: ffffff
           reactionInactiveMediaPlaceholder: 19ffffff
-          reactionActiveMediaPlaceholder: 26ffc799
+          reactionActiveMediaPlaceholder: 33ffffff
         withoutWp:
           bg: 191919
           gradientBg: 191919
           highlightedBg: 242424
           stroke: clear
-          reactionInactiveBg: 14ffffff
-          reactionInactiveFg: a0a0a0
-          reactionActiveBg: 40ffc799
-          reactionActiveFg: ffc799
+          reactionInactiveBg: 12ffffff
+          reactionInactiveFg: 8a8a8a
+          reactionActiveBg: d99e4e18
+          reactionActiveFg: ffffff
           reactionInactiveMediaPlaceholder: 19ffffff
-          reactionActiveMediaPlaceholder: 26ffc799
+          reactionActiveMediaPlaceholder: 33ffffff
       primaryText: ffffff
       secondaryText: 8a8a8a
       linkText: ffc799
@@ -252,23 +252,23 @@ chat:
           gradientBg: 15231f
           highlightedBg: 1f332d
           stroke: clear
-          reactionInactiveBg: 14ffffff
-          reactionInactiveFg: 8cb3a7
-          reactionActiveBg: 4099ffe4
-          reactionActiveFg: 99ffe4
+          reactionInactiveBg: 12ffffff
+          reactionInactiveFg: 7ca398
+          reactionActiveBg: d9226e5a
+          reactionActiveFg: ffffff
           reactionInactiveMediaPlaceholder: 19ffffff
-          reactionActiveMediaPlaceholder: 2699ffe4
+          reactionActiveMediaPlaceholder: 33ffffff
         withoutWp:
           bg: 15231f
           gradientBg: 15231f
           highlightedBg: 1f332d
           stroke: clear
-          reactionInactiveBg: 14ffffff
-          reactionInactiveFg: 8cb3a7
-          reactionActiveBg: 4099ffe4
-          reactionActiveFg: 99ffe4
+          reactionInactiveBg: 12ffffff
+          reactionInactiveFg: 7ca398
+          reactionActiveBg: d9226e5a
+          reactionActiveFg: ffffff
           reactionInactiveMediaPlaceholder: 19ffffff
-          reactionActiveMediaPlaceholder: 2699ffe4
+          reactionActiveMediaPlaceholder: 33ffffff
       primaryText: ffffff
       secondaryText: 7ca398
       linkText: 99ffe4
@@ -311,23 +311,23 @@ chat:
         gradientBg: 191919
         highlightedBg: 242424
         stroke: clear
-        reactionInactiveBg: 14ffffff
-        reactionInactiveFg: a0a0a0
-        reactionActiveBg: 40ffc799
-        reactionActiveFg: ffc799
+        reactionInactiveBg: 12ffffff
+        reactionInactiveFg: 8a8a8a
+        reactionActiveBg: d99e4e18
+        reactionActiveFg: ffffff
         reactionInactiveMediaPlaceholder: 19ffffff
-        reactionActiveMediaPlaceholder: 26ffc799
+        reactionActiveMediaPlaceholder: 33ffffff
       withoutWp:
         bg: 191919
         gradientBg: 191919
         highlightedBg: 242424
         stroke: clear
-        reactionInactiveBg: 14ffffff
-        reactionInactiveFg: a0a0a0
-        reactionActiveBg: 40ffc799
-        reactionActiveFg: ffc799
+        reactionInactiveBg: 12ffffff
+        reactionInactiveFg: 8a8a8a
+        reactionActiveBg: d99e4e18
+        reactionActiveFg: ffffff
         reactionInactiveMediaPlaceholder: 19ffffff
-        reactionActiveMediaPlaceholder: 26ffc799
+        reactionActiveMediaPlaceholder: 33ffffff
     infoPrimaryText: ffffff
     infoLinkText: ffc799
     outgoingCheck: 99ffe4
