@@ -9,9 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://t.me/addtheme/tg_vesper_macos"><strong>Install for macOS →</strong></a>
+  <a href="https://t.me/addtheme/tg_vesper_macos"><strong>macOS (Clean) →</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://t.me/addtheme/tg_vesper"><strong>Install for iOS →</strong></a>
+  <a href="https://t.me/addtheme/tg_vesper_macos_pattern"><strong>macOS (Pattern) →</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://t.me/addtheme/tg_vesper"><strong>iOS →</strong></a>
 </p>
 
 <p align="center">
@@ -22,8 +24,9 @@
 
 ### Telegram for macOS
 
-- **One-click install (recommended):** Open [t.me/addtheme/tg_vesper_macos](https://t.me/addtheme/tg_vesper_macos) in Telegram for macOS and click **Apply**.
-- **From file:** Download [`vesper.palette`](./vesper.palette), then open **Settings → Appearance → `...` → Create New Theme → Edit → Update from file** and load `vesper.palette`. *(Note: Telegram macOS's local Edit Theme saver strips outgoing bubble colors on cloud sync — use the one-click link above for intact peppermint outgoing bubbles.)*
+- **Clean (default, recommended):** Open [t.me/addtheme/tg_vesper_macos](https://t.me/addtheme/tg_vesper_macos) in Telegram for macOS and click **Apply** (solid `#101010` chat canvas).
+- **Pattern:** Open [t.me/addtheme/tg_vesper_macos_pattern](https://t.me/addtheme/tg_vesper_macos_pattern) in Telegram for macOS and click **Apply** (subtle dark wallpaper pattern).
+- **From file:** Download [`vesper.palette`](./vesper.palette) (clean) or [`vesper-pattern.palette`](./vesper-pattern.palette) (pattern), then open **Settings → Appearance → `...` → Create New Theme → Edit → Update from file**. *(Note: Telegram macOS's local Edit Theme saver strips outgoing bubble colors on cloud sync — use the one-click links above for intact peppermint outgoing bubbles.)*
 
 ### Telegram for iOS
 
