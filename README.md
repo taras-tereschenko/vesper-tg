@@ -13,7 +13,9 @@
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://t.me/addtheme/tg_vesper_macos_pattern"><strong>macOS (Pattern) →</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://t.me/addtheme/tg_vesper"><strong>iOS →</strong></a>
+  <a href="https://t.me/addtheme/tg_vesper"><strong>iOS (Clean) →</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://t.me/addtheme/tg_vesper_pattern"><strong>iOS (Pattern) →</strong></a>
 </p>
 
 <p align="center">
@@ -30,8 +32,9 @@
 
 ### Telegram for iOS
 
-- **One-click install:** Open [t.me/addtheme/tg_vesper](https://t.me/addtheme/tg_vesper) in Telegram for iOS and tap **Apply**.
-- **From file (Clean / Pattern):** Send [`vesper.tgios-theme`](./vesper.tgios-theme) (clean `#101010` default) or [`vesper-pattern.tgios-theme`](./vesper-pattern.tgios-theme) (dark Pattern 4) to **Saved Messages** (or AirDrop it), tap the file, and tap **Apply**.
+- **Clean (default, recommended):** Open [t.me/addtheme/tg_vesper](https://t.me/addtheme/tg_vesper) in Telegram for iOS and tap **Apply** (solid `#101010` chat canvas).
+- **Pattern:** Open [t.me/addtheme/tg_vesper_pattern](https://t.me/addtheme/tg_vesper_pattern) in Telegram for iOS and tap **Apply** (subtle dark wallpaper pattern).
+- **From file:** Send [`vesper.tgios-theme`](./vesper.tgios-theme) (clean) or [`vesper-pattern.tgios-theme`](./vesper-pattern.tgios-theme) (pattern) to **Saved Messages** (or AirDrop it), tap the file, and tap **Apply**.
 
 ## Color Palette
 
