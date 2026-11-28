@@ -133,7 +133,7 @@ chatList:
   itemSeparator: 1c1c1c
   itemBg: 0b0b0b
   pinnedItemBg: 141414
-  itemHighlightedBg: 181818
+  itemHighlightedBg: 1cffffff
   pinnedItemHighlightedBg: 1e1e1e
   itemSelectedBg: 1f1f1f
   title: ffffff
@@ -150,8 +150,8 @@ chatList:
   muteIcon: 666666
   unreadBadgeActiveBg: ffc799
   unreadBadgeActiveText: 101010
-  unreadBadgeInactiveBg: 262626
-  unreadBadgeInactiveText: 8a8a8a
+  unreadBadgeInactiveBg: 808080
+  unreadBadgeInactiveText: 101010
   reactionBadgeActiveBg: ff8080
   pinnedBadge: 7e7e7e
   pinnedSearchBar: 1a1a1a
@@ -248,8 +248,8 @@ chat:
     outgoing:
       bubble:
         withWp:
-          bg: 172622
-          gradientBg: 13201d
+          bg: 15231f
+          gradientBg: 15231f
           highlightedBg: 1f332d
           stroke: 233b34
           reactionInactiveBg: 2699ffe4
@@ -259,8 +259,8 @@ chat:
           reactionInactiveMediaPlaceholder: 2699ffe4
           reactionActiveMediaPlaceholder: 3399ffe4
         withoutWp:
-          bg: 172622
-          gradientBg: 13201d
+          bg: 15231f
+          gradientBg: 15231f
           highlightedBg: 1f332d
           stroke: 233b34
           reactionInactiveBg: 2699ffe4
@@ -385,14 +385,14 @@ chat:
     panelBg: e5141414
     panelSeparator: b3222222
     panelControlAccent: ffc799
-    panelControl_v2: 8a8a8a
+    panelControl_v2: ffffff
     panelControlDisabled: 525252
     panelControlDestructive: ff8080
     inputBg: f21a1a1a
     inputStroke: 262626
     inputPlaceholder_v2: 7e7e7e
     inputText_v2: ffffff
-    inputControl_v2: 8a8a8a
+    inputControl_v2: b3b3b3
     actionControlBg: ffc799
     actionControlFg: 101010
     primaryText: ffffff
