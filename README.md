@@ -46,7 +46,7 @@ All core UI tokens are taken from the original [`Vesper-dark-color-theme.json`](
 | Settings & Chat List Backdrop | `#0B0B0B` | Deep OLED-friendly backdrop behind cards |
 | Sidebar & Cards | `#141414` | Matte charcoal panels & frosted bars |
 | Incoming Bubbles | `#191919` | `input.background` (`#242424` hairline border) |
-| Outgoing Bubbles | `#132128 → #1B3830` | Deep slate-teal to Vesper peppermint gradient |
+| Outgoing Bubbles | `#14231F → #1E3B33` | Pure `#99FFE4`-hue monochrome peppermint gradient |
 | Primary Accent (Orange) | `#FFC799` | `button.background`, `badge.background`, `textLink.foreground` |
 | Secondary Accent (Peppermint) | `#99FFE4` | `editorGutter.addedBackground`, strings, outgoing accents |
 | Primary Text | `#FFFFFF` | `editor.foreground` |
