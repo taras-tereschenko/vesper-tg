@@ -16,14 +16,14 @@ passcode:
 root:
   statusBar: white
   tabBar:
-    background: e50a0a0a
-    separator: b31f1f1f
+    background: e5141414
+    separator: b3222222
     icon: 7e7e7e
     selectedIcon: ffc799
     text: 7e7e7e
     selectedText: ffc799
     badgeBackground: ff8080
-    badgeStroke: 0a0a0a
+    badgeStroke: 141414
     badgeText: 101010
   navBar:
     button: ffc799
@@ -32,18 +32,18 @@ root:
     secondaryText: a0a0a0
     control: 7e7e7e
     accentText: ffc799
-    background: e50a0a0a
-    opaqueBackground: 0a0a0a
-    separator: b31f1f1f
+    background: e5141414
+    opaqueBackground: 141414
+    separator: b3222222
     badgeFill: ff8080
-    badgeStroke: 0a0a0a
+    badgeStroke: 141414
     badgeText: 101010
     segmentedBg: 1f1f1f
     segmentedFg: 303030
     segmentedText: ffffff
     segmentedDivider: 2a2a2a
   searchBar:
-    background: 0a0a0a
+    background: 141414
     accent: ffc799
     inputFill: 1c1c1c
     inputText: ffffff
@@ -53,8 +53,8 @@ root:
     separator: 222222
   keyboard: dark
 list:
-  blocksBg: 000000
-  modalBlocksBg: 000000
+  blocksBg: 0b0b0b
+  modalBlocksBg: 0b0b0b
   plainBg: 101010
   modalPlainBg: 101010
   primaryText: ffffff
@@ -129,12 +129,12 @@ list:
     primary: ffffff
     control: 7e7e7e
 chatList:
-  bg: 000000
-  itemSeparator: 1a1a1a
-  itemBg: 000000
-  pinnedItemBg: 0c0c0c
+  bg: 0b0b0b
+  itemSeparator: 1c1c1c
+  itemBg: 0b0b0b
+  pinnedItemBg: 141414
   itemHighlightedBg: 1cffffff
-  pinnedItemHighlightedBg: 181818
+  pinnedItemHighlightedBg: 1e1e1e
   itemSelectedBg: 1f1f1f
   title: ffffff
   secretTitle: 99ffe4
@@ -156,7 +156,7 @@ chatList:
   pinnedBadge: 7e7e7e
   pinnedSearchBar: 1a1a1a
   regularSearchBar: 1a1a1a
-  sectionHeaderBg: 000000
+  sectionHeaderBg: 0b0b0b
   sectionHeaderText: 8a8a8a
   verifiedIconBg: ffc799
   verifiedIconFg: 101010
@@ -382,7 +382,7 @@ chat:
       withWp: a0a0a0
       withoutWp: a0a0a0
   inputPanel:
-    panelBg: e50a0a0a
+    panelBg: e5141414
     panelSeparator: b3222222
     panelControlAccent: ffc799
     panelControl_v2: ffffff
