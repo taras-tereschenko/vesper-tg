@@ -248,8 +248,8 @@ chat:
     outgoing:
       bubble:
         withWp:
-          bg: 14231f
-          gradientBg: 1e3b33
+          bg: 15231f
+          gradientBg: 15231f
           highlightedBg: 214038
           stroke: clear
           reactionInactiveBg: 0dffffff
@@ -259,8 +259,8 @@ chat:
           reactionInactiveMediaPlaceholder: 14ffffff
           reactionActiveMediaPlaceholder: 3399ffe4
         withoutWp:
-          bg: 14231f
-          gradientBg: 1e3b33
+          bg: 15231f
+          gradientBg: 15231f
           highlightedBg: 214038
           stroke: clear
           reactionInactiveBg: 0dffffff
@@ -279,7 +279,7 @@ chat:
       accentControl: 99ffe4
       mediaActiveControl: 99ffe4
       mediaInactiveControl: 4d99ffe4
-      mediaControlInnerBg: 14231f
+      mediaControlInnerBg: 15231f
       pendingActivity: 8bb3a8
       fileTitle: 99ffe4
       fileDescription: 8bb3a8

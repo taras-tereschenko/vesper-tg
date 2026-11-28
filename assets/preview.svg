@@ -5,8 +5,8 @@
       <stop offset="100%" stop-color="#1a1a1a"/>
     </linearGradient>
     <linearGradient id="out-bubble" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#14231f"/>
-      <stop offset="100%" stop-color="#1e3b33"/>
+      <stop offset="0%" stop-color="#15231f"/>
+      <stop offset="100%" stop-color="#15231f"/>
     </linearGradient>
     <clipPath id="win-clip">
       <rect x="24" y="20" width="912" height="560" rx="14"/>
