@@ -56,6 +56,7 @@ All core UI tokens are taken from the original [`Vesper-dark-color-theme.json`](
 ## Credits
 
 - Original Vesper theme by [Rauno Freiberg](https://github.com/raunofreiberg/vesper).
+- Telegram icon from [Hugeicons](https://hugeicons.com).
 
 ## License
 
