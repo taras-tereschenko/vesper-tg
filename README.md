@@ -30,8 +30,8 @@
 
 ### Telegram for iOS
 
-- **One-click install (recommended):** Open [t.me/addtheme/tg_vesper](https://t.me/addtheme/tg_vesper) in Telegram for iOS and tap **Apply**.
-- **From file:** Send [`vesper.tgios-theme`](./vesper.tgios-theme) to **Saved Messages** (or AirDrop it), tap the file, and tap **Apply**.
+- **One-click install:** Open [t.me/addtheme/tg_vesper](https://t.me/addtheme/tg_vesper) in Telegram for iOS and tap **Apply**.
+- **From file (Clean / Pattern):** Send [`vesper.tgios-theme`](./vesper.tgios-theme) (clean `#101010` default) or [`vesper-pattern.tgios-theme`](./vesper-pattern.tgios-theme) (dark Pattern 4) to **Saved Messages** (or AirDrop it), tap the file, and tap **Apply**.
 
 ## Color Palette
 
@@ -40,11 +40,10 @@ All core UI tokens are taken from the original [`Vesper-dark-color-theme.json`](
 | Role | Hex | Original Vesper Token |
 | --- | --- | --- |
 | Primary Canvas | `#101010` | `editor.background`, `sideBar.background` |
-| Settings Backdrop | `#0B0B0B` | Outer dark surface behind Settings cards |
-| Sidebar & Cards | `#141414` | Deep matte charcoal panels & Liquid Glass |
+| Settings & Chat List Backdrop | `#0B0B0B` | Deep OLED-friendly backdrop behind cards |
+| Sidebar & Cards | `#141414` | Matte charcoal panels & frosted bars |
 | Incoming Bubbles | `#191919` | `input.background` (`#242424` hairline border) |
-| Outgoing Bubbles (macOS) | `#172622 → #13201D` | `diffEditor.insertedLineBackground` (`#99FFE415` tint) |
-| Outgoing Bubbles (iOS) | `#99FFE4` | Signature peppermint with `#000000` text |
+| Outgoing Bubbles | `#172622 → #13201D` | `diffEditor.insertedLineBackground` (`#99FFE415` tint) |
 | Primary Accent (Orange) | `#FFC799` | `button.background`, `badge.background`, `textLink.foreground` |
 | Secondary Accent (Peppermint) | `#99FFE4` | `editorGutter.addedBackground`, strings, outgoing accents |
 | Primary Text | `#FFFFFF` | `editor.foreground` |
