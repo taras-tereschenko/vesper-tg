@@ -191,7 +191,7 @@ chat:
           bg: 191919
           gradientBg: 191919
           highlightedBg: 242424
-          stroke: 242424
+          stroke: clear
           reactionInactiveBg: 14ffffff
           reactionInactiveFg: a0a0a0
           reactionActiveBg: 40ffc799
@@ -202,7 +202,7 @@ chat:
           bg: 191919
           gradientBg: 191919
           highlightedBg: 242424
-          stroke: 242424
+          stroke: clear
           reactionInactiveBg: 14ffffff
           reactionInactiveFg: a0a0a0
           reactionActiveBg: 40ffc799
@@ -251,7 +251,7 @@ chat:
           bg: 15231f
           gradientBg: 15231f
           highlightedBg: 1f332d
-          stroke: 233b34
+          stroke: clear
           reactionInactiveBg: 14ffffff
           reactionInactiveFg: 8cb3a7
           reactionActiveBg: 4099ffe4
@@ -262,7 +262,7 @@ chat:
           bg: 15231f
           gradientBg: 15231f
           highlightedBg: 1f332d
-          stroke: 233b34
+          stroke: clear
           reactionInactiveBg: 14ffffff
           reactionInactiveFg: 8cb3a7
           reactionActiveBg: 4099ffe4
@@ -310,7 +310,7 @@ chat:
         bg: 191919
         gradientBg: 191919
         highlightedBg: 242424
-        stroke: 242424
+        stroke: clear
         reactionInactiveBg: 14ffffff
         reactionInactiveFg: a0a0a0
         reactionActiveBg: 40ffc799
@@ -321,7 +321,7 @@ chat:
         bg: 191919
         gradientBg: 191919
         highlightedBg: 242424
-        stroke: 242424
+        stroke: clear
         reactionInactiveBg: 14ffffff
         reactionInactiveFg: a0a0a0
         reactionActiveBg: 40ffc799
