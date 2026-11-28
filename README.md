@@ -5,7 +5,7 @@
 <h1 align="center">Vesper for Telegram</h1>
 
 <p align="center">
-  Peppermint and orange flavored dark theme for <a href="https://macos.telegram.org/">Telegram for macOS</a> and Telegram for iOS, inspired by <a href="https://github.com/raunofreiberg/vesper">Rauno Freiberg's Vesper</a>.
+  Peppermint and orange flavored dark theme for <a href="https://macos.telegram.org/">Telegram for macOS</a> and <a href="https://telegram.org/apps#mobile-apps">Telegram for iOS</a>, inspired by <a href="https://github.com/raunofreiberg/vesper">Rauno Freiberg's Vesper</a>.
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ All core UI tokens are taken from the original [`Vesper-dark-color-theme.json`](
 | Primary Canvas | `#101010` | `editor.background`, `sideBar.background` |
 | Settings & Chat List Backdrop | `#0B0B0B` | Deep OLED-friendly backdrop behind cards |
 | Sidebar & Cards | `#141414` | Matte charcoal panels & frosted bars |
-| Incoming Bubbles | `#191919` | `input.background` (`#242424` hairline border) |
+| Incoming Bubbles | `#191919` | `input.background` (macOS `#242424` hairline border) |
 | Outgoing Bubbles | `#15231F` | Matte deep Vesper peppermint (`#99FFE4` tint over `#101010`) |
 | Primary Accent (Orange) | `#FFC799` | `button.background`, `badge.background`, `textLink.foreground` |
 | Secondary Accent (Peppermint) | `#99FFE4` | `editorGutter.addedBackground`, strings, outgoing accents |
