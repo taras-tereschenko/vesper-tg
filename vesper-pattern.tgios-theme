@@ -83,23 +83,23 @@ list:
     negative: d95b5b
   disclosureActions:
     neutral1:
-      bg: 232323
+      bg: 262626
       fg: ffffff
     neutral2:
-      bg: ffc799
-      fg: 101010
+      bg: 2e2e2e
+      fg: ffffff
     destructive:
-      bg: ff8080
-      fg: 101010
+      bg: c94f4f
+      fg: ffffff
     constructive:
-      bg: 99ffe4
-      fg: 101010
+      bg: 267a63
+      fg: ffffff
     accent:
-      bg: ffc799
-      fg: 101010
+      bg: 2e2e2e
+      fg: ffffff
     warning:
-      bg: ffa870
-      fg: 101010
+      bg: 333333
+      fg: ffffff
     inactive:
       bg: 262626
       fg: a0a0a0
