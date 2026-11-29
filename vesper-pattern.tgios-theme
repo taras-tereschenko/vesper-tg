@@ -165,12 +165,12 @@ chatList:
     background:
       top: 282828
       bottom: 1a1a1a
-    foreground: a0a0a0
+    foreground: ffc799
   unpinnedArchiveAvatar:
     background:
       top: 222222
       bottom: 181818
-    foreground: 7e7e7e
+    foreground: ffc799
   onlineDot: ffc799
   storyUnseen:
     top: ffc799
@@ -217,8 +217,8 @@ chat:
       textHighlight: 4dffc799
       accentText: ffc799
       accentControl: ffc799
-      mediaActiveControl: ffc799
-      mediaInactiveControl: 595959
+      mediaActiveControl: 484848
+      mediaInactiveControl: 2c2c2c
       mediaControlInnerBg: 101010
       pendingActivity: 8a8a8a
       fileTitle: ffc799
