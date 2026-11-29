@@ -171,7 +171,7 @@ chatList:
       top: 222222
       bottom: 181818
     foreground: ffc799
-  onlineDot: ffc799
+  onlineDot: 99ffe4
   storyUnseen:
     top: ffc799
     bottom: 99ffe4
