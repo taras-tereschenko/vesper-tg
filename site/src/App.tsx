@@ -1,86 +1,115 @@
 import * as stylex from "@stylexjs/stylex"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui-sdk/solid/hover-card"
 import {
   SegmentedControl,
   SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@ui-sdk/solid/segmented-control"
-import { createSignal, For } from "solid-js"
-import { allo, author, deeper, files, links, rauno, repo, roles, vesper, type Platform, type Variant } from "./content"
-import { CopyStatus, Greys, Roles } from "./Palette"
-import { MacShot, PhoneShots } from "./Shots"
+import { createSignal, For, Show } from "solid-js"
+import { allo, author, links, repo, vesper, type Platform, type Variant } from "./content"
+import { Inspector } from "./Inspector"
+import { QR } from "./QR"
+import { PhoneShots } from "./Shots"
 import { color, ease } from "./tokens.stylex"
+
+// iPadOS reports a Mac user agent; touch points tell them apart.
+const onIOS =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+const canScan = !onIOS && !matchMedia("(pointer: coarse)").matches
 
 const platforms: { id: Platform; name: string }[] = [
   { id: "macos", name: "macOS" },
   { id: "ios", name: "iOS" },
 ]
+const variantName: Record<Variant, string> = { clean: "Clean", pattern: "Pattern" }
 
 export function App() {
   const [variant, setVariant] = createSignal<Variant>("clean")
 
   return (
     <div {...stylex.attrs(styles.page)}>
-      <main {...stylex.attrs(styles.main)}>
-        <header {...stylex.attrs(styles.column, styles.intro)}>
-          <img src="/favicon.svg" width="44" height="44" alt="" {...stylex.attrs(styles.icon)} />
-          <h1 {...stylex.attrs(styles.h1)}>Vesper for Telegram</h1>
-          <p {...stylex.attrs(styles.lead)}>
-            A dark theme for Telegram on macOS and iOS, made from the colours of{" "}
-            <a {...stylex.attrs(styles.link)} href={vesper}>
-              Vesper
-            </a>
-            , the editor theme by{" "}
-            <a {...stylex.attrs(styles.link)} href={rauno}>
-              Rauno Freiberg
-            </a>
-            .
-          </p>
-        </header>
+      <header {...stylex.attrs(styles.bar)}>
+        <a {...stylex.attrs(styles.brand)} href="/">
+          <img src="/favicon.svg" width="24" height="24" alt="" {...stylex.attrs(styles.brandIcon)} />
+          Vesper for Telegram
+        </a>
+        <a {...stylex.attrs(styles.quiet)} href={repo}>
+          Source
+        </a>
+      </header>
 
-        <section {...stylex.attrs(styles.column, styles.block)} aria-labelledby="install">
-          <h2 id="install" {...stylex.attrs(styles.h2)}>
-            Install
-          </h2>
-          <table {...stylex.attrs(styles.table)}>
-            <tbody>
-              <For each={platforms}>
-                {(platform) => (
-                  <tr>
-                    <th scope="row" {...stylex.attrs(styles.th)}>
-                      {platform.name}
-                    </th>
-                    <td {...stylex.attrs(styles.td)}>
-                      <a
-                        {...stylex.attrs(styles.install)}
-                        href={links[platform.id].clean}
-                        aria-label={`${platform.name}, Clean`}
-                      >
-                        Clean
-                      </a>
-                    </td>
-                    <td {...stylex.attrs(styles.td)}>
-                      <a
-                        {...stylex.attrs(styles.install)}
-                        href={links[platform.id].pattern}
-                        aria-label={`${platform.name}, Pattern`}
-                      >
-                        Pattern
-                      </a>
-                    </td>
-                  </tr>
-                )}
-              </For>
-            </tbody>
-          </table>
-          <p {...stylex.attrs(styles.body)}>
-            Open a link on the device you want the theme on, and Telegram asks to apply it. Clean keeps a solid #101010
-            canvas behind your chats; Pattern lays Telegram's doodles over black.
-          </p>
+      <main {...stylex.attrs(styles.main)}>
+        <section {...stylex.attrs(styles.hero)} aria-labelledby="title">
+          <div {...stylex.attrs(styles.heroText)}>
+            <h1 id="title" {...stylex.attrs(styles.h1)}>
+              <span {...stylex.attrs(styles.h1Strong)}>Vesper</span> for Telegram
+            </h1>
+            <p {...stylex.attrs(styles.lead)}>
+              <a {...stylex.attrs(styles.link)} href={vesper}>
+                Vesper
+              </a>
+              , Rauno Freiberg's editor theme, ported to Telegram for macOS and iOS one colour at a time.
+            </p>
+          </div>
+
+          <div {...stylex.attrs(styles.install)}>
+            <h2 {...stylex.attrs(styles.label)}>Install</h2>
+            <table {...stylex.attrs(styles.table)}>
+              <tbody>
+                <For each={platforms}>
+                  {(platform) => (
+                    <tr {...stylex.attrs(styles.tr)}>
+                      <th scope="row" {...stylex.attrs(styles.th)}>
+                        {platform.name}
+                      </th>
+                      <For each={["clean", "pattern"] as Variant[]}>
+                        {(v) => (
+                          <td {...stylex.attrs(styles.td)}>
+                            <Show
+                              when={platform.id === "ios" && canScan}
+                              fallback={
+                                <a
+                                  {...stylex.attrs(styles.installLink)}
+                                  href={links[platform.id][v]}
+                                  aria-label={`${platform.name}, ${variantName[v]}`}
+                                >
+                                  {variantName[v]}
+                                </a>
+                              }
+                            >
+                              <HoverCard delay={120} closeDelay={160}>
+                                <HoverCardTrigger
+                                  {...stylex.attrs(styles.installLink)}
+                                  href={links[platform.id][v]}
+                                  aria-label={`${platform.name}, ${variantName[v]}`}
+                                >
+                                  {variantName[v]}
+                                </HoverCardTrigger>
+                                <HoverCardContent {...stylex.attrs(styles.card)} side="bottom" sideOffset={10}>
+                                  <QR text={links.ios[v]} label={`QR code for Vesper ${variantName[v]} on iOS`} />
+                                  <p {...stylex.attrs(styles.cardText)}>Scan with your iPhone, then tap Apply.</p>
+                                </HoverCardContent>
+                              </HoverCard>
+                            </Show>
+                          </td>
+                        )}
+                      </For>
+                    </tr>
+                  )}
+                </For>
+              </tbody>
+            </table>
+            <p {...stylex.attrs(styles.note)}>
+              Clean keeps a solid canvas. Pattern adds Telegram's doodles on black.
+              {canScan ? " Point at an iOS link for a code to scan." : ""}
+            </p>
+          </div>
         </section>
 
-        <section {...stylex.attrs(styles.wide, styles.shots)} aria-label="Screenshots">
-          <div {...stylex.attrs(styles.shotsBar)}>
-            <p {...stylex.attrs(styles.caption)}>Telegram for macOS and iOS, with demo chats.</p>
+        <section {...stylex.attrs(styles.figure)} aria-label="Telegram for macOS in Vesper">
+          <div {...stylex.attrs(styles.figureBar)}>
+            <p {...stylex.attrs(styles.caption)}>Telegram for macOS. The chats are made up.</p>
             <SegmentedControl
               {...stylex.attrs(styles.toggle)}
               aria-label="Variant shown"
@@ -96,54 +125,16 @@ export function App() {
               </SegmentedControlItem>
             </SegmentedControl>
           </div>
-          <MacShot variant={variant()} />
+          <Inspector variant={variant()} />
+        </section>
+
+        <section {...stylex.attrs(styles.figure)} aria-label="Telegram for iOS in Vesper">
+          <p {...stylex.attrs(styles.caption)}>Telegram for iOS, in {variantName[variant()]}.</p>
           <PhoneShots variant={variant()} />
-        </section>
-
-        <section {...stylex.attrs(styles.column, styles.block)} aria-labelledby="colours">
-          <h2 id="colours" {...stylex.attrs(styles.h2)}>
-            Colours
-          </h2>
-          <p {...stylex.attrs(styles.body)}>
-            Each colour is a token from Vesper's theme file, used for the part of Telegram that does the same job. The
-            greys are only Vesper's twelve steps. Click a value to copy it.
-          </p>
-        </section>
-        <div {...stylex.attrs(styles.wide, styles.block)}>
-          <Greys />
-          <Roles roles={roles} />
-        </div>
-
-        <section {...stylex.attrs(styles.column, styles.block)} aria-labelledby="deeper">
-          <h3 id="deeper" {...stylex.attrs(styles.h2)}>
-            Four that aren't Vesper's
-          </h3>
-          <p {...stylex.attrs(styles.body)}>
-            Telegram draws white icons on a few fills, and Vesper's coral and peppermint are too light under white. These
-            four are deeper versions of them.
-          </p>
-        </section>
-        <div {...stylex.attrs(styles.wide)}>
-          <Roles roles={deeper} />
-        </div>
-
-        <section {...stylex.attrs(styles.column, styles.block)} aria-labelledby="files">
-          <h2 id="files" {...stylex.attrs(styles.h2)}>
-            From a file
-          </h2>
-          <p {...stylex.attrs(styles.body)}>
-            On macOS, download <File name={files.macos.clean} /> or <File name={files.macos.pattern} />, then open
-            Settings → Appearance → … → Create New Theme → Edit → Update from file. The install links above are the
-            better route: the local editor drops the outgoing bubble colours when it syncs.
-          </p>
-          <p {...stylex.attrs(styles.body)}>
-            On iOS, send <File name={files.ios.clean} /> or <File name={files.ios.pattern} /> to Saved Messages or
-            AirDrop it, tap the file, and tap Apply.
-          </p>
         </section>
       </main>
 
-      <footer {...stylex.attrs(styles.column, styles.footer)}>
+      <footer {...stylex.attrs(styles.footer)}>
         <p>
           Colours from{" "}
           <a {...stylex.attrs(styles.footLink)} href={vesper}>
@@ -164,124 +155,153 @@ export function App() {
           <a {...stylex.attrs(styles.footLink)} href={author}>
             Taras Tereschenko
           </a>
-          .{" "}
-          <a {...stylex.attrs(styles.footLink)} href={repo}>
-            Source
-          </a>
-          , MIT licence.
+          . MIT licence.
         </p>
       </footer>
-      <CopyStatus />
     </div>
   )
 }
 
-function File(props: { name: string }) {
-  return (
-    <a {...stylex.attrs(styles.link)} href={`/files/${props.name}`} download translate="no">
-      {props.name}
-    </a>
-  )
-}
-
 const narrow = "@media (max-width: 719px)"
+const wide = "@media (min-width: 960px)"
 
 const styles = stylex.create({
   page: {
+    width: "100%",
+    maxWidth: 1180,
+    marginInline: "auto",
     paddingInline: {
-      default: 32,
+      default: 40,
       [narrow]: 16,
     },
-    paddingTop: "calc(env(safe-area-inset-top) + clamp(56px, 12vh, 120px))",
     color: color.text,
     fontSize: 15,
-    lineHeight: 1.6,
+    lineHeight: 1.55,
+  },
+  bar: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    height: 72,
+    paddingTop: "env(safe-area-inset-top)",
+  },
+  brand: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 10,
+    color: color.text,
+    fontWeight: 600,
+    fontSize: 14,
+    textDecoration: "none",
+  },
+  brandIcon: {
+    borderRadius: 6,
+  },
+  quiet: {
+    fontSize: 14,
+    color: {
+      default: color.faint,
+      ":hover": color.text,
+    },
+    textDecoration: "none",
+    transitionProperty: "color",
+    transitionDuration: "160ms",
   },
   main: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    rowGap: 56,
+    rowGap: {
+      default: 72,
+      [narrow]: 48,
+    },
   },
-  column: {
-    width: "100%",
-    maxWidth: 1100,
-    marginInline: "auto",
-  },
-  wide: {
-    width: "100%",
-    maxWidth: 1100,
-    marginInline: "auto",
-    minWidth: 0,
-  },
-  intro: {
+  hero: {
     display: "grid",
-    gap: 14,
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [wide]: "minmax(0, 1fr) 300px",
+    },
+    alignItems: "end",
+    columnGap: 64,
+    rowGap: 40,
+    paddingTop: {
+      default: 88,
+      [narrow]: 40,
+    },
   },
-  block: {
+  heroText: {
     display: "grid",
-    gap: 14,
-  },
-  icon: {
-    borderRadius: 11,
-    marginBottom: 10,
+    gap: 20,
   },
   h1: {
-    fontSize: 26,
-    lineHeight: 1.2,
-    fontWeight: 600,
-    letterSpacing: "-0.02em",
+    fontSize: "clamp(46px, 7.4vw, 92px)",
+    lineHeight: 0.94,
+    fontWeight: 300,
+    letterSpacing: "-0.04em",
+    textWrap: "balance",
+  },
+  h1Strong: {
+    fontWeight: 650,
   },
   lead: {
-    fontSize: 17,
-    lineHeight: 1.55,
+    fontSize: {
+      default: 20,
+      [narrow]: 17,
+    },
+    lineHeight: 1.45,
     color: color.muted,
-    maxWidth: "34em",
-  },
-  h2: {
-    fontSize: 15,
-    fontWeight: 600,
-    letterSpacing: "-0.005em",
-  },
-  body: {
-    color: color.muted,
-    maxWidth: "40em",
+    maxWidth: "26em",
+    letterSpacing: "-0.01em",
   },
   link: {
     color: color.text,
     textDecorationLine: "underline",
     textDecorationColor: color.raised,
     textDecorationThickness: 1,
-    textUnderlineOffset: "0.24em",
+    textUnderlineOffset: "0.2em",
     transitionProperty: "text-decoration-color",
     transitionDuration: "160ms",
     ":hover": {
       textDecorationColor: color.orange,
     },
   },
+  install: {
+    display: "grid",
+    gap: 12,
+    paddingBottom: 6,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: 500,
+    color: color.faint,
+  },
   table: {
     borderCollapse: "collapse",
     width: "100%",
-    maxWidth: 360,
+  },
+  tr: {
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: color.selection,
   },
   th: {
     textAlign: "start",
-    fontWeight: 400,
-    color: color.muted,
-    paddingBlock: 6,
+    fontWeight: 500,
+    color: color.text,
+    paddingBlock: 10,
     paddingInlineStart: 0,
-    paddingInlineEnd: 24,
-    width: "40%",
   },
   td: {
-    paddingBlock: 6,
+    paddingBlock: 10,
     paddingInlineStart: 0,
-    paddingInlineEnd: 24,
+    textAlign: "end",
+    width: "33%",
   },
-  install: {
+  installLink: {
     color: color.orange,
     fontWeight: 500,
     textDecorationLine: "underline",
-    textDecorationColor: "rgb(255 199 153 / 0.3)",
+    textDecorationColor: "rgb(255 199 153 / 0.28)",
     textDecorationThickness: 1,
     textUnderlineOffset: "0.24em",
     transitionProperty: "text-decoration-color",
@@ -289,26 +309,54 @@ const styles = stylex.create({
     ":hover": {
       textDecorationColor: color.orange,
     },
+    ":is([data-open])": {
+      textDecorationColor: color.orange,
+    },
   },
-  shots: {
+  note: {
+    fontSize: 13,
+    lineHeight: 1.5,
+    color: color.faint,
+  },
+  card: {
+    display: "grid",
+    justifyItems: "center",
+    gap: 10,
+    padding: 12,
+    paddingBottom: 10,
+    borderRadius: 16,
+    backgroundColor: color.bar,
+    boxShadow: `inset 0 0 0 1px ${color.border}, 0 18px 40px rgb(0 0 0 / 0.55)`,
+    zIndex: 20,
+    transformOrigin: "var(--transform-origin)",
+    opacity: {
+      default: 1,
+      ":is([data-starting-style], [data-ending-style])": 0,
+    },
+    scale: {
+      default: 1,
+      ":is([data-starting-style], [data-ending-style])": 0.96,
+      "@media (prefers-reduced-motion: reduce)": 1,
+    },
+    transitionProperty: "opacity, scale",
+    transitionDuration: "160ms",
+    transitionTimingFunction: ease.out,
+  },
+  cardText: {
+    fontSize: 12,
+    color: color.muted,
+  },
+  figure: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    gap: {
-      default: 40,
-      [narrow]: 24,
-    },
-    marginBlock: {
-      default: 40,
-      [narrow]: 16,
-    },
+    gap: 16,
   },
-  shotsBar: {
+  figureBar: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     flexWrap: "wrap",
     gap: 12,
-    marginBottom: -16,
   },
   caption: {
     fontSize: 13,
@@ -319,7 +367,7 @@ const styles = stylex.create({
     display: "inline-flex",
     isolation: "isolate",
     padding: 2,
-    borderRadius: 9,
+    borderRadius: 10,
     backgroundColor: color.bar,
   },
   indicator: {
@@ -329,7 +377,7 @@ const styles = stylex.create({
     left: "var(--segmented-control-indicator-left)",
     width: "var(--segmented-control-indicator-width)",
     height: "var(--segmented-control-indicator-height)",
-    borderRadius: 7,
+    borderRadius: 8,
     backgroundColor: color.raised,
     opacity: {
       default: 0,
@@ -349,9 +397,9 @@ const styles = stylex.create({
     borderStyle: "none",
     margin: 0,
     backgroundColor: "transparent",
-    paddingBlock: 4,
-    paddingInline: 12,
-    borderRadius: 7,
+    paddingBlock: 5,
+    paddingInline: 14,
+    borderRadius: 8,
     fontFamily: "inherit",
     fontSize: 13,
     lineHeight: "20px",
@@ -370,14 +418,13 @@ const styles = stylex.create({
     display: "grid",
     gap: 4,
     marginTop: 120,
-    paddingTop: 32,
+    paddingTop: 28,
     paddingBottom: "calc(40px + env(safe-area-inset-bottom))",
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: color.bar,
     fontSize: 13,
     color: color.faint,
-    maxWidth: "none",
   },
   footLink: {
     color: color.muted,

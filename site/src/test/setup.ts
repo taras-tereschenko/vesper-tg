@@ -20,7 +20,7 @@ globalThis.ResizeObserver ??= class {
 }
 window.matchMedia = (query: string) =>
   ({
-    matches: query === "(pointer: fine)",
+    matches: false,
     media: query,
     addEventListener() {},
     removeEventListener() {},
@@ -32,3 +32,12 @@ window.matchMedia = (query: string) =>
 document.head.append(
   Object.assign(document.createElement("style"), { textContent: "[popover] { display: block !important }" }),
 )
+
+globalThis.IntersectionObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return []
+  }
+} as unknown as typeof IntersectionObserver

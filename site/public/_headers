@@ -11,7 +11,3 @@
 
 /fonts/*
   Cache-Control: public, max-age=2592000
-
-/files/*
-  Content-Type: text/plain; charset=utf-8
-  Content-Disposition: attachment

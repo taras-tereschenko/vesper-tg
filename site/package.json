@@ -16,7 +16,8 @@
     "@stylexjs/stylex": "^0.19.2",
     "@ui-sdk/core": "^0.1.0-beta.23",
     "@ui-sdk/solid": "^0.1.0-beta.23",
-    "solid-js": "^2.0.4"
+    "solid-js": "^2.0.4",
+    "uqr": "^0.1.3"
   },
   "devDependencies": {
     "@babel/core": "^7.29.16",
