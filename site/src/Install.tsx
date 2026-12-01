@@ -5,16 +5,17 @@ import { encode } from "uqr"
 import { links, platformName, type Platform, type Variant } from "./content"
 import { color, ease, font } from "./tokens.stylex"
 
-type Props = { platform: Platform; variant: Variant; onIOS: boolean }
+type Props = { platform: Platform; variant: Variant; onIOS: boolean; finePointer: boolean }
 
 export function Install(props: Props) {
   const href = createMemo(() => links[props.platform][props.variant])
-  const scan = createMemo(() => props.platform === "ios" && !props.onIOS)
+  const scan = createMemo(() => props.platform === "ios" && !props.onIOS && props.finePointer)
 
   const hint = () => {
     if (props.platform === "macos" && props.onIOS) return "Open this on your Mac, or send it to Saved Messages and open it there."
     if (props.platform === "macos") return "Telegram for macOS opens the theme. Click Apply."
     if (props.onIOS) return "Telegram opens the theme. Tap Apply."
+    if (!props.finePointer) return "Open this link on your iPhone, then tap Apply in Telegram."
     return "Scan with your iPhone's camera, then tap Apply in Telegram."
   }
 

@@ -20,7 +20,7 @@ globalThis.ResizeObserver ??= class {
 }
 window.matchMedia = (query: string) =>
   ({
-    matches: false,
+    matches: query === "(pointer: fine)",
     media: query,
     addEventListener() {},
     removeEventListener() {},

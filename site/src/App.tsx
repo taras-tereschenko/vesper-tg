@@ -12,6 +12,8 @@ const onIOS =
   /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
 
+const finePointer = matchMedia("(pointer: fine)").matches
+
 // ?platform=ios&variant=pattern links straight to a theme; otherwise the device picks the platform.
 const query = new URLSearchParams(location.search)
 const fromQuery = <T extends string>(key: string, values: readonly T[]) =>
@@ -93,7 +95,7 @@ export function App() {
                   { value: "pattern", label: "Pattern" },
                 ]}
               />
-              <Install platform={platform()} variant={variant()} onIOS={onIOS} />
+              <Install platform={platform()} variant={variant()} onIOS={onIOS} finePointer={finePointer} />
             </div>
           </div>
 
