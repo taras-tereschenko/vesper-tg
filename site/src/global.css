@@ -22,7 +22,7 @@
 
 html {
   color-scheme: dark;
-  background: #101010;
+  background: #080808;
   color: #ffffff;
   font-family: "Allo", system-ui, sans-serif;
   font-optical-sizing: auto;
@@ -32,7 +32,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scrollbar-color: #343434 #101010;
+  scrollbar-color: #343434 #080808;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
