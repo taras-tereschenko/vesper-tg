@@ -6,6 +6,7 @@ export const repo = "https://github.com/taras-tereschenko/vesper-tg"
 export const vesper = "https://github.com/raunofreiberg/vesper"
 export const rauno = "https://rauno.me"
 export const author = "https://taras.page"
+export const allo = "https://allo.joshpuckett.me"
 
 export const links: Record<Platform, Record<Variant, string>> = {
   macos: {

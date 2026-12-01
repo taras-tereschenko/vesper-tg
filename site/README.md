@@ -1,13 +1,14 @@
 # vesper.taras.page
 
-The product page for Vesper for Telegram. Vite, TypeScript, SolidJS 2 and StyleX, built to static files and served by Cloudflare Workers static assets, like [taras.page](https://taras.page). ui-sdk provides the pickers, buttons and the copy toast, and exposes the page to browser agents over WebMCP.
+The product page for Vesper for Telegram. Vite, TypeScript, SolidJS 2 and StyleX, built to static files and served by Cloudflare Workers static assets, like [taras.page](https://taras.page). Set in [Allo](https://allo.joshpuckett.me) by Josh Puckett (OFL). ui-sdk provides the variant toggle and the copy buttons, and exposes the page to browser agents over WebMCP.
 
 ## Run locally
 
 ```sh
 npm install
 npm run dev        # http://localhost:5173
-npm test           # wiring, links, QR, copy and agent tests (jsdom)
+npm test           # links, toggle, copy and agent tests (jsdom)
+npm run font       # rebuilds public/fonts/allo-latin.woff2 (needs uv)
 npm run build      # dist/
 npm run preview    # serve dist/
 ```
@@ -19,8 +20,8 @@ npm run preview    # serve dist/
 - Copy, links and the palette table: `src/content.ts` (the palette mirrors the table in the main README).
 - Colours, fonts and easing: `src/tokens.stylex.ts`. The page's chrome uses the theme's own values.
 - StyleX drops `border`, `borderTop` and other border shorthands without a warning: write the longhands.
-- `?platform=ios&variant=pattern` opens the page with that theme picked; the pickers keep the URL in sync.
-- `public/og.png` is a screenshot of the hero at 1600×840, saved at 1200×630.
+- Font: `scripts/allo.sh` takes Allo's variable font from the `allo-font` package, pins roundness at 30 (slightly rounded), keeps the weight and optical-size axes, and subsets it to Latin (155 kB, down from 738 kB).
+- `public/og.png` is a screenshot of the macOS shot at 1600×840, saved at 1200×630.
 
 ## Deploy
 
