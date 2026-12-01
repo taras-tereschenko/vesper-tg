@@ -1,0 +1,46 @@
+@layer ui-sdk;
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-sans-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  background: #080808;
+  color: #ffffff;
+  font-family: "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: #343434 #080808;
+  accent-color: #ffc799;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#title:focus { outline: none; }
+
+body { margin: 0; min-height: 100dvh; }
+
+::selection { background: #345048; color: #ffffff; }
+
+:focus-visible { outline: 2px solid #99ffe4; outline-offset: 3px; border-radius: 4px; }
+
+img { display: block; max-width: 100%; }
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }

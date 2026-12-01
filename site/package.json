@@ -1,0 +1,36 @@
+{
+  "name": "vesper-tg-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/prepare.mjs && vite",
+    "prepare:assets": "node scripts/prepare.mjs",
+    "build": "node scripts/prepare.mjs && tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@solidjs/web": "^2.0.4",
+    "@stylexjs/stylex": "^0.19.2",
+    "@ui-sdk/core": "^0.1.0-beta.23",
+    "@ui-sdk/solid": "^0.1.0-beta.23",
+    "solid-js": "^2.0.4",
+    "uqr": "^0.1.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.16",
+    "@solidjs/babel-plugin": "^2.0.3",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@stylexjs/unplugin": "^0.19.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/user-event": "^14.6.13",
+    "geist": "^1.9.2",
+    "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}
