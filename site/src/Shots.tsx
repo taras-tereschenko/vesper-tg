@@ -18,41 +18,47 @@ const srcset = (name: string, ext: "avif" | "webp") =>
     .map((s) => `${s.url} ${s.width}w`)
     .join(", ")
 
-type ShotProps = {
+export type ShotProps = {
   name: string
   alt: string
-  width: number
-  height: number
   sizes: string
-  shown: boolean
+  shown?: boolean
   priority?: boolean
   lazy?: boolean
+  style?: stylex.StyleXStyles
 }
 
-function Shot(props: ShotProps) {
+const size = (name: string) => (name.startsWith("mac-") ? { width: 2200, height: 1440 } : { width: 650, height: 1436 })
+
+export function Shot(props: ShotProps) {
+  const shown = () => props.shown ?? true
   return (
-    <picture {...stylex.attrs(styles.layer, props.shown ? styles.shown : styles.hidden)}>
+    <picture {...stylex.attrs(styles.layer, shown() ? styles.shown : styles.hidden, props.style)}>
       <source type="image/avif" srcset={srcset(props.name, "avif")} sizes={props.sizes} />
       <source type="image/webp" srcset={srcset(props.name, "webp")} sizes={props.sizes} />
       <img
         {...stylex.attrs(styles.img)}
         src={sources(props.name, "webp").at(-1)!.url}
-        alt={props.shown ? props.alt : ""}
-        aria-hidden={props.shown ? undefined : "true"}
-        width={props.width}
-        height={props.height}
+        alt={shown() ? props.alt : ""}
+        aria-hidden={shown() ? undefined : "true"}
+        width={size(props.name).width}
+        height={size(props.name).height}
         decoding="async"
         loading={props.lazy ? "lazy" : undefined}
-        fetchpriority={props.priority ? "high" : props.shown ? undefined : "low"}
+        fetchpriority={props.priority ? "high" : shown() ? undefined : "low"}
         draggable={false}
       />
     </picture>
   )
 }
 
-// Both variants of a shot sit in the same cell; the one on show fades in over the other, which stays
-// opaque until it's covered, so two near-identical captures never dip to the page colour between them.
-function Pair(props: Omit<ShotProps, "name" | "alt" | "shown"> & { name: (v: Variant) => string; alt: (v: Variant) => string; variant: Variant }) {
+// Both variants of a shot share one cell; the one on show fades in over the other, which stays opaque until
+// it's covered, so two near-identical captures never dip to the background between them.
+export function Pair(props: Omit<ShotProps, "name" | "alt" | "shown"> & {
+  name: (v: Variant) => string
+  alt: (v: Variant) => string
+  variant: Variant
+}) {
   return (
     <div {...stylex.attrs(styles.stack)}>
       <For each={["clean", "pattern"] as Variant[]}>
@@ -60,8 +66,6 @@ function Pair(props: Omit<ShotProps, "name" | "alt" | "shown"> & { name: (v: Var
           <Shot
             name={props.name(v)}
             alt={props.alt(v)}
-            width={props.width}
-            height={props.height}
             sizes={props.sizes}
             shown={props.variant === v}
             priority={props.priority && v === "clean"}
@@ -72,64 +76,6 @@ function Pair(props: Omit<ShotProps, "name" | "alt" | "shown"> & { name: (v: Var
     </div>
   )
 }
-
-const label: Record<Variant, string> = { clean: "Vesper Clean", pattern: "Vesper Pattern" }
-
-export function MacShot(props: { variant: Variant }) {
-  return (
-    <Pair
-      variant={props.variant}
-      name={(v) => `mac-${v}-group`}
-      alt={(v) => `Telegram for macOS in ${label[v]}: the chat list and a group chat with a code block, a poll and a voice message.`}
-      width={2200}
-      height={1440}
-      sizes="(min-width: 1180px) 1100px, calc(100vw - 32px)"
-      priority
-    />
-  )
-}
-
-export function PhoneShots(props: { variant: Variant }) {
-  return (
-    <div {...stylex.attrs(styles.phones)}>
-      <div {...stylex.attrs(styles.phone)}>
-        <Shot
-          name="ios-list"
-          alt="Telegram for iOS in Vesper: the chat list."
-          width={650}
-          height={1436}
-          sizes="(min-width: 1180px) 340px, (min-width: 720px) 30vw, 62vw"
-          shown
-          lazy
-        />
-      </div>
-      <div {...stylex.attrs(styles.phone)}>
-        <Pair
-          variant={props.variant}
-          name={(v) => `ios-${v}-group`}
-          alt={(v) => `Telegram for iOS in ${label[v]}: a group chat.`}
-          width={650}
-          height={1436}
-          sizes="(min-width: 1180px) 340px, (min-width: 720px) 30vw, 62vw"
-          lazy
-        />
-      </div>
-      <div {...stylex.attrs(styles.phone)}>
-        <Pair
-          variant={props.variant}
-          name={(v) => `ios-${v}-dm`}
-          alt={(v) => `Telegram for iOS in ${label[v]}: a direct message with replies and a voice message.`}
-          width={650}
-          height={1436}
-          sizes="(min-width: 1180px) 340px, (min-width: 720px) 30vw, 62vw"
-          lazy
-        />
-      </div>
-    </div>
-  )
-}
-
-const narrow = "@media (max-width: 719px)"
 
 const styles = stylex.create({
   stack: {
@@ -162,43 +108,5 @@ const styles = stylex.create({
     width: "100%",
     height: "auto",
     userSelect: "none",
-  },
-  phones: {
-    display: {
-      default: "grid",
-      [narrow]: "flex",
-    },
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-    gap: {
-      default: "clamp(16px, 3vw, 40px)",
-      [narrow]: 12,
-    },
-    overflowX: {
-      default: "visible",
-      [narrow]: "auto",
-    },
-    scrollSnapType: {
-      default: "none",
-      [narrow]: "x mandatory",
-    },
-    overscrollBehaviorX: "contain",
-    marginInline: {
-      default: 0,
-      [narrow]: -16,
-    },
-    paddingInline: {
-      default: 0,
-      [narrow]: 16,
-    },
-    scrollPaddingInline: 16,
-  },
-  phone: {
-    minWidth: 0,
-    flexShrink: 0,
-    width: {
-      default: "auto",
-      [narrow]: "62vw",
-    },
-    scrollSnapAlign: "start",
   },
 })

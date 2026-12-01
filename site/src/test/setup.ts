@@ -41,3 +41,8 @@ globalThis.IntersectionObserver ??= class {
     return []
   }
 } as unknown as typeof IntersectionObserver
+
+Object.defineProperty(document, "fonts", {
+  value: { ready: Promise.resolve(), addEventListener() {}, removeEventListener() {} },
+  configurable: true,
+})

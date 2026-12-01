@@ -20,3 +20,5 @@ export const links: Record<Platform, Record<Variant, string>> = {
 }
 
 export const platformName: Record<Platform, string> = { macos: "macOS", ios: "iOS" }
+
+export const variantName: Record<Variant, string> = { clean: "Clean", pattern: "Pattern" }

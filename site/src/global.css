@@ -1,4 +1,5 @@
-@layer ui-sdk;
+/* Base rules sit in the lowest layer, so StyleX, which emits its rules in later layers, always wins. */
+@layer base, ui-sdk;
 
 /* Allo, with roundness fixed at 30 and weight and optical size kept as axes (scripts/allo.sh). */
 @font-face {
@@ -6,6 +7,14 @@
   src: url("/fonts/allo-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+@font-face {
+  font-family: "Allo Hex";
+  src: url("/fonts/allo-hex.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 
@@ -36,3 +45,4 @@ img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3, p { margin: 0; }
 p { text-wrap: pretty; }
+}

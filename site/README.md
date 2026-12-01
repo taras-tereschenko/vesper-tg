@@ -1,28 +1,29 @@
 # vesper.taras.page
 
-The product page for Vesper for Telegram. Vite, TypeScript, SolidJS 2 and StyleX, built to static files and served by Cloudflare Workers static assets, like [taras.page](https://taras.page). Set in [Allo](https://allo.joshpuckett.me) by Josh Puckett (OFL). ui-sdk provides the variant toggle, the colour strip, the QR hover cards and the copy button, and exposes the page to browser agents over WebMCP.
+The product page for Vesper for Telegram. Vite, TypeScript, SolidJS 2 and StyleX, built to static files and served by Cloudflare Workers static assets, like [taras.page](https://taras.page). Set in [Allo](https://allo.joshpuckett.me) by Josh Puckett (OFL). The page opens on a poster of the two accent colours, then tells the rest as a Telegram conversation drawn in the theme. ui-sdk provides the chat's Clean/Pattern keys, the QR hover cards and the copy buttons, and exposes the page to browser agents over WebMCP. Icons come from [Hugeicons](https://hugeicons.com) (`@hugeicons/core-free-icons`, rendered by `src/Icon.tsx`, since `@hugeicons/solid-js` targets Solid 1).
 
 ## Run locally
 
 ```sh
 npm install
 npm run dev        # http://localhost:5173
-npm test           # links, QR, toggle, inspector, copy and agent tests (jsdom)
-npm run font       # rebuilds public/fonts/allo-latin.woff2 (needs uv)
+npm test           # links, QR, Clean/Pattern keys, copy and agent tests (jsdom)
+npm run font       # rebuilds the two Allo cuts in public/fonts/ (needs uv)
 npm run build      # dist/
 npm run preview    # serve dist/
 ```
 
-`npm run dev` and `npm run build` first run `scripts/prepare.mjs`, which reads the theme repo next door: it encodes `../showcase/shots/*.png` to AVIF and WebP, and builds the inspector's index maps, all into `src/shots/` (generated, ignored). Screenshots only ever come from `showcase/shots/`, the privacy-checked set.
+`npm run dev` and `npm run build` first run `scripts/prepare.mjs`, which encodes `../showcase/shots/*.png` (the privacy-checked set, the only screenshots the page uses) to AVIF and WebP in `src/shots/` (generated, ignored).
 
 ## Edit
 
-- Links: `src/content.ts`. The inspector's colours, roles and Vesper tokens: `src/swatches.ts`.
-- The inspector: each pixel of `mac-{clean,pattern}-group-index.png` holds the swatch it's painted with (antialiased text counts towards its ink), and `coverage.json` has each swatch's share of the window. Hovering a swatch dims every other pixel on a canvas over the shot.
+- Links: `src/content.ts`. The poster: `src/Poster.tsx`. The conversation, its palette lines and Vesper tokens: `src/Chat.tsx`.
+- The poster's hex codes react to the pointer through Allo's weight and roundness axes (`src/kinetic.ts`), with one wave across them on load; Reduce Motion turns both off.
+- `global.css` keeps its base rules in `@layer base`, below StyleX's layers. Unlayered rules there would override every StyleX margin.
 - Colours, fonts and easing: `src/tokens.stylex.ts`. The page's chrome uses the theme's own values.
-- StyleX drops `border`, `borderTop` and other border shorthands without a warning: write the longhands.
-- Font: `scripts/allo.sh` takes Allo's variable font from the `allo-font` package, pins roundness at 30 (slightly rounded), keeps the weight and optical-size axes, and subsets it to Latin (155 kB, down from 738 kB).
-- `public/og.png` is a screenshot of the macOS shot at 1600×840, saved at 1200×630.
+- StyleX drops `border`, `borderTop` and other border shorthands without a warning, longhands beat shorthands like `padding`, and it tries to evaluate helpers called inside `stylex.attrs()`: keep those to plain `a && b` checks.
+- Fonts: `scripts/allo.sh` cuts two files from the `allo-font` package: text with roundness pinned at 30 (155 kB), and the poster's `# 0-9 A-F` with all three axes (52 kB).
+- `public/og.png` is a screenshot of the poster at 1600×840, saved at 1200×630.
 
 ## Deploy
 
