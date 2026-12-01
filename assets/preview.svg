@@ -4,22 +4,6 @@
       <stop offset="0%" stop-color="#282828"/>
       <stop offset="100%" stop-color="#1c1c1c"/>
     </linearGradient>
-    <linearGradient id="av-orange" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4c3e32"/>
-      <stop offset="100%" stop-color="#2d2620"/>
-    </linearGradient>
-    <linearGradient id="av-green" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#324c45"/>
-      <stop offset="100%" stop-color="#202d29"/>
-    </linearGradient>
-    <linearGradient id="av-blue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#343946"/>
-      <stop offset="100%" stop-color="#21242a"/>
-    </linearGradient>
-    <linearGradient id="av-violet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3a3842"/>
-      <stop offset="100%" stop-color="#242328"/>
-    </linearGradient>
     <clipPath id="win-clip">
       <rect x="24" y="20" width="912" height="560" rx="14"/>
     </clipPath>
@@ -47,7 +31,7 @@
     <text x="128" y="51" fill="#a0a0a0" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12.5">Search</text>
 
     <!-- Chat header -->
-    <circle cx="334" cy="47" r="16" fill="url(#av-orange)"/>
+    <circle cx="334" cy="47" r="16" fill="url(#av-dark)"/>
     <text x="334" y="51.5" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12.5" font-weight="600">V</text>
     <text x="360" y="44" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="14" font-weight="600">Vesper</text>
     <text x="360" y="60" fill="#ffc799" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11.5">online</text>
@@ -62,14 +46,14 @@
     <!-- Sidebar Chat List -->
     <!-- Row 1: Selected (#ffc799 with #000000 text) -->
     <rect x="32" y="82" width="264" height="66" rx="10" fill="#ffc799"/>
-    <circle cx="62" cy="115" r="21" fill="url(#av-orange)"/>
+    <circle cx="62" cy="115" r="21" fill="url(#av-dark)"/>
     <text x="62" y="120.5" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="15" font-weight="600">V</text>
     <text x="94" y="109" fill="#000000" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="600">Vesper</text>
     <text x="284" y="109" text-anchor="end" fill="#000000" opacity="0.6" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11">19:23</text>
     <text x="94" y="129" fill="#000000" opacity="0.7" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12">Voice message (0:14)</text>
 
     <!-- Row 2: Unread active (#ffc799 badge) -->
-    <circle cx="62" cy="184" r="21" fill="url(#av-green)"/>
+    <circle cx="62" cy="184" r="21" fill="url(#av-dark)"/>
     <text x="62" y="189.5" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="15" font-weight="600">E</text>
     <text x="94" y="178" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="600">Elena</text>
     <text x="284" y="178" text-anchor="end" fill="#a0a0a0" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11">18:42</text>
@@ -78,7 +62,7 @@
     <text x="275" y="199" text-anchor="middle" fill="#161616" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11" font-weight="700">3</text>
 
     <!-- Row 3: Muted unread -->
-    <circle cx="62" cy="253" r="21" fill="url(#av-blue)"/>
+    <circle cx="62" cy="253" r="21" fill="url(#av-dark)"/>
     <text x="62" y="258.5" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="14" font-weight="600">TG</text>
     <text x="94" y="247" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="600">Telegram Themes</text>
     <text x="284" y="247" text-anchor="end" fill="#a0a0a0" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11">17:15</text>
@@ -94,7 +78,7 @@
     <text x="94" y="336" fill="#a0a0a0" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="12">#101010 · #FFC799 · #99FFE4</text>
 
     <!-- Row 5: Group chat -->
-    <circle cx="62" cy="391" r="21" fill="url(#av-violet)"/>
+    <circle cx="62" cy="391" r="21" fill="url(#av-dark)"/>
     <text x="62" y="396.5" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="14" font-weight="600">DS</text>
     <text x="94" y="385" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="600">Design Systems</text>
     <text x="284" y="385" text-anchor="end" fill="#a0a0a0" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="11">Mon</text>
