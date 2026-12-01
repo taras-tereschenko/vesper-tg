@@ -16,8 +16,8 @@ A port of the Vesper editor theme to Telegram for macOS (`.palette`) and iOS (`.
 | Element | Behaviour | Source |
 |---|---|---|
 | iOS incoming voice/file button | Glyph is white unless `mediaActiveControl` is exactly `ffffff`, then it's cut out. The same key colours the played waveform. | `ChatMessageInteractiveFileNode.swift` |
-| macOS selected poll circle | Check is white on `webPreviewActivity*` unless that colour is exactly `#ffffff`, then it's cut out to the bubble. | `Appearance.swift` `generatePollIcon` |
-| macOS `webPreviewActivity*` | Also colours link-preview bars, site names and buttons when the author has no name colour (always in outgoing bubbles), plus checklist ticks, the Instant View icon and rich-text quotes. That is why outgoing stays mint and incoming is white. | `ChatPresentationUtils.swift` `webPreviewActivity` |
+| macOS selected poll circle | Check is white on `webPreviewActivity*` unless that colour is exactly `#ffffff`, then it's cut out to the bubble. The faint white-on-peach tick is accepted, because a white fill would also whiten the keys below. | `Appearance.swift` `generatePollIcon` |
+| macOS `webPreviewActivity*` | Via `activityColor`, colours every code block (header and bar) and poll result bar for that direction, whoever the author is. Via `webPreviewActivity`, colours link-preview bars, site names and buttons in outgoing messages. Also checklist ticks, the Instant View icon and rich-text quotes. | `ChatPresentationUtils.swift`, `ChatMessageItem.swift` |
 | macOS selected reaction pill | Solid `accent` for incoming, solid `grayTextBubble_outgoing` for outgoing. No reaction-only key. | `ChatReactionsView.swift` |
 | macOS composer selection (dark) | Uses `accentSelect`, which is also the selected chat row, whose text is forced dark for a light accent. | `TelegramPresentationTheme.swift` |
 | macOS alpha clamp | Many keys, including `selectText*`, are clamped to at least 0.6 alpha. | `ColorPalette.swift` |
