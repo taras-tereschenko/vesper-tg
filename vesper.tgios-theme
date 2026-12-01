@@ -168,13 +168,13 @@ chatList:
   secretIcon: 99ffe4
   pinnedArchiveAvatar:
     background:
-      top: 282828
-      bottom: 1c1c1c
+      top: 343434
+      bottom: 282828
     foreground: ffc799
   unpinnedArchiveAvatar:
     background:
-      top: 232323
-      bottom: 1c1c1c
+      top: 343434
+      bottom: 282828
     foreground: ffc799
   onlineDot: 99ffe4
   storyUnseen:
