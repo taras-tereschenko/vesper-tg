@@ -217,8 +217,8 @@ chat:
       textHighlight: 4dffc799
       accentText: ffc799
       accentControl: ffc799
-      mediaActiveControl: ffffff
-      mediaInactiveControl: 595959
+      mediaActiveControl: 484848
+      mediaInactiveControl: 2c2c2c
       mediaControlInnerBg: 101010
       pendingActivity: 8a8a8a
       fileTitle: ffc799
