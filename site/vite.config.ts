@@ -13,5 +13,6 @@ export default defineConfig({
   plugins: [stylex.vite({ useCSSLayers: true }), solid(), stylexDevCss()],
   optimizeDeps: { exclude: ["@ui-sdk/core"] },
   server: { allowedHosts: [".ts.net"] },
+  preview: { allowedHosts: [".ts.net"] },
   build: { target: "es2022", cssMinify: "lightningcss", assetsInlineLimit: 0 },
 })
