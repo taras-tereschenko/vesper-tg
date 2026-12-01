@@ -1,6 +1,6 @@
 # vesper.taras.page
 
-The product page for Vesper for Telegram. Vite, TypeScript, SolidJS 2 and StyleX, built to static files and served by Cloudflare Workers static assets, like [taras.page](https://taras.page). Set in [Allo](https://allo.joshpuckett.me) by Josh Puckett (OFL). The page opens on a poster of the two accent colours, then tells the rest as a Telegram conversation drawn in the theme. ui-sdk provides the chat's Clean/Pattern keys, the QR hover cards and the copy buttons, and exposes the page to browser agents over WebMCP. Icons come from [Hugeicons](https://hugeicons.com) (`@hugeicons/core-free-icons`, rendered by `src/Icon.tsx`, since `@hugeicons/solid-js` targets Solid 1).
+The product page for Vesper for Telegram. Vite, TypeScript, SolidJS 2 and StyleX, built to static files and served by Cloudflare Workers static assets, like [taras.page](https://taras.page). Set in [Allo](https://allo.joshpuckett.me) by Josh Puckett (OFL). The page opens on the two accent colours set large beside two iPhones, with the install options under them, then shows the macOS window, the iOS chat list and the palette as three messages in a Telegram chat drawn in the theme. ui-sdk provides the chat's Clean/Pattern keys, the QR cards and the copy buttons, and exposes the page to browser agents over WebMCP. Icons come from [Hugeicons](https://hugeicons.com) (`@hugeicons/core-free-icons`, rendered by `src/Icon.tsx`, since `@hugeicons/solid-js` targets Solid 1).
 
 ## Run locally
 
@@ -18,11 +18,11 @@ npm run preview    # serve dist/
 ## Edit
 
 - Links: `src/content.ts`. The poster: `src/Poster.tsx`. The conversation, its palette lines and Vesper tokens: `src/Chat.tsx`.
-- The poster's hex codes rest thin and sharp (wght 300, ROND 0) and swell heavy and round near the pointer through Allo's axes (`src/kinetic.ts`), with one wave across them on load; Reduce Motion turns both off.
+- The poster's hex codes swell a little heavier and rounder near a mouse pointer through Allo's axes (`src/kinetic.ts`); Reduce Motion turns it off. On a computer, an iOS install option opens a QR card instead of the link.
 - `global.css` keeps its base rules in `@layer base`, below StyleX's layers. Unlayered rules there would override every StyleX margin.
 - Colours, fonts and easing: `src/tokens.stylex.ts`. The page's chrome uses the theme's own values.
 - StyleX drops `border`, `borderTop` and other border shorthands without a warning, longhands beat shorthands like `padding`, and it tries to evaluate helpers called inside `stylex.attrs()`: keep those to plain `a && b` checks.
-- Fonts: `scripts/allo.sh` cuts two files from the `allo-font` package: text with roundness pinned at 30 (159 kB), and the poster's `# 0-9 A-F` with all three axes (59 kB). Every number uses ss03 (open 4, straight-tailed 6 and 9) and cv01 (footed 1); times add tabular figures.
+- Fonts: `scripts/allo.sh` cuts two files from the `allo-font` package: text with roundness pinned at 30 (159 kB), and the poster's seven hex glyphs with weight and roundness (11 kB). Every number uses ss03 (open 4, straight-tailed 6 and 9) and cv01 (footed 1); times add tabular figures.
 - `public/og.png` is a screenshot of the poster at 1600×840, saved at 1200×630.
 
 ## Deploy

@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex"
 
 // Vesper's own values: the page is drawn in the theme it describes.
 export const color = stylex.defineVars({
-  page: "#080808",
+  page: "#101010",
   canvas: "#101010",
   bar: "#161616",
   input: "#1c1c1c",

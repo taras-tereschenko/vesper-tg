@@ -70,6 +70,7 @@ export function Pair(props: Omit<ShotProps, "name" | "alt" | "shown"> & {
             shown={props.variant === v}
             priority={props.priority && v === "clean"}
             lazy={props.lazy}
+            style={styles.stacked}
           />
         )}
       </For>
@@ -83,9 +84,11 @@ const styles = stylex.create({
     minWidth: 0,
   },
   layer: {
-    gridArea: "1 / 1",
     display: "block",
     minWidth: 0,
+  },
+  stacked: {
+    gridArea: "1 / 1",
   },
   shown: {
     zIndex: 1,

@@ -1,289 +1,321 @@
 import * as stylex from "@stylexjs/stylex"
-import { For, onSettled, Show } from "solid-js"
+import { For, onSettled } from "solid-js"
 import { repo, variantName, vesper, type Platform, type Variant } from "./content"
-import { QrCodeIcon } from "@hugeicons/core-free-icons"
-import { Icon } from "./Icon"
-import { canScan, InstallLink } from "./InstallLink"
+import { canScan, InstallLink, onIOS } from "./InstallLink"
 import { kinetic } from "./kinetic"
 import { Shot } from "./Shots"
 import { color, ease } from "./tokens.stylex"
 
-const options: { platform: Platform; variant: Variant; name: string }[] = [
-  { platform: "macos", variant: "clean", name: "macOS" },
-  { platform: "macos", variant: "pattern", name: "macOS" },
-  { platform: "ios", variant: "clean", name: "iOS" },
-  { platform: "ios", variant: "pattern", name: "iOS" },
+const options: { platform: Platform; variant: Variant; name: string; hint: string }[] = [
+  { platform: "macos", variant: "clean", name: "macOS", hint: "Solid canvas" },
+  { platform: "macos", variant: "pattern", name: "macOS", hint: "Telegram's doodles" },
+  { platform: "ios", variant: "clean", name: "iOS", hint: "Solid canvas" },
+  { platform: "ios", variant: "pattern", name: "iOS", hint: "Telegram's doodles" },
 ]
+const yours: Platform = onIOS ? "ios" : "macos"
 
-function Glyphs(props: { text: string }) {
-  return <For each={[...props.text]}>{(c) => <span {...stylex.attrs(styles.glyph)} data-glyph>{c}</span>}</For>
+function Hex(props: { text: string; style: stylex.StyleXStyles }) {
+  return (
+    <p {...stylex.attrs(styles.hex, props.style)} aria-hidden="true">
+      <For each={[...props.text]}>{(c) => <span {...stylex.attrs(styles.glyph)} data-glyph>{c}</span>}</For>
+    </p>
+  )
 }
 
 export function Poster() {
-  let root: HTMLElement | undefined
-  onSettled(() => (root ? kinetic(root) : undefined))
+  let type: HTMLElement | undefined
+  onSettled(() => (type ? kinetic(type) : undefined))
+
   return (
-    <section ref={(el) => (root = el)} {...stylex.attrs(styles.poster)} aria-labelledby="title">
-      <div {...stylex.attrs(styles.frame)}>
+    <section {...stylex.attrs(styles.poster)} aria-labelledby="title">
       <header {...stylex.attrs(styles.top)}>
-        <h1 id="title" {...stylex.attrs(styles.title)}>
-          <strong {...stylex.attrs(styles.strong)}>Vesper</strong> for Telegram
-        </h1>
-        <p {...stylex.attrs(styles.about)}>
-          <a {...stylex.attrs(styles.aboutLink)} href={vesper}>
-            Rauno Freiberg's editor theme
-          </a>
-          , ported to macOS and iOS
-        </p>
-      </header>
-
-      <div {...stylex.attrs(styles.art)}>
-        <p {...stylex.attrs(styles.hex, styles.orange)} aria-hidden="true">
-          <Glyphs text="#FFC799" />
-        </p>
-        <p {...stylex.attrs(styles.hex, styles.mint)} aria-hidden="true">
-          <Glyphs text="#99FFE4" />
-        </p>
-        <Shot
-          name="ios-clean-group"
-          alt="Telegram for iOS in Vesper: a group chat with a code block, a poll and a voice message."
-          sizes="(min-width: 720px) 24vw, 40vw"
-          priority
-          style={[styles.phone, styles.phoneA]}
-        />
-        <Shot
-          name="ios-pattern-dm"
-          alt="Telegram for iOS in Vesper Pattern: a direct message on the doodle wallpaper, with your replies in peppermint-tinted bubbles."
-          sizes="(min-width: 720px) 22vw, 36vw"
-          style={[styles.phone, styles.phoneB]}
-        />
-        <p {...stylex.attrs(styles.note, styles.noteA)}>
-          <strong {...stylex.attrs(styles.noteHead)}>Orange is what you press.</strong>
-          Links, buttons, badges, the open chat.
-        </p>
-        <p {...stylex.attrs(styles.note, styles.noteB)}>
-          <strong {...stylex.attrs(styles.noteHead)}>Peppermint is what you send.</strong>
-          Your messages, replies, read ticks and code.
-        </p>
-      </div>
-
-      <nav {...stylex.attrs(styles.install)} aria-label="Install">
-        <For each={options}>
-          {(o) => (
-            <InstallLink platform={o.platform} variant={o.variant} style={styles.option}>
-              <span {...stylex.attrs(styles.optionPlatform)}>
-                {o.name}
-                <Show when={o.platform === "ios" && canScan}>
-                  <Icon icon={QrCodeIcon} size={17} style={styles.scan} />
-                </Show>
-              </span>
-              <span {...stylex.attrs(styles.optionName)}>{variantName[o.variant]}</span>
-            </InstallLink>
-          )}
-        </For>
-      </nav>
-      <p {...stylex.attrs(styles.foot)}>
-        <span>Everything else is Vesper's greys.{canScan ? " On a computer, the iOS ones show a code to scan." : ""}</span>
-        <a {...stylex.attrs(styles.aboutLink)} href={repo}>
+        <div {...stylex.attrs(styles.heading)}>
+          <h1 id="title" {...stylex.attrs(styles.title)}>
+            Vesper for Telegram
+          </h1>
+          <p {...stylex.attrs(styles.lead)}>
+            A dark theme for Telegram on macOS and iOS, ported from{" "}
+            <a {...stylex.attrs(styles.leadLink)} href={vesper}>
+              Rauno Freiberg's Vesper
+            </a>
+            .
+          </p>
+        </div>
+        <a {...stylex.attrs(styles.source)} href={repo}>
           Source
         </a>
-      </p>
+      </header>
+
+      <div {...stylex.attrs(styles.stage)}>
+        <div ref={(el) => (type = el)} {...stylex.attrs(styles.type)}>
+          <Hex text="#FFC799" style={styles.orange} />
+          <Hex text="#99FFE4" style={styles.mint} />
+        </div>
+
+        <div {...stylex.attrs(styles.notes)}>
+          <p {...stylex.attrs(styles.note)}>
+            <span {...stylex.attrs(styles.noteHead)}>Orange is what you press.</span> Links, buttons, badges and the
+            chat you have open.
+          </p>
+          <p {...stylex.attrs(styles.note)}>
+            <span {...stylex.attrs(styles.noteHead)}>Peppermint is what you send.</span> Your messages, replies, read
+            ticks and code.
+          </p>
+        </div>
+
+        <div {...stylex.attrs(styles.phones)}>
+          <Shot
+            name="ios-clean-group"
+            alt="Telegram for iOS in Vesper Clean: a group chat with a code block, a poll and a voice message."
+            sizes="(min-width: 960px) 250px, 44vw"
+            priority
+            style={styles.phone}
+          />
+          <Shot
+            name="ios-pattern-dm"
+            alt="Telegram for iOS in Vesper Pattern: a direct message on the doodle wallpaper."
+            sizes="(min-width: 960px) 250px, 44vw"
+            style={styles.phone}
+          />
+        </div>
+
+        <nav {...stylex.attrs(styles.install)} aria-labelledby="add">
+          <p id="add" {...stylex.attrs(styles.installHead)}>
+            <span {...stylex.attrs(styles.installTitle)}>Add to Telegram</span>
+            <span>
+              {canScan ? "iOS options show a code to scan with your iPhone." : "Telegram asks before it applies the theme."}
+            </span>
+          </p>
+          <div {...stylex.attrs(styles.cells)}>
+            <For each={options}>
+              {(o) => (
+                <InstallLink
+                  platform={o.platform}
+                  variant={o.variant}
+                  style={[styles.cell, o.platform === yours && o.variant === "clean" && styles.yours]}
+                >
+                  <span {...stylex.attrs(styles.cellPlatform)}>{o.name}</span>
+                  <span {...stylex.attrs(styles.cellName)}>{variantName[o.variant]}</span>
+                  <span {...stylex.attrs(styles.cellHint)}>{o.hint}</span>
+                </InstallLink>
+              )}
+            </For>
+          </div>
+        </nav>
       </div>
     </section>
   )
 }
 
-// One poster unit: a hundredth of the width, or less when that's what keeps the poster, the install bar
-// and its note on one screen.
-const u = (n: number) => `calc(min(1vw, (100svh - 250px) / 52) * ${n})`
+const wide = "@media (min-width: 960px)"
 const narrow = "@media (max-width: 719px)"
 
 const styles = stylex.create({
   poster: {
-    backgroundColor: "#000000",
+    maxWidth: 1360,
+    marginInline: "auto",
     paddingInline: {
       default: 40,
       [narrow]: 16,
     },
+    paddingTop: "max(32px, env(safe-area-inset-top))",
     paddingBottom: {
-      default: 40,
-      [narrow]: 28,
+      default: 96,
+      [narrow]: 56,
     },
-    overflow: "hidden",
-  },
-  frame: {
-    maxWidth: { default: u(100), [narrow]: "none" },
-    marginInline: "auto",
   },
   top: {
     display: "flex",
-    alignItems: "baseline",
+    alignItems: "start",
     justifyContent: "space-between",
-    flexWrap: "wrap",
-    columnGap: 24,
-    rowGap: 4,
-    paddingBlock: {
-      default: 28,
-      [narrow]: 20,
-    },
-    paddingTop: "max(28px, env(safe-area-inset-top))",
+    gap: 24,
+  },
+  heading: {
+    display: "grid",
+    gap: 6,
   },
   title: {
-    fontSize: 15,
-    fontWeight: 400,
-    color: color.muted,
-  },
-  strong: {
-    color: color.text,
+    fontSize: 22,
+    lineHeight: 1.2,
     fontWeight: 650,
+    letterSpacing: "-0.015em",
+    color: color.text,
   },
-  about: {
-    fontSize: 14,
-    color: color.faint,
-  },
-  aboutLink: {
+  lead: {
+    fontSize: 16,
+    lineHeight: 1.45,
     color: color.muted,
+    maxWidth: "44em",
+  },
+  leadLink: {
+    color: color.text,
     textDecorationLine: "underline",
     textDecorationColor: color.raised,
     textUnderlineOffset: "0.22em",
-    transitionProperty: "color, text-decoration-color",
+    transitionProperty: "text-decoration-color",
     transitionDuration: "160ms",
     ":hover": {
-      color: color.text,
       textDecorationColor: color.orange,
     },
   },
-  art: {
-    position: "relative",
-    minHeight: {
-      default: u(52),
-      [narrow]: 0,
+  source: {
+    flexShrink: 0,
+    fontSize: 14,
+    color: {
+      default: color.muted,
+      ":hover": color.text,
     },
-    paddingTop: {
-      default: u(1.5),
-      [narrow]: "6vw",
+    textDecoration: "none",
+    paddingTop: 4,
+  },
+  stage: {
+    display: "grid",
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [wide]: "minmax(0, 1fr) auto",
     },
+    gridTemplateAreas: {
+      default: '"type" "install" "notes" "phones"',
+      [wide]: '"type phones" "notes phones" "install install"',
+    },
+    alignItems: "end",
+    columnGap: 56,
+    rowGap: {
+      default: 28,
+      [wide]: 32,
+    },
+    marginTop: {
+      default: 40,
+      [wide]: 56,
+    },
+  },
+  type: {
+    gridArea: "type",
+    containerType: "inline-size",
+    display: "grid",
+    rowGap: "2cqi",
   },
   hex: {
     margin: 0,
     fontFamily: '"Allo Display", "Allo", system-ui, sans-serif',
-    fontFeatureSettings: '"ss03", "cv01"',
+    fontFeatureSettings: '"ss03"',
     fontVariationSettings: '"wght" 620, "ROND" 12',
-    whiteSpace: "nowrap",
-    fontSize: {
-      default: u(17.6),
-      [narrow]: "21vw",
-    },
+    fontSize: "23cqi",
     lineHeight: 0.8,
-    letterSpacing: "-0.04em",
-    fontVariantNumeric: "tabular-nums",
+    letterSpacing: "-0.035em",
+    whiteSpace: "nowrap",
     userSelect: "none",
   },
   glyph: {
     display: "inline-block",
     textAlign: "center",
   },
-  orange: {
-    color: color.orange,
-  },
-  mint: {
-    position: "relative",
-    zIndex: 3,
-    color: color.mint,
-    textAlign: "end",
-    marginTop: {
-      default: "0.06em",
-      [narrow]: "0.5em",
+  orange: { color: color.orange },
+  mint: { color: color.mint },
+  notes: {
+    gridArea: "notes",
+    display: "grid",
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      "@media (min-width: 560px)": "1fr 1fr",
     },
-  },
-  phone: {
-    position: "absolute",
-    filter: "drop-shadow(0 40px 60px rgb(0 0 0 / 0.75))",
-  },
-  phoneA: {
-    left: { default: "50%", [narrow]: "8%" },
-    top: { default: u(1), [narrow]: "16vw" },
-    width: { default: u(21), [narrow]: "44vw" },
-    translate: { default: "-50% 0", [narrow]: "0 0" },
-    rotate: "-4deg",
-  },
-  phoneB: {
-    left: { default: "63%", [narrow]: "50%" },
-    top: { default: u(8), [narrow]: "30vw" },
-    width: { default: u(19), [narrow]: "41vw" },
-    rotate: "5deg",
+    gap: 24,
   },
   note: {
-    position: {
-      default: "absolute",
-      [narrow]: "static",
-    },
-    margin: 0,
-    maxWidth: "16em",
-    fontSize: 15,
+    fontSize: 16,
     lineHeight: 1.45,
     color: color.muted,
-  },
-  noteA: {
-    right: 0,
-    top: u(11),
-    textAlign: { default: "end", [narrow]: "start" },
-    marginTop: { default: 0, [narrow]: "84vw" },
-  },
-  noteB: {
-    left: 0,
-    top: u(31),
-    marginTop: { default: 0, [narrow]: 14 },
+    maxWidth: "24em",
   },
   noteHead: {
-    display: "block",
     color: color.text,
     fontWeight: 550,
   },
-  install: {
-    position: "relative",
-    zIndex: 2,
+  phones: {
+    gridArea: "phones",
     display: "grid",
     gridTemplateColumns: {
-      default: "repeat(4, minmax(0, 1fr))",
-      [narrow]: "repeat(2, minmax(0, 1fr))",
+      default: "1fr 1fr",
+      [wide]: "auto auto",
     },
-    gap: 1,
-    marginTop: { default: u(2), [narrow]: 28 },
-    borderRadius: 16,
-    overflow: "hidden",
-    backgroundColor: color.input,
+    gap: {
+      default: 12,
+      [wide]: 20,
+    },
+    alignSelf: "end",
   },
-  option: {
+  phone: {
+    height: {
+      default: "auto",
+      [wide]: "min(58svh, 540px)",
+    },
+    width: {
+      default: "100%",
+      [wide]: "auto",
+    },
+    aspectRatio: "650 / 1436",
+  },
+  install: {
+    gridArea: "install",
+    display: "grid",
+    gap: 12,
+    marginTop: {
+      default: 0,
+      [wide]: 16,
+    },
+  },
+  installHead: {
+    display: "flex",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    columnGap: 16,
+    rowGap: 2,
+    fontSize: 14,
+    color: color.muted,
+  },
+  installTitle: {
+    color: color.text,
+    fontWeight: 550,
+  },
+  cells: {
+    display: "grid",
+    gridTemplateColumns: {
+      default: "repeat(2, minmax(0, 1fr))",
+      [wide]: "repeat(4, minmax(0, 1fr))",
+    },
+    gap: 8,
+  },
+  cell: {
     display: "grid",
     gap: 2,
-    paddingInline: { default: 22, [narrow]: 16 },
-    paddingTop: 18,
-    paddingBottom: 16,
+    paddingInline: 16,
+    paddingTop: 14,
+    paddingBottom: 14,
+    borderRadius: 14,
     backgroundColor: {
-      default: color.canvas,
-      ":hover": color.bar,
+      default: color.bar,
+      ":hover": color.input,
     },
+    boxShadow: `inset 0 0 0 1px ${color.selection}`,
     color: color.text,
     textDecoration: "none",
-    transitionProperty: "background-color",
+    transitionProperty: "background-color, box-shadow",
     transitionDuration: "160ms",
     transitionTimingFunction: ease.out,
   },
-  optionPlatform: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    fontSize: 13,
-    color: color.faint,
+  yours: {
+    boxShadow: "inset 0 0 0 1px rgb(255 199 153 / 0.45)",
   },
-  scan: {
-    color: color.faint,
+  cellPlatform: {
+    fontSize: 12,
+    color: color.muted,
   },
-  optionName: {
-    fontSize: { default: 21, [narrow]: 18 },
-    fontWeight: 550,
-    letterSpacing: "-0.02em",
+  cellName: {
+    fontSize: 22,
+    lineHeight: 1.15,
+    fontWeight: 600,
+    letterSpacing: "-0.015em",
     color: {
       default: color.text,
       ":is(a:hover > *)": color.orange,
@@ -292,12 +324,8 @@ const styles = stylex.create({
     transitionProperty: "color",
     transitionDuration: "160ms",
   },
-  foot: {
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 16,
-    marginTop: 16,
-    fontSize: 13,
-    color: color.faint,
+  cellHint: {
+    fontSize: 12,
+    color: color.muted,
   },
 })

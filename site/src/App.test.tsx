@@ -23,32 +23,31 @@ test("an agent can find the controls and switch the macOS photo to Pattern", asy
   expect(screen.getByText(/Telegram for macOS, in Pattern\./)).toBeTruthy()
 })
 
-test("the poster and the chat both link every platform and variant to its theme", () => {
+test("install appears once, with every platform and variant linked to its theme", () => {
   render(() => <App />)
   for (const [platform, name] of [["macos", "macOS"], ["ios", "iOS"]] as const) {
     for (const [variant, label] of [["clean", "Clean"], ["pattern", "Pattern"]] as const) {
-      expect(screen.getByRole("link", { name: `${name}, ${label}` }).getAttribute("href")).toBe(links[platform][variant])
-      expect(screen.getByRole("link", { name: `Install ${name} ${label}` }).getAttribute("href")).toBe(
-        links[platform][variant],
-      )
+      const links_ = screen.getAllByRole("link", { name: `Add ${name} ${label} to Telegram` })
+      expect(links_).toHaveLength(1)
+      expect(links_[0].getAttribute("href")).toBe(links[platform][variant])
     }
   }
 })
 
-test("on a computer, an iOS link shows a code to scan", async () => {
+test("on a computer, an iOS option shows a code to scan instead of opening Telegram for macOS", async () => {
   const user = userEvent.setup()
   render(() => <App />)
 
   expect(screen.queryByRole("img", { name: /QR code/ })).toBeNull()
-  await user.hover(screen.getByRole("link", { name: "iOS, Pattern" }))
+  await user.click(screen.getByRole("link", { name: "Add iOS Pattern to Telegram" }))
   await waitFor(() => expect(screen.getByRole("img", { name: "QR code for Vesper Pattern on iOS" })).toBeTruthy())
+  expect(screen.getByRole("link", { name: "Open the link here instead" }).getAttribute("href")).toBe(links.ios.pattern)
 })
 
 test("the chat's Clean and Pattern keys swap the photo, and only the one on show is announced", async () => {
   const user = userEvent.setup()
   render(() => <App />)
 
-  expect(screen.getByRole("img", { name: /^Telegram for macOS in Vesper Clean/ })).toBeTruthy()
   await user.click(screen.getByRole("radio", { name: "Pattern" }))
   flush()
   expect(screen.getByRole("img", { name: /^Telegram for macOS in Vesper Pattern/ })).toBeTruthy()
@@ -59,7 +58,7 @@ test("the chat's Clean and Pattern keys swap the photo, and only the one on show
   expect(screen.getByRole("img", { name: /^Telegram for macOS in Vesper Clean/ })).toBeTruthy()
 })
 
-test("a colour in the code block copies its value", async () => {
+test("a colour in the palette copies its value and keeps it on screen", async () => {
   const user = userEvent.setup()
   const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue()
   render(() => <App />)
@@ -67,12 +66,15 @@ test("a colour in the code block copies its value", async () => {
   const hex = screen.getByRole("button", { name: "Copy #FFC799" })
   await user.click(hex)
   expect(writeText).toHaveBeenCalledWith("#FFC799")
-  await waitFor(() => expect(hex.textContent).toBe("copied"))
+  await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Copied #FFC799"))
+  expect(hex.textContent).toContain("#FFC799")
 })
 
-test("the credits name Rauno Freiberg and link the original theme", () => {
+test("each screenshot appears once and Rauno Freiberg is credited", () => {
   render(() => <App />)
-  const originals = screen.getAllByRole("link", { name: /raunofreiberg\/vesper|Rauno Freiberg's editor theme/ })
-  for (const link of originals) expect(link.getAttribute("href")).toBe("https://github.com/raunofreiberg/vesper")
-  expect(screen.getAllByText(/Rauno Freiberg/).length).toBeGreaterThan(1)
+  for (const name of [/group chat with a code block/, /direct message on the doodle wallpaper/, /the chat list\./, /Clean: a direct message/]) {
+    expect(screen.getAllByRole("img", { name })).toHaveLength(1)
+  }
+  expect(screen.getAllByText(/Rauno Freiberg/).length).toBeGreaterThan(0)
+  expect(screen.getByRole("main")).toBeTruthy()
 })
