@@ -5,7 +5,7 @@ intro:
   statusBar: white
   primaryText: ffffff
   accentText: ffc799
-  disabledText: 525252
+  disabledText: 666666
   startButton: ffc799
   dot: 5e5e5e
 passcode:
@@ -27,7 +27,7 @@ root:
     badgeText: 101010
   navBar:
     button: ffc799
-    disabledButton: 525252
+    disabledButton: 666666
     primaryText: ffffff
     secondaryText: a0a0a0
     control: 7e7e7e
@@ -69,7 +69,7 @@ list:
   itemHighlightedBg: 1f1f1f
   blocksSeparator: 222222
   plainSeparator: 222222
-  disclosureArrow: 5e5e5e
+  disclosureArrow: 7e7e7e
   sectionHeaderText: 8a8a8a
   freeText: 8a8a8a
   freeTextError: ff8080
@@ -89,7 +89,7 @@ list:
       bg: 2e2e2e
       fg: ffffff
     destructive:
-      bg: c94f4f
+      bg: c44a4a
       fg: ffffff
     constructive:
       bg: 267a63
@@ -152,7 +152,7 @@ chatList:
   pendingIndicator: 8a8a8a
   failedFill: ff8080
   failedFg: 101010
-  muteIcon: 666666
+  muteIcon: 7e7e7e
   unreadBadgeActiveBg: ffc799
   unreadBadgeActiveText: 101010
   unreadBadgeInactiveBg: 808080
@@ -184,8 +184,8 @@ chatList:
     top: 99ffe4
     bottom: 5cc9aa
   storySeen:
-    top: 2e2e2e
-    bottom: 2e2e2e
+    top: 707070
+    bottom: 707070
 chat:
   defaultWallpaper: 101010
   animateMessageColors: false
@@ -222,8 +222,8 @@ chat:
       textHighlight: 4dffc799
       accentText: ffc799
       accentControl: ffc799
-      mediaActiveControl: 484848
-      mediaInactiveControl: 2c2c2c
+      mediaActiveControl: 666666
+      mediaInactiveControl: 343434
       mediaControlInnerBg: 101010
       pendingActivity: 8a8a8a
       fileTitle: ffc799
@@ -391,7 +391,7 @@ chat:
     panelSeparator: b3222222
     panelControlAccent: ffc799
     panelControl_v2: ffffff
-    panelControlDisabled: 525252
+    panelControlDisabled: 666666
     panelControlDestructive: ff8080
     inputBg: f21a1a1a
     inputStroke: 262626
@@ -457,7 +457,7 @@ actionSheet:
   opaqueItemSeparator: 222222
   standardActionText: ffc799
   destructiveActionText: ff8080
-  disabledActionText: 525252
+  disabledActionText: 666666
   primaryText: ffffff
   secondaryText: 8a8a8a
   controlAccent: ffc799
