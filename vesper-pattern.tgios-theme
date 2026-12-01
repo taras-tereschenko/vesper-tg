@@ -187,7 +187,7 @@ chatList:
     top: 707070
     bottom: 707070
 chat:
-  defaultWallpaper: T7LjEHVuYVIFAAAAS7NH4xQl6jY 404040 -30 343434 383838 2c2c2c
+  defaultWallpaper: T7LjEHVuYVIFAAAAS7NH4xQl6jY 404040 -50 343434 383838 2c2c2c
   animateMessageColors: false
   message:
     incoming:

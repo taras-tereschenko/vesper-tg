@@ -126,4 +126,4 @@ focusAnimationColor = #ffc799
 vibrant = #232323:0.25
 premium = #ffc799
 //Parameter only affects bubble chat mode. Available values: none, builtin, hexColor or url to cloud backgound like a t.me/bg/%slug%
-wallpaper = https://t.me/bg/T7LjEHVuYVIFAAAAS7NH4xQl6jY?bg_color=404040~343434~383838~2c2c2c&intensity=-30
+wallpaper = https://t.me/bg/T7LjEHVuYVIFAAAAS7NH4xQl6jY?bg_color=404040~343434~383838~2c2c2c&intensity=-50

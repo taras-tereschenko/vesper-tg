@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # over a black base at abs(intensity)% strength (both apps).
 SLUG = "T7LjEHVuYVIFAAAAS7NH4xQl6jY"
 STOPS = ["404040", "343434", "383838", "2c2c2c"]
-INTENSITY = -30
+INTENSITY = -50
 
 VARIANTS = [
     (
