@@ -26,6 +26,8 @@ html {
   color: #ffffff;
   font-family: "Allo", system-ui, sans-serif;
   font-optical-sizing: auto;
+  /* Allo's open 4 and straight-tailed 6 and 9 (ss03) and the footed 1 (cv01), for every number on the page. */
+  font-feature-settings: "ss03", "cv01";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;

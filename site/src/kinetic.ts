@@ -2,8 +2,8 @@
 // nears it, and eases back when it leaves. Every glyph sits in a cell measured at its resting weight, so a
 // heavier neighbour never pushes the others sideways.
 
-const rest = { wght: 620, rond: 12 }
-const peak = { wght: 900, rond: 100 }
+const rest = { wght: 300, rond: 0 }
+const peak = { wght: 760, rond: 100 }
 
 type Glyph = { el: HTMLElement; x: number; y: number; t: number; target: number }
 
@@ -31,7 +31,7 @@ export function kinetic(root: HTMLElement) {
       g.y = box.top + box.height / 2 + scrollY
     }
     const size = parseFloat(getComputedStyle(glyphs[0]?.el ?? root).fontSize) || 160
-    radius = size * 0.95
+    radius = size * 0.8
   }
 
   const paint = (g: Glyph) => {

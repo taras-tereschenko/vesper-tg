@@ -18,11 +18,11 @@ npm run preview    # serve dist/
 ## Edit
 
 - Links: `src/content.ts`. The poster: `src/Poster.tsx`. The conversation, its palette lines and Vesper tokens: `src/Chat.tsx`.
-- The poster's hex codes react to the pointer through Allo's weight and roundness axes (`src/kinetic.ts`), with one wave across them on load; Reduce Motion turns both off.
+- The poster's hex codes rest thin and sharp (wght 300, ROND 0) and swell heavy and round near the pointer through Allo's axes (`src/kinetic.ts`), with one wave across them on load; Reduce Motion turns both off.
 - `global.css` keeps its base rules in `@layer base`, below StyleX's layers. Unlayered rules there would override every StyleX margin.
 - Colours, fonts and easing: `src/tokens.stylex.ts`. The page's chrome uses the theme's own values.
 - StyleX drops `border`, `borderTop` and other border shorthands without a warning, longhands beat shorthands like `padding`, and it tries to evaluate helpers called inside `stylex.attrs()`: keep those to plain `a && b` checks.
-- Fonts: `scripts/allo.sh` cuts two files from the `allo-font` package: text with roundness pinned at 30 (155 kB), and the poster's `# 0-9 A-F` with all three axes (52 kB).
+- Fonts: `scripts/allo.sh` cuts two files from the `allo-font` package: text with roundness pinned at 30 (159 kB), and the poster's `# 0-9 A-F` with all three axes (59 kB). Every number uses ss03 (open 4, straight-tailed 6 and 9) and cv01 (footed 1); times add tabular figures.
 - `public/og.png` is a screenshot of the poster at 1600×840, saved at 1200×630.
 
 ## Deploy

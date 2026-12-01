@@ -41,6 +41,7 @@ type BubbleProps = {
   tail?: boolean
   flush?: boolean
   onPhoto?: boolean
+  caption?: JSX.Element
   gap?: boolean
   children: JSX.Element
   after?: JSX.Element
@@ -71,6 +72,13 @@ function Bubble(props: BubbleProps) {
         )}
       >
         {props.children}
+        <Show when={props.caption}>
+          <p {...stylex.attrs(styles.caption)}>
+            {props.caption}
+            <span {...stylex.attrs(styles.meta, me() && styles.metaMe)}>{props.time}</span>
+          </p>
+        </Show>
+        <Show when={!props.caption}>
         <span
           {...stylex.attrs(
             styles.meta,
@@ -84,6 +92,7 @@ function Bubble(props: BubbleProps) {
             <Icon icon={TickDouble02Icon} size={15} label="Read" style={styles.ticks} />
           </Show>
         </span>
+        </Show>
       </div>
       {props.after}
     </div>
@@ -117,7 +126,6 @@ function Hex(props: { value: string }) {
 const palette: { key: string; hex: string; token: string }[] = [
   { key: "chatBackground", hex: "#101010", token: "editor.background" },
   { key: "background", hex: "#161616", token: "tab.activeBackground" },
-  { key: "bubbleBackgroundTop_outgoing", hex: "#1B2421", token: "diffEditor.insertedLineBackground" },
   { key: "accent", hex: "#FFC799", token: "button.background" },
   { key: "greenUI", hex: "#99FFE4", token: "editorGutter.addedBackground" },
   { key: "grayText", hex: "#A0A0A0", token: "sideBarTitle.foreground" },
@@ -149,13 +157,14 @@ export function Chat() {
         <p {...stylex.attrs(styles.day)}>Today</p>
 
         <Bubble from="them" time="00:38">
-          Hi. I'm Vesper, Rauno Freiberg's editor theme, ported to Telegram one colour at a time.
+          Hi. I'm Vesper for Telegram: Rauno Freiberg's editor theme, ported one colour at a time.
         </Bubble>
         <Bubble
           from="them"
           time="00:38"
           tail
           flush
+          caption={<>Telegram for macOS, in {variantName[variant()]}.</>}
           after={
             <SegmentedControl
               {...stylex.attrs(styles.keyboard, styles.keyboardTwo)}
@@ -182,32 +191,24 @@ export function Chat() {
               lazy
             />
           </div>
-          <p {...stylex.attrs(styles.caption)}>
-            Telegram for macOS, in {variantName[variant()]}.{" "}
-            {variant() === "clean" ? "A solid #101010 canvas behind your chats." : "Telegram's doodles on black."}
-          </p>
         </Bubble>
 
         <Bubble from="me" time="00:40" tail gap>
-          Is there one with the doodles?
+          And on iPhone?
         </Bubble>
-
-        <Bubble from="them" time="00:41" gap>
-          That's Pattern: the same colours, with Telegram's doodles on black. Here it is on an iPhone.
-        </Bubble>
-        <Bubble from="them" time="00:41" tail flush onPhoto>
+        <Bubble from="them" time="00:41" tail flush gap caption="Clean on the left, Pattern on the right.">
           <div {...stylex.attrs(styles.album)}>
             <Pair
-              variant="pattern"
-              name={(v) => `ios-${v}-group`}
-              alt={() => "Telegram for iOS in Vesper Pattern: a group chat."}
+              variant="clean"
+              name={(v) => `ios-${v}-dm`}
+              alt={() => "Telegram for iOS in Vesper Clean: a direct message."}
               sizes="(min-width: 720px) 240px, 40vw"
               lazy
             />
             <Pair
               variant="pattern"
               name={(v) => `ios-${v}-dm`}
-              alt={() => "Telegram for iOS in Vesper Pattern: a direct message."}
+              alt={() => "Telegram for iOS in Vesper Pattern: the same chat on the doodle wallpaper."}
               sizes="(min-width: 720px) 240px, 40vw"
               lazy
             />
@@ -215,16 +216,44 @@ export function Chat() {
         </Bubble>
 
         <Bubble from="me" time="00:42" tail gap>
+          Where do the colours come from?
+        </Bubble>
+        <Bubble from="them" time="00:43" tail gap>
+          Vesper's theme file. Each one takes the value of a token that does the same job in the editor:
+          <div {...stylex.attrs(styles.code)}>
+            <p {...stylex.attrs(styles.codeHead)} translate="no">
+              vesper.palette
+            </p>
+            <div {...stylex.attrs(styles.codeBody)}>
+              <For each={palette}>
+                {(line) => (
+                  <p {...stylex.attrs(styles.codeLine)} translate="no">
+                    <span {...stylex.attrs(styles.codeKey)}>{line.key}</span>
+                    <span {...stylex.attrs(styles.codeOp)}> = </span>
+                    <Hex value={line.hex} />
+                    <span {...stylex.attrs(styles.codeComment)}> // {line.token}</span>
+                  </p>
+                )}
+              </For>
+            </div>
+          </div>
+          Your own bubbles are{" "}
+          <code {...stylex.attrs(styles.inline)} translate="no">
+            diffEditor.insertedLineBackground
+          </code>
+          : Vesper's peppermint at 8% over the canvas.
+        </Bubble>
+
+        <Bubble from="me" time="00:44" tail gap>
           <span {...stylex.attrs(styles.reply)}>
             <span {...stylex.attrs(styles.replyName)}>Vesper for Telegram</span>
-            <span {...stylex.attrs(styles.replyText)}>Hi. I'm Vesper, Rauno Freiberg's editor theme…</span>
+            <span {...stylex.attrs(styles.replyText)}>Hi. I'm Vesper for Telegram: Rauno Freiberg's editor theme…</span>
           </span>
           How do I get it?
         </Bubble>
-
         <Bubble
           from="them"
-          time="00:42"
+          time="00:44"
           tail
           gap
           after={
@@ -245,53 +274,17 @@ export function Chat() {
             </nav>
           }
         >
-          Open one on the device you use, and Telegram asks to apply it.
-          {canScan ? " On a computer, point at an iOS one for a code to scan with your iPhone." : ""}
+          Open one on the device you use, then tap Apply.
+          {canScan ? " On a computer, point at an iOS one for a code to scan." : ""}
         </Bubble>
 
-        <Bubble from="me" time="00:43" tail gap>
-          Where do the colours come from?
-        </Bubble>
-
-        <Bubble from="them" time="00:43" gap>
-          Vesper's theme file. Each Telegram colour takes the value of a token that does the same job in the editor:
-          <div {...stylex.attrs(styles.code)}>
-            <p {...stylex.attrs(styles.codeHead)} translate="no">
-              vesper.palette
-            </p>
-            <div {...stylex.attrs(styles.codeBody)}>
-              <For each={palette}>
-                {(line) => (
-                  <p {...stylex.attrs(styles.codeLine)} translate="no">
-                    <span {...stylex.attrs(styles.codeKey)}>{line.key}</span>
-                    <span {...stylex.attrs(styles.codeOp)}> = </span>
-                    <Hex value={line.hex} />
-                    <span {...stylex.attrs(styles.codeComment)}> // {line.token}</span>
-                  </p>
-                )}
-              </For>
-            </div>
-          </div>
-        </Bubble>
-        <Bubble from="them" time="00:43" tail>
-          Orange is what you press, peppermint is what you send, and the rest is Vesper's greys. A few deeper tones
-          stand in where Telegram draws white icons on top.
-        </Bubble>
-
-        <Bubble from="them" time="00:44" tail gap>
-          The original, by Rauno Freiberg:{" "}
-          <a {...stylex.attrs(styles.link)} href={vesper}>
-            github.com/raunofreiberg/vesper
-          </a>
+        <Bubble from="them" time="00:45" tail gap>
+          The original is by Rauno Freiberg:
           <a {...stylex.attrs(styles.preview)} href={vesper}>
             <span {...stylex.attrs(styles.previewSite)}>GitHub</span>
             <span {...stylex.attrs(styles.previewTitle)}>raunofreiberg/vesper</span>
             <span {...stylex.attrs(styles.previewText)}>Peppermint and orange flavored dark theme</span>
           </a>
-        </Bubble>
-
-        <Bubble from="me" time="00:45" tail gap>
-          Applied it. Thanks!
         </Bubble>
       </div>
 
@@ -331,8 +324,7 @@ const styles = stylex.create({
     position: "sticky",
     top: 0,
     zIndex: 10,
-    backgroundColor: "rgb(22 22 22 / 0.86)",
-    backdropFilter: "blur(16px) saturate(140%)",
+    backgroundColor: color.canvas,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
     borderBottomColor: color.selection,
@@ -369,7 +361,7 @@ const styles = stylex.create({
     gridTemplateColumns: "minmax(0, 1fr)",
     rowGap: 4,
     paddingTop: 24,
-    paddingBottom: 48,
+    paddingBottom: 32,
   },
   day: {
     justifySelf: "center",
@@ -417,8 +409,8 @@ const styles = stylex.create({
     paddingInline: 12,
     paddingBottom: 7,
     borderRadius: 18,
-    fontSize: 16,
-    lineHeight: 1.42,
+    fontSize: 15,
+    lineHeight: 1.45,
     color: color.text,
     overflowWrap: "anywhere",
   },
@@ -454,7 +446,7 @@ const styles = stylex.create({
     marginBottom: -4,
     marginInlineStart: 10,
     fontSize: 11,
-    fontVariantNumeric: "tabular-nums",
+    fontFeatureSettings: '"tnum", "ss03", "cv01"',
     color: color.faint,
   },
   metaMe: {
@@ -491,7 +483,7 @@ const styles = stylex.create({
   caption: {
     paddingTop: 7,
     paddingInline: 9,
-    paddingBottom: 2,
+    paddingBottom: 4,
   },
   album: {
     display: "grid",
@@ -590,7 +582,7 @@ const styles = stylex.create({
   },
   code: {
     marginTop: 8,
-    marginBottom: 2,
+    marginBottom: 8,
     borderRadius: 8,
     overflow: "hidden",
     backgroundColor: color.canvas,
@@ -619,6 +611,12 @@ const styles = stylex.create({
     alignItems: "center",
     whiteSpace: "pre",
     width: "max-content",
+  },
+  inline: {
+    fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
+    fontSize: "0.88em",
+    color: color.mint,
+    overflowWrap: "anywhere",
   },
   codeKey: {
     color: color.text,
@@ -692,12 +690,8 @@ const styles = stylex.create({
     color: color.muted,
   },
   composer: {
-    position: "sticky",
-    bottom: 0,
-    zIndex: 10,
-    paddingTop: 20,
-    paddingBottom: "calc(16px + env(safe-area-inset-bottom))",
-    backgroundImage: `linear-gradient(transparent, ${color.canvas} 45%)`,
+    paddingTop: 8,
+    paddingBottom: "calc(40px + env(safe-area-inset-bottom))",
   },
   composerInner: {
     width: "min(640px, 100% - 32px)",
