@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none">
   <defs>
     <linearGradient id="av-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#282828"/>
-      <stop offset="100%" stop-color="#1c1c1c"/>
+      <stop offset="0%" stop-color="#343434"/>
+      <stop offset="100%" stop-color="#282828"/>
     </linearGradient>
     <clipPath id="win-clip">
       <rect x="24" y="20" width="912" height="560" rx="14"/>
