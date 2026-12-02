@@ -20,7 +20,7 @@ test("an agent can find the controls and switch the macOS photo to Pattern", asy
   expect(result.ok, result.error?.message).toBe(true)
   flush()
   expect(screen.getByRole("img", { name: /^Telegram for macOS in Vesper Pattern/ })).toBeTruthy()
-  expect(screen.getByText(/Telegram for macOS, in Pattern\./)).toBeTruthy()
+  expect(screen.getByText(/my mac with the pattern one/)).toBeTruthy()
 })
 
 test("the poster and the chat both link every platform and variant to its theme", () => {

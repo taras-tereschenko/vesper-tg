@@ -196,16 +196,16 @@ export function Chat() {
             />
           </div>
           <p {...stylex.attrs(styles.caption)}>
-            Telegram for macOS, in {variantName[variant()]}.
+            here's my mac with the {variantName[variant()].toLowerCase()} one
           </p>
         </Bubble>
 
         <Bubble from="me" time="00:40" tail gap>
-          Is there one with the doodles?
+          wait is there one with the doodles
         </Bubble>
 
         <Bubble from="them" time="00:41" gap>
-          Pattern. Same colours, Telegram's doodles.
+          yep that's pattern. same colors, just telegram's doodles behind
         </Bubble>
         <Bubble from="them" time="00:41" tail flush onPhoto>
           <div {...stylex.attrs(styles.album)}>
@@ -227,9 +227,9 @@ export function Chat() {
         <Bubble from="me" time="00:42" tail gap>
           <span {...stylex.attrs(styles.reply)}>
             <span {...stylex.attrs(styles.replyName)}>Vesper for Telegram</span>
-            <span {...stylex.attrs(styles.replyText)}>Pattern. Same colours, Telegram's doodles.</span>
+            <span {...stylex.attrs(styles.replyText)}>yep that's pattern. same colors, just telegram's doodles behind</span>
           </span>
-          How do I get it?
+          ok how do i get it
         </Bubble>
 
         <Bubble
@@ -255,19 +255,19 @@ export function Chat() {
             </nav>
           }
         >
-          Open one on the device you use.
+          tap yours and hit apply
         </Bubble>
 
         <Bubble from="me" time="00:43" tail gap>
-          Where do the colours come from?
+          where'd the colors come from tho
         </Bubble>
 
         <Bubble from="them" time="00:43" gap wide block>
-          Every colour is a Vesper token doing the same job:
+          all straight from vesper, each one does the same job as in the editor
           <Code />
         </Bubble>
         <Bubble from="them" time="00:44" tail block>
-          The original, by Rauno Freiberg:
+          Rauno Freiberg made the original btw
           <a {...stylex.attrs(styles.preview)} href={vesper}>
             <span {...stylex.attrs(styles.previewSite)}>GitHub</span>
             <span {...stylex.attrs(styles.previewTitle)}>raunofreiberg/vesper</span>
