@@ -202,11 +202,11 @@ export function Chat() {
         </Bubble>
 
         <Bubble from="me" time="00:40" tail gap>
-          wait do you have one with the doodle wallpaper?
+          oh damn this looks so good! do you have one with the doodle wallpaper?
         </Bubble>
 
         <Bubble from="them" time="00:41" gap>
-          yeah that's pattern. same colors with the doodles
+          yeah that's pattern, same colors just with the doodles
         </Bubble>
         <Bubble from="them" time="00:41" tail flush onPhoto>
           <div {...stylex.attrs(styles.album)}>
@@ -228,9 +228,9 @@ export function Chat() {
         <Bubble from="me" time="00:42" tail gap>
           <span {...stylex.attrs(styles.reply)}>
             <span {...stylex.attrs(styles.replyName)}>Vesper for Telegram</span>
-            <span {...stylex.attrs(styles.replyText)}>yeah that's pattern. same colors with the doodles</span>
+            <span {...stylex.attrs(styles.replyText)}>yeah that's pattern, same colors just with the doodles</span>
           </span>
-          need this, how do i get it?
+          ok i'm switching to this right now how do i get it?
         </Bubble>
 
         <Bubble
@@ -260,7 +260,7 @@ export function Chat() {
         </Bubble>
 
         <Bubble from="me" time="00:43" tail gap>
-          where'd the colors come from?
+          wait i love these colors too, where'd they come from?
         </Bubble>
 
         <Bubble from="them" time="00:43" gap wide block>
