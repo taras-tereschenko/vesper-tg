@@ -129,11 +129,12 @@ const palette: { key: string; hex: string; token: string }[] = [
   { key: "grayText", hex: "#A0A0A0", token: "sideBarTitle.foreground" },
 ]
 
+// iOS first: its QR cards open upwards, and in the top row they cover the message instead of the macOS keys.
 const keys: { platform: Platform; variant: Variant; name: string }[] = [
-  { platform: "macos", variant: "clean", name: "macOS" },
-  { platform: "macos", variant: "pattern", name: "macOS" },
   { platform: "ios", variant: "clean", name: "iOS" },
   { platform: "ios", variant: "pattern", name: "iOS" },
+  { platform: "macos", variant: "clean", name: "macOS" },
+  { platform: "macos", variant: "pattern", name: "macOS" },
 ]
 
 export function Chat() {
