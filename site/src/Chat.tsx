@@ -314,15 +314,14 @@ const styles = stylex.create({
   },
   // Both bars stay put while the messages scroll between them, as in Telegram. The thread is isolated, so
   // nothing inside it (photo layers, the time pill) can paint over them.
+  // Both bars float as frosted capsules, like Telegram's on iOS: the messages scroll under them, blurred,
+  // and a hairline edge catches a little light along the top.
   head: {
     position: "sticky",
     top: 0,
     zIndex: 20,
-    backgroundColor: color.bar,
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.selection,
-    paddingTop: "env(safe-area-inset-top)",
+    paddingTop: "calc(10px + env(safe-area-inset-top))",
+    paddingBottom: 10,
   },
   headInner: {
     width: "min(720px, 100% - 32px)",
@@ -330,7 +329,13 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: 12,
-    paddingBlock: 12,
+    paddingBlock: 6,
+    paddingInlineStart: 6,
+    paddingInlineEnd: 18,
+    borderRadius: 999,
+    backgroundColor: "rgb(28 28 28 / 0.6)",
+    backdropFilter: "blur(20px) saturate(160%)",
+    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.1), 0 8px 24px rgb(0 0 0 / 0.35)",
   },
   avatar: {
     display: "grid",
@@ -725,11 +730,8 @@ const styles = stylex.create({
     position: "sticky",
     bottom: 0,
     zIndex: 20,
-    backgroundColor: color.bar,
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.selection,
-    paddingBottom: "env(safe-area-inset-bottom)",
+    paddingTop: 10,
+    paddingBottom: "calc(10px + env(safe-area-inset-bottom))",
   },
   composerIcon: {
     flexShrink: 0,
@@ -741,7 +743,13 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: 14,
-    paddingBlock: 10,
+    paddingBlock: 6,
+    paddingInlineStart: 16,
+    paddingInlineEnd: 6,
+    borderRadius: 999,
+    backgroundColor: "rgb(28 28 28 / 0.6)",
+    backdropFilter: "blur(20px) saturate(160%)",
+    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.1), 0 8px 24px rgb(0 0 0 / 0.35)",
   },
   field: {
     flex: 1,
