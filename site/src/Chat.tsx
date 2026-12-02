@@ -312,6 +312,9 @@ const styles = stylex.create({
   head: {
     position: "sticky",
     top: 5,
+    // The same 5px as a margin, so the bar sits as far below the poster as it does below the window edge
+    // once it sticks.
+    marginTop: 5,
     zIndex: 20,
     paddingTop: "calc(5px + env(safe-area-inset-top))",
     paddingBottom: 10,
@@ -682,6 +685,7 @@ const styles = stylex.create({
   composer: {
     position: "sticky",
     bottom: 5,
+    marginBottom: 5,
     zIndex: 20,
     paddingTop: 10,
     paddingBottom: "calc(5px + env(safe-area-inset-bottom))",
