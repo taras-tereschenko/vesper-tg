@@ -72,7 +72,7 @@ test("a colour in the code block copies its value", async () => {
 
 test("the credits name Rauno Freiberg and link the original theme", () => {
   render(() => <App />)
-  const originals = screen.getAllByRole("link", { name: /raunofreiberg\/vesper|Rauno Freiberg's editor theme/ })
+  const originals = screen.getAllByRole("link", { name: /raunofreiberg\/vesper|^Vesper$/ })
   for (const link of originals) expect(link.getAttribute("href")).toBe("https://github.com/raunofreiberg/vesper")
   expect(screen.getAllByText(/Rauno Freiberg/).length).toBeGreaterThan(1)
 })

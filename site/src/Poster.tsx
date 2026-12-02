@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex"
 import { QrCodeIcon } from "@hugeicons/core-free-icons"
 import { For, onSettled, Show } from "solid-js"
-import { repo, variantName, vesper, type Platform, type Variant } from "./content"
+import { variantName, vesper, type Platform, type Variant } from "./content"
 import { Icon } from "./Icon"
 import { canScan, InstallLink } from "./InstallLink"
 import { kinetic } from "./kinetic"
@@ -65,14 +65,12 @@ export function Poster() {
           <h1 id="title" {...stylex.attrs(styles.title)}>
             <strong {...stylex.attrs(styles.strong)}>Vesper</strong> for Telegram
           </h1>
-          <p {...stylex.attrs(styles.about)}>
-            <a {...stylex.attrs(styles.aboutLink)} href={vesper}>
-              Rauno Freiberg's editor theme
-            </a>
-            , ported to macOS and iOS ·{" "}
-            <a {...stylex.attrs(styles.aboutLink)} href={repo}>
-              Source
-            </a>
+          <p {...stylex.attrs(styles.credit)}>
+            Based on{" "}
+            <a {...stylex.attrs(styles.creditLink)} href={vesper}>
+              Vesper
+            </a>{" "}
+            by Rauno Freiberg
           </p>
         </header>
 
@@ -172,11 +170,11 @@ const styles = stylex.create({
     color: color.text,
     fontWeight: 650,
   },
-  about: {
+  credit: {
     fontSize: 14,
     color: color.faint,
   },
-  aboutLink: {
+  creditLink: {
     color: color.muted,
     textDecorationLine: "underline",
     textDecorationColor: color.raised,
@@ -314,9 +312,7 @@ const styles = stylex.create({
   optionName: {
     fontSize: { default: 21, [narrow]: 18 },
     fontWeight: 550,
-    // One gap everywhere: the space between letters and the space between the two lines are both about
-    // 0.07em, and the block sits centred between the header and the install bar.
-    letterSpacing: "0.03em",
+    letterSpacing: "-0.02em",
     color: {
       default: color.text,
       ":is(a:hover > *)": color.orange,
