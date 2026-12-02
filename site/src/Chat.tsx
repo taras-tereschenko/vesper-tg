@@ -10,7 +10,7 @@ import { author, vesper, type Platform, type Variant, variantName } from "./cont
 import { ArrowUp02Icon, TickDouble02Icon } from "@hugeicons/core-free-icons"
 import { Icon } from "./Icon"
 import { canScan, InstallLink } from "./InstallLink"
-import { Pair } from "./Shots"
+import { Pair, Shot } from "./Shots"
 import { color, ease } from "./tokens.stylex"
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -148,9 +148,6 @@ export function Chat() {
       <div {...stylex.attrs(styles.thread)}>
         <p {...stylex.attrs(styles.day)}>Today</p>
 
-        <Bubble from="them" time="00:38">
-          Hi. I'm Vesper, Rauno Freiberg's editor theme, ported to Telegram one colour at a time.
-        </Bubble>
         <Bubble
           from="them"
           time="00:38"
@@ -183,8 +180,7 @@ export function Chat() {
             />
           </div>
           <p {...stylex.attrs(styles.caption)}>
-            Telegram for macOS, in {variantName[variant()]}.{" "}
-            {variant() === "clean" ? "A solid #101010 canvas behind your chats." : "Telegram's doodles on black."}
+            Telegram for macOS, in {variantName[variant()]}.
           </p>
         </Bubble>
 
@@ -193,31 +189,28 @@ export function Chat() {
         </Bubble>
 
         <Bubble from="them" time="00:41" gap>
-          That's Pattern: the same colours, with Telegram's doodles on black. Here it is on an iPhone.
+          Pattern. Same colours, Telegram's doodles.
         </Bubble>
         <Bubble from="them" time="00:41" tail flush onPhoto>
           <div {...stylex.attrs(styles.album)}>
-            <Pair
-              variant="pattern"
-              name={(v) => `ios-${v}-group`}
-              alt={() => "Telegram for iOS in Vesper Pattern: a group chat."}
-              sizes="(min-width: 720px) 240px, 40vw"
-              lazy
-            />
-            <Pair
-              variant="pattern"
-              name={(v) => `ios-${v}-dm`}
-              alt={() => "Telegram for iOS in Vesper Pattern: a direct message."}
-              sizes="(min-width: 720px) 240px, 40vw"
-              lazy
-            />
+            <div {...stylex.attrs(styles.albumItem)}>
+              <Shot name="ios-list" alt="Telegram for iOS in Vesper: the chat list." sizes="(min-width: 720px) 240px, 40vw" lazy />
+            </div>
+            <div {...stylex.attrs(styles.albumItem)}>
+              <Shot
+                name="ios-pattern-group"
+                alt="Telegram for iOS in Vesper Pattern: a group chat on the doodle wallpaper."
+                sizes="(min-width: 720px) 240px, 40vw"
+                lazy
+              />
+            </div>
           </div>
         </Bubble>
 
         <Bubble from="me" time="00:42" tail gap>
           <span {...stylex.attrs(styles.reply)}>
             <span {...stylex.attrs(styles.replyName)}>Vesper for Telegram</span>
-            <span {...stylex.attrs(styles.replyText)}>Hi. I'm Vesper, Rauno Freiberg's editor theme…</span>
+            <span {...stylex.attrs(styles.replyText)}>Pattern. Same colours, Telegram's doodles.</span>
           </span>
           How do I get it?
         </Bubble>
@@ -245,16 +238,15 @@ export function Chat() {
             </nav>
           }
         >
-          Open one on the device you use, and Telegram asks to apply it.
-          {canScan ? " On a computer, point at an iOS one for a code to scan with your iPhone." : ""}
+          Open one on the device you use.
         </Bubble>
 
         <Bubble from="me" time="00:43" tail gap>
           Where do the colours come from?
         </Bubble>
 
-        <Bubble from="them" time="00:43" gap>
-          Vesper's theme file. Each Telegram colour takes the value of a token that does the same job in the editor:
+        <Bubble from="them" time="00:43" tail gap>
+          Vesper's own tokens, one for each job:
           <div {...stylex.attrs(styles.code)}>
             <p {...stylex.attrs(styles.codeHead)} translate="no">
               vesper.palette
@@ -262,27 +254,21 @@ export function Chat() {
             <div {...stylex.attrs(styles.codeBody)}>
               <For each={palette}>
                 {(line) => (
-                  <p {...stylex.attrs(styles.codeLine)} translate="no">
-                    <span {...stylex.attrs(styles.codeKey)}>{line.key}</span>
-                    <span {...stylex.attrs(styles.codeOp)}> = </span>
-                    <Hex value={line.hex} />
-                    <span {...stylex.attrs(styles.codeComment)}> // {line.token}</span>
-                  </p>
+                  <div translate="no">
+                    <p {...stylex.attrs(styles.codeComment)}>// {line.token}</p>
+                    <p {...stylex.attrs(styles.codeLine)}>
+                      <span {...stylex.attrs(styles.codeKey)}>{line.key}</span>
+                      <span {...stylex.attrs(styles.codeOp)}> = </span>
+                      <Hex value={line.hex} />
+                    </p>
+                  </div>
                 )}
               </For>
             </div>
           </div>
         </Bubble>
-        <Bubble from="them" time="00:43" tail>
-          Orange is what you press, peppermint is what you send, and the rest is Vesper's greys. A few deeper tones
-          stand in where Telegram draws white icons on top.
-        </Bubble>
-
         <Bubble from="them" time="00:44" tail gap>
-          The original, by Rauno Freiberg:{" "}
-          <a {...stylex.attrs(styles.link)} href={vesper}>
-            github.com/raunofreiberg/vesper
-          </a>
+          The original, by Rauno Freiberg:
           <a {...stylex.attrs(styles.preview)} href={vesper}>
             <span {...stylex.attrs(styles.previewSite)}>GitHub</span>
             <span {...stylex.attrs(styles.previewTitle)}>raunofreiberg/vesper</span>
@@ -290,9 +276,6 @@ export function Chat() {
           </a>
         </Bubble>
 
-        <Bubble from="me" time="00:45" tail gap>
-          Applied it. Thanks!
-        </Bubble>
       </div>
 
       <footer {...stylex.attrs(styles.composer)}>
@@ -331,8 +314,7 @@ const styles = stylex.create({
     position: "sticky",
     top: 0,
     zIndex: 10,
-    backgroundColor: "rgb(22 22 22 / 0.86)",
-    backdropFilter: "blur(16px) saturate(140%)",
+    backgroundColor: color.bar,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
     borderBottomColor: color.selection,
@@ -493,6 +475,10 @@ const styles = stylex.create({
     paddingInline: 9,
     paddingBottom: 2,
   },
+  albumItem: {
+    display: "grid",
+    minWidth: 0,
+  },
   album: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
@@ -627,7 +613,8 @@ const styles = stylex.create({
     color: color.faint,
   },
   codeComment: {
-    color: "rgb(139 139 139 / 0.58)",
+    color: "#8b8b8b",
+    whiteSpace: "nowrap",
   },
   hex: {
     appearance: "none",
@@ -711,14 +698,12 @@ const styles = stylex.create({
     minWidth: 0,
     paddingBlock: 10,
     paddingInline: 16,
-    borderRadius: 99,
+    borderRadius: 20,
     backgroundColor: color.input,
     boxShadow: `inset 0 0 0 1px ${color.border}`,
     fontSize: 14,
-    color: color.faint,
-    whiteSpace: "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
+    lineHeight: 1.4,
+    color: color.muted,
   },
   fieldLink: {
     color: color.muted,
