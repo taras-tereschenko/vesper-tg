@@ -22,6 +22,8 @@ A port of the Vesper editor theme to Telegram for macOS (`.palette`) and iOS (`.
 | macOS composer selection (dark) | Uses `accentSelect`, which is also the selected chat row, whose text is forced dark for a light accent. | `TelegramPresentationTheme.swift` |
 | macOS alpha clamp | Many keys, including `selectText*`, are clamped to at least 0.6 alpha. | `ColorPalette.swift` |
 | iOS letter avatars | Always Telegram's bright gradients. Saved Messages, Replies and My Notes are always blue. Only Archived Chats (`chatList.*ArchiveAvatar`) is themeable. | `AvatarNode.swift` |
+| macOS record button (Liquid Glass on) | Drawn black, so its dark icon disappears. This is a Telegram bug: with Liquid Glass off the same button shows `redUI`, or `accent` while the pointer is on it. | `ChatRecorderOverlayWindow.swift`, `LiquidGlassShapes.metal` |
+| macOS untinted glass buttons (Liquid Glass off) | Fall back to Apple's dark blur, which is slightly blue, like the "No" button in alerts. With Blur Effects also off, they use `background`. | `LiquidGlassView.swift`, `ModalAlertController.swift` |
 | macOS swipe actions, iOS 26 swipe circles | Icons are hardcoded white. | |
 | Negative wallpaper intensity | Draws a black base with the pattern at abs(intensity)%. | `WallpaperCache.swift` |
 
