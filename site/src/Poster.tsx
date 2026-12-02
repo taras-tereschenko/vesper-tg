@@ -29,10 +29,15 @@ function Lines(props: { line: Line }) {
           aria-hidden="true"
         >
           <For each={[...text[l]]}>
-            {(c) => (
-              <span {...stylex.attrs(styles.glyph, c === "#" && styles.hash)} data-glyph={l === props.line ? "" : undefined}>
-                {c}
-              </span>
+            {(c, i) => (
+              <>
+                <Show when={i() === SPLIT}>
+                  <span {...stylex.attrs(styles.split)} />
+                </Show>
+                <span {...stylex.attrs(styles.glyph)} data-glyph={l === props.line ? "" : undefined}>
+                  {c}
+                </span>
+              </>
             )}
           </For>
         </p>
@@ -41,7 +46,8 @@ function Lines(props: { line: Line }) {
   )
 }
 
-// Both lines sit behind the phones.
+// Both codes run behind the phones: on desktop each line opens a gap after its fourth character and the
+// phones stand in it, their edges over the letters on either side, so the codes read straight through.
 function Type(props: { line: Line; layer: stylex.StyleXStyles }) {
   return (
     <>
@@ -121,6 +127,8 @@ export function Poster() {
 const u = (n: number) => `calc(min(1vw, (100svh - 220px) / 56) * ${n})`
 const narrow = "@media (max-width: 719px)"
 const CELL = 0.64
+const SPLIT = 4 // characters before the phones
+const GAP = 1.92 // em: the phones' width, less the overlap at each edge
 
 
 const styles = stylex.create({
@@ -181,7 +189,7 @@ const styles = stylex.create({
   art: {
     position: "relative",
     minHeight: {
-      default: u(52),
+      default: u(50),
       [narrow]: "158vw",
     },
   },
@@ -197,7 +205,7 @@ const styles = stylex.create({
     position: "absolute",
     inset: 0,
     paddingTop: {
-      default: u(16),
+      default: u(9.5),
       [narrow]: "6vw",
     },
     pointerEvents: "none",
@@ -209,20 +217,16 @@ const styles = stylex.create({
     fontFeatureSettings: '"ss03"',
     fontVariationSettings: '"wght" 760, "ROND" 60',
     whiteSpace: "nowrap",
-    // On desktop nine columns (the second line starts two columns in) take the left 63% of the poster and
-    // the phones stand in the rest; on a phone seven columns fill the width.
+    // On desktop seven columns and the gap fill the poster; on a phone seven columns fill the width.
     fontSize: {
-      default: `calc(${u(63)} / ${9 * CELL})`,
+      default: `calc(${u(100)} / ${7 * CELL + GAP})`,
       [narrow]: `calc((100vw - 32px) / ${7 * CELL})`,
     },
     lineHeight: 0.86,
     userSelect: "none",
   },
   second: {
-    paddingInlineStart: {
-      default: `${2 * CELL}em`,
-      [narrow]: 0,
-    },
+
     marginTop: {
       default: "0.06em",
       [narrow]: "0.12em",
@@ -231,13 +235,16 @@ const styles = stylex.create({
   placeholder: {
     visibility: "hidden",
   },
+  split: {
+    display: { default: "inline-block", [narrow]: "none" },
+    width: `${GAP}em`,
+  },
   // Every character gets the same column, so the two codes line up character over character.
   glyph: {
     display: "inline-block",
     width: `${CELL}em`,
     textAlign: "center",
   },
-  hash: {},
   phone: {
     position: "absolute",
     zIndex: 2,
@@ -246,13 +253,13 @@ const styles = stylex.create({
     gap: { default: u(1.2), [narrow]: "3vw" },
   },
   phoneA: {
-    left: { default: "65%", [narrow]: "6%" },
+    left: { default: "37.5%", [narrow]: "6%" },
     top: { default: u(1), [narrow]: "40vw" },
     width: { default: u(19.5), [narrow]: "40vw" },
     transform: "perspective(1400px) rotateY(32deg)",
   },
   phoneB: {
-    left: { default: "80.5%", [narrow]: "54%" },
+    left: { default: "54%", [narrow]: "54%" },
     top: { default: u(5), [narrow]: "54vw" },
     width: { default: u(18.5), [narrow]: "38vw" },
     transform: "perspective(1400px) rotateY(-32deg)",
