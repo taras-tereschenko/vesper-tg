@@ -124,7 +124,8 @@ export function Poster() {
 // on one screen.
 const u = (n: number) => `calc(min(1vw, (100svh - 220px) / 56) * ${n})`
 const narrow = "@media (max-width: 719px)"
-const CELL = 0.64
+const LINE = 4.05 // em: the width of #FFC799 and of #99FFE4 at this weight and spacing, measured
+const STEP = 0.08 // of the poster's width: how far the bottom code is set right of the top one
 
 
 const styles = stylex.create({
@@ -213,21 +214,20 @@ const styles = stylex.create({
     fontFeatureSettings: '"ss03"',
     fontVariationSettings: '"wght" 760, "ROND" 60',
     whiteSpace: "nowrap",
-    // The full width of the poster, behind the phones; on a phone they fill the width.
+    // Each code is LINE em wide. On desktop the top one starts at the poster's left edge and the bottom one
+    // ends at its right edge, the same distance in from each side, with STEP of the width between them;
+    // on a phone both fill the width.
     fontSize: {
-      default: `calc(${u(100)} / ${7 * CELL})`,
-      [narrow]: `calc((100vw - 32px) / ${7 * CELL})`,
+      default: `calc(${u(100 * (1 - STEP))} / ${LINE})`,
+      [narrow]: `calc((100vw - 32px) / ${LINE})`,
     },
+    letterSpacing: "-0.02em",
     lineHeight: 0.86,
     userSelect: "none",
   },
-  first: {
-    textAlign: { default: "center", [narrow]: "start" },
-    translate: { default: `-${CELL * 0.5}em 0`, [narrow]: "0 0" },
-  },
+  first: {},
   second: {
-    textAlign: { default: "center", [narrow]: "start" },
-    translate: { default: `${CELL * 0.5}em 0`, [narrow]: "0 0" },
+    textAlign: { default: "end", [narrow]: "start" },
     marginTop: {
       default: "0.06em",
       [narrow]: "0.12em",
@@ -236,11 +236,8 @@ const styles = stylex.create({
   placeholder: {
     visibility: "hidden",
   },
-  // Every character gets the same column, so the two codes line up character over character.
   glyph: {
     display: "inline-block",
-    width: `${CELL}em`,
-    textAlign: "center",
   },
   phone: {
     position: "absolute",
