@@ -360,11 +360,14 @@ const styles = stylex.create({
   // Telegram's bar material, sampled from the macOS client: #1C1C1C, a touch lighter towards the top, a
   // bright hairline along the top edge that fades down the sides, and almost none at the bottom.
   glass: {
-    backgroundColor: "rgb(28 28 28 / 0.78)",
-    backgroundImage: "linear-gradient(rgb(255 255 255 / 0.035), transparent 45%)",
-    backdropFilter: "blur(20px) saturate(160%)",
+    backgroundColor: "rgb(28 28 28 / 0.28)",
+    textShadow: "0 0 10px rgb(0 0 0 / 0.55)",
+    backgroundImage: "linear-gradient(rgb(255 255 255 / 0.05), transparent 50%)",
+    // Clear, not frosted: a light tint and a short blur, so what passes underneath stays recognisable.
+    // The backdrop is dimmed instead, which keeps white text readable even over the peach and mint tiles.
+    backdropFilter: "blur(10px) saturate(150%) brightness(0.45)",
     boxShadow:
-      "inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 0 0 1px rgb(255 255 255 / 0.05), inset 0 -1px 0 rgb(255 255 255 / 0.03), 0 6px 20px rgb(0 0 0 / 0.35)",
+      "inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.05), 0 6px 20px rgb(0 0 0 / 0.25)",
     borderRadius: 999,
   },
   headChat: {
