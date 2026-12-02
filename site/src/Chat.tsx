@@ -200,16 +200,16 @@ export function Chat() {
             />
           </div>
           <p {...stylex.attrs(styles.caption)}>
-            ported vesper to telegram, this is the {variantName[variant()].toLowerCase()} one
+            just ported vesper to telegram, this is the {variantName[variant()].toLowerCase()} one
           </p>
         </Bubble>
 
         <Bubble from="me" time="00:40" tail gap>
-          oh wow this looks so good! do you have one with the doodle wallpaper?
+          wait this looks so good is there a doodle wallpaper one?
         </Bubble>
 
         <Bubble from="them" time="00:41" gap>
-          yeah that's pattern, same colors just with the doodles
+          yeah that's pattern, same colors with the doodles
         </Bubble>
         <Bubble from="them" time="00:41" tail flush onPhoto>
           <div {...stylex.attrs(styles.album)}>
@@ -231,9 +231,9 @@ export function Chat() {
         <Bubble from="me" time="00:42" tail gap>
           <span {...stylex.attrs(styles.reply)}>
             <span {...stylex.attrs(styles.replyName)}>Vesper for Telegram</span>
-            <span {...stylex.attrs(styles.replyText)}>yeah that's pattern, same colors just with the doodles</span>
+            <span {...stylex.attrs(styles.replyText)}>yeah that's pattern, same colors with the doodles</span>
           </span>
-          ok i'm switching to this right now how do i get it?
+          ok i'm switching rn how do i get it?
         </Bubble>
 
         <Bubble
@@ -259,15 +259,15 @@ export function Chat() {
             </nav>
           }
         >
-          pick whichever one and telegram will ask to apply it
+          tap one of these and telegram will ask to apply it
         </Bubble>
 
         <Bubble from="me" time="00:43" tail gap>
-          wait i love these colors too, where'd they come from?
+          also love these colors where are they from?
         </Bubble>
 
         <Bubble from="them" time="00:43" gap wide block>
-          straight from the vesper editor theme, each color does the same job here
+          vesper editor theme, kept each one doing the same thing
           <Code />
         </Bubble>
         <Bubble from="them" time="00:44" tail block>
@@ -400,12 +400,12 @@ const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
     rowGap: 4,
-    paddingTop: 24,
-    paddingBottom: 48,
+    paddingTop: 10,
+    paddingBottom: 24,
   },
   day: {
     justifySelf: "center",
-    marginBlock: 10,
+    marginBlock: 14,
     paddingBlock: 3,
     paddingInline: 10,
     borderRadius: 99,
