@@ -41,15 +41,11 @@ function Lines(props: { line: Line }) {
   )
 }
 
-// Both lines sit behind the phones, sharp away from them and softly out of focus around them, so the
-// phones read as what the camera is focused on.
+// Both lines sit behind the phones.
 function Type(props: { line: Line; layer: stylex.StyleXStyles }) {
   return (
     <>
-      <div {...stylex.attrs(styles.layer, styles.sharp, props.layer)}>
-        <Lines line={props.line} />
-      </div>
-      <div {...stylex.attrs(styles.layer, styles.soft, props.layer)}>
+      <div {...stylex.attrs(styles.layer, props.layer)}>
         <Lines line={props.line} />
       </div>
     </>
@@ -125,14 +121,6 @@ export function Poster() {
 const u = (n: number) => `calc(min(1vw, (100svh - 220px) / 56) * ${n})`
 const narrow = "@media (max-width: 719px)"
 
-// Where the phones are, for the focus masks: their centres and a little more than half their size.
-// Desktop: A is u(21) wide at (50%, u(1)), B is u(19) wide at (63%, u(8)); phones are 1436/650 tall.
-const focus = {
-  wide: [`ellipse ${u(17)} ${u(30)} at 50% ${u(24.2)}`, `ellipse ${u(16)} ${u(28)} at calc(63% + ${u(9.5)}) ${u(29)}`],
-  narrow: ["ellipse 27vw 52vw at calc(6% + 20vw) 84.2vw", "ellipse 26vw 50vw at calc(54% + 19vw) 96vw"],
-}
-const inside = (e: string) => `radial-gradient(${e}, black 0%, black 30%, transparent 78%)`
-const outside = (e: string) => `radial-gradient(${e}, transparent 0%, transparent 30%, black 78%)`
 
 const styles = stylex.create({
   poster: {
@@ -214,23 +202,6 @@ const styles = stylex.create({
     pointerEvents: "none",
   },
   behind: { zIndex: 1 },
-  sharp: {
-    maskImage: {
-      default: `${outside(focus.wide[0])}, ${outside(focus.wide[1])}`,
-      [narrow]: `${outside(focus.narrow[0])}, ${outside(focus.narrow[1])}`,
-    },
-    maskComposite: "intersect",
-  },
-  soft: {
-    filter: {
-      default: `blur(${u(0.9)})`,
-      [narrow]: "blur(1.1vw)",
-    },
-    maskImage: {
-      default: `${inside(focus.wide[0])}, ${inside(focus.wide[1])}`,
-      [narrow]: `${inside(focus.narrow[0])}, ${inside(focus.narrow[1])}`,
-    },
-  },
   hex: {
     margin: 0,
     fontFamily: '"Allo Display", "Allo", system-ui, sans-serif',

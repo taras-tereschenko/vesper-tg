@@ -3,23 +3,24 @@ import { Button } from "@ui-sdk/solid/button"
 import { createSignal, For } from "solid-js"
 import { color, ease } from "./tokens.stylex"
 
-type Entry = { role: string; hex: string; token: string }
+type Entry = { role: string; hex: string; token: string; light?: boolean }
 
 const entries: Entry[] = [
-  { role: "Chat background", hex: "#101010", token: "editor.background" },
-  { role: "Bars and sidebar", hex: "#161616", token: "tab.activeBackground" },
-  { role: "Incoming messages", hex: "#1C1C1C", token: "input.background" },
+  { role: "Links, buttons", hex: "#FFC799", token: "button.background", light: true },
+  { role: "Replies, ticks", hex: "#99FFE4", token: "editorGutter.addedBackground", light: true },
   { role: "Your messages", hex: "#1B2421", token: "diffEditor.insertedLineBackground" },
-  { role: "Links and buttons", hex: "#FFC799", token: "button.background" },
-  { role: "Replies, code, ticks", hex: "#99FFE4", token: "editorGutter.addedBackground" },
+  { role: "Chat background", hex: "#101010", token: "editor.background" },
+  { role: "Bars, sidebar", hex: "#161616", token: "tab.activeBackground" },
+  { role: "Their messages", hex: "#1C1C1C", token: "input.background" },
 ]
 
-function Row(props: { entry: Entry }) {
+function Tile(props: { entry: Entry }) {
   const [copied, setCopied] = createSignal(false)
   let timer: ReturnType<typeof setTimeout> | undefined
   return (
     <Button
-      {...stylex.attrs(styles.row)}
+      {...stylex.attrs(styles.tile, props.entry.light ? styles.onLight : styles.onDark)}
+      style={{ "background-color": props.entry.hex }}
       aria-label={`Copy ${props.entry.role} colour ${props.entry.hex}`}
       onClick={async () => {
         clearTimeout(timer)
@@ -32,92 +33,85 @@ function Row(props: { entry: Entry }) {
         }
       }}
     >
-      <span {...stylex.attrs(styles.swatch)} style={{ "background-color": props.entry.hex }} />
-      <span {...stylex.attrs(styles.names)}>
-        <span {...stylex.attrs(styles.role)}>{props.entry.role}</span>
-        <span {...stylex.attrs(styles.token)} translate="no">
-          {props.entry.token}
-        </span>
-      </span>
-      <span {...stylex.attrs(styles.hex, copied() && styles.copied)} translate="no">
+      <span {...stylex.attrs(styles.role)}>{props.entry.role}</span>
+      <span {...stylex.attrs(styles.hex)} translate="no">
         {copied() ? "Copied" : props.entry.hex}
+      </span>
+      <span {...stylex.attrs(styles.token)} translate="no">
+        {props.entry.token}
       </span>
     </Button>
   )
 }
 
-// The palette as a list: what each colour does in Telegram, the Vesper token it comes from, and its value.
+// The palette as a Telegram photo album: one tile per colour, filled with it, tap to copy.
 export function Code() {
   return (
-    <div {...stylex.attrs(styles.list)}>
-      <For each={entries}>{(entry) => <Row entry={entry} />}</For>
+    <div {...stylex.attrs(styles.album)}>
+      <For each={entries}>{(entry) => <Tile entry={entry} />}</For>
     </div>
   )
 }
 
 const styles = stylex.create({
-  list: {
+  album: {
     display: "grid",
+    gridTemplateColumns: {
+      default: "repeat(3, minmax(0, 1fr))",
+      "@media (max-width: 519px)": "repeat(2, minmax(0, 1fr))",
+    },
+    gap: 3,
     marginTop: 10,
-    marginBottom: 6,
-    marginInline: -4,
+    marginBottom: 4,
+    borderRadius: 14,
+    overflow: "hidden",
   },
-  row: {
+  tile: {
     appearance: "none",
     borderWidth: 0,
     borderStyle: "none",
     margin: 0,
     display: "grid",
-    gridTemplateColumns: "28px minmax(0, 1fr) auto",
-    alignItems: "center",
-    columnGap: 12,
-    paddingBlock: 9,
-    paddingInline: 4,
-    borderRadius: 10,
-    backgroundColor: {
-      default: "transparent",
-      ":hover": "rgb(255 255 255 / 0.03)",
-    },
-    color: color.text,
-    fontFamily: "inherit",
+    alignContent: "end",
+    gap: 2,
+    aspectRatio: "4 / 3",
+    paddingInline: 14,
+    paddingBottom: 12,
     textAlign: "start",
+    fontFamily: "inherit",
     cursor: "copy",
-    transitionProperty: "background-color",
-    transitionDuration: "140ms",
+    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.06)",
+    scale: {
+      default: 1,
+      ":active": 0.98,
+    },
+    transitionProperty: "scale",
+    transitionDuration: "120ms",
     transitionTimingFunction: ease.out,
   },
-  swatch: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
-    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.12)",
+  onLight: {
+    color: color.onAccent,
   },
-  names: {
-    display: "grid",
-    minWidth: 0,
-    lineHeight: 1.3,
+  onDark: {
+    color: color.text,
   },
   role: {
-    fontSize: 15,
+    fontSize: 12,
     fontWeight: 500,
+    opacity: 0.7,
+  },
+  hex: {
+    fontSize: 20,
+    lineHeight: 1.1,
+    fontWeight: 650,
+    letterSpacing: "-0.01em",
+    fontFeatureSettings: '"tnum", "ss03"',
   },
   token: {
-    fontSize: 12.5,
-    color: color.faint,
+    fontSize: 11,
+    opacity: 0.55,
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
-  },
-  hex: {
-    minWidth: "5.6em",
-    textAlign: "end",
-    fontSize: 15,
-    fontWeight: 500,
-    fontFeatureSettings: '"tnum", "ss03", "cv01"',
-    letterSpacing: "0.01em",
-    color: color.muted,
-  },
-  copied: {
-    color: color.mint,
   },
 })

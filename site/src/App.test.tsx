@@ -64,7 +64,7 @@ test("a colour in the code block copies its value", async () => {
   const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue()
   render(() => <App />)
 
-  const hex = screen.getByRole("button", { name: "Copy Links and buttons colour #FFC799" })
+  const hex = screen.getByRole("button", { name: "Copy Links, buttons colour #FFC799" })
   await user.click(hex)
   expect(writeText).toHaveBeenCalledWith("#FFC799")
   await waitFor(() => expect(hex.textContent).toContain("Copied"))
