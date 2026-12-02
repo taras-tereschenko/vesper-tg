@@ -219,7 +219,7 @@ const styles = stylex.create({
     margin: 0,
     fontFamily: '"Allo Display", "Allo", system-ui, sans-serif',
     fontFeatureSettings: '"ss03"',
-    fontVariationSettings: '"wght" 760, "ROND" 60',
+    fontVariationSettings: '"wght" 760, "ROND" 30',
     whiteSpace: "nowrap",
     // Each code is LINE em wide. On desktop the top one starts at the poster's left edge and the bottom one
     // ends at its right edge, the same distance in from each side, with STEP of the width between them;
@@ -291,12 +291,13 @@ const styles = stylex.create({
     paddingBottom: 16,
     backgroundColor: {
       default: color.canvas,
-      ":hover": color.bar,
+      ":hover": { default: null, "@media (hover: hover) and (pointer: fine)": color.bar },
     },
+    scale: { default: 1, ":active": 0.985 },
     color: color.text,
     textDecoration: "none",
-    transitionProperty: "background-color",
-    transitionDuration: "160ms",
+    transitionProperty: "background-color, scale",
+    transitionDuration: "140ms",
     transitionTimingFunction: ease.out,
   },
   optionPlatform: {

@@ -5,7 +5,7 @@ import {
   SegmentedControl,
   SegmentedControlItem,
 } from "@ui-sdk/solid/segmented-control"
-import { createSignal, For, onSettled, Show } from "solid-js"
+import { createSignal, For, Show } from "solid-js"
 import { author, vesper, type Platform, type Variant, variantName } from "./content"
 import { ArrowUp02Icon, TickDouble02Icon } from "@hugeicons/core-free-icons"
 import { Code } from "./Code"
@@ -14,27 +14,6 @@ import { canScan, InstallLink } from "./InstallLink"
 import { Pair, Shot } from "./Shots"
 import { color, ease } from "./tokens.stylex"
 
-const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches
-
-// A message arrives the first time it scrolls into view, growing from its tail like a sent one.
-function useArrival() {
-  const [arrived, setArrived] = createSignal(reduced())
-  let el: HTMLElement | undefined
-  onSettled(() => {
-    if (arrived() || !el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        setArrived(true)
-        observer.disconnect()
-      },
-      { rootMargin: "0px 0px -6% 0px" },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  })
-  return [(node: HTMLElement) => (el = node), arrived] as const
-}
 
 type BubbleProps = {
   from: "them" | "me"
@@ -49,18 +28,17 @@ type BubbleProps = {
 }
 
 function Bubble(props: BubbleProps) {
-  const [ref, arrived] = useArrival()
+
   const me = () => props.from === "me"
   const tailMe = () => props.tail === true && props.from === "me"
   const tailThem = () => props.tail === true && props.from === "them"
   return (
     <div
-      ref={ref}
       {...stylex.attrs(
         styles.row,
         me() ? styles.rowMe : styles.rowThem,
         props.gap && styles.rowGap,
-        arrived() ? null : styles.pending,
+
       )}
     >
       <div
@@ -353,9 +331,6 @@ const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
     gap: 4,
-    transitionProperty: "opacity, translate, scale",
-    transitionDuration: "320ms",
-    transitionTimingFunction: ease.out,
   },
   rowThem: {
     justifyItems: "start",
@@ -367,11 +342,6 @@ const styles = stylex.create({
   },
   rowGap: {
     marginTop: 14,
-  },
-  pending: {
-    opacity: 0,
-    translate: "0 10px",
-    scale: 0.97,
   },
   bubble: {
     position: "relative",

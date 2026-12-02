@@ -34,29 +34,31 @@ export function InstallLink(props: Props) {
         </a>
       }
     >
-      <HoverCard delay={120} closeDelay={160}>
+      <HoverCard delay={0} closeDelay={80}>
         <HoverCardTrigger {...stylex.attrs(props.style)} href={href()} aria-label={label()}>
           {props.children}
         </HoverCardTrigger>
         <HoverCardContent {...stylex.attrs(styles.card)} side="top" sideOffset={12}>
           <QR text={href()} label={`QR code for Vesper ${variantName[props.variant]} on iOS`} />
-          <p {...stylex.attrs(styles.text)}>Scan with your iPhone, then tap Apply</p>
+          <p {...stylex.attrs(styles.text)}>Scan with your iPhone</p>
         </HoverCardContent>
       </HoverCard>
     </Show>
   )
 }
 
+// One orange tile: the code and a line under it. It opens the moment the pointer arrives, from the link.
 const styles = stylex.create({
   card: {
     display: "grid",
     justifyItems: "center",
     gap: 10,
-    padding: 12,
-    paddingBottom: 10,
-    borderRadius: 18,
-    backgroundColor: color.bar,
-    boxShadow: `inset 0 0 0 1px ${color.border}, 0 24px 48px rgb(0 0 0 / 0.6)`,
+    paddingTop: 14,
+    paddingInline: 14,
+    paddingBottom: 12,
+    borderRadius: 20,
+    backgroundColor: color.orange,
+    boxShadow: "0 12px 32px rgb(0 0 0 / 0.45)",
     zIndex: 30,
     transformOrigin: "var(--transform-origin)",
     opacity: {
@@ -65,15 +67,19 @@ const styles = stylex.create({
     },
     scale: {
       default: 1,
-      ":is([data-starting-style], [data-ending-style])": 0.94,
+      ":is([data-starting-style], [data-ending-style])": 0.97,
       "@media (prefers-reduced-motion: reduce)": 1,
     },
     transitionProperty: "opacity, scale",
-    transitionDuration: "180ms",
+    transitionDuration: {
+      default: "150ms",
+      ":is([data-ending-style])": "100ms",
+    },
     transitionTimingFunction: ease.out,
   },
   text: {
-    fontSize: 12,
-    color: color.muted,
+    fontSize: 13,
+    fontWeight: 550,
+    color: color.onAccent,
   },
 })

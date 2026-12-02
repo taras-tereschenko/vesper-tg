@@ -92,7 +92,7 @@ const styles = stylex.create({
     opacity: 1,
     transitionProperty: "opacity",
     transitionDuration: {
-      default: "260ms",
+      default: "200ms",
       "@media (prefers-reduced-motion: reduce)": "120ms",
     },
     transitionTimingFunction: ease.out,
@@ -102,7 +102,7 @@ const styles = stylex.create({
     opacity: 0,
     transitionProperty: "opacity",
     transitionDuration: "0s",
-    transitionDelay: "260ms",
+    transitionDelay: "200ms",
   },
   img: {
     width: "100%",

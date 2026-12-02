@@ -1,14 +1,14 @@
-// Allo's weight and roundness axes, driven by the pointer: each glyph swells and rounds off as the pointer
-// nears it, and eases back when it leaves. Glyphs keep their own widths, so a heavier one makes room for
-// itself within its column and never runs into its neighbours.
+// Allo's roundness axis, driven by a mouse: glyphs round off fully as the pointer nears them and ease back
+// when it leaves. Only roundness moves: unlike weight it doesn't change a glyph's width, so nothing on the
+// line shifts.
 
-const rest = { wght: 760, rond: 60 }
-const peak = { wght: 860, rond: 100 }
+const rest = { wght: 760, rond: 30 }
+const peak = { wght: 760, rond: 100 }
 
 type Glyph = { el: HTMLElement; x: number; y: number; t: number; target: number }
 
 export function kinetic(root: HTMLElement) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {}
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return () => {}
 
   const glyphs: Glyph[] = [...root.querySelectorAll<HTMLElement>("[data-glyph]")].map((el) => ({
     el,
@@ -20,7 +20,6 @@ export function kinetic(root: HTMLElement) {
   let pointer: { x: number; y: number } | null = null
   let radius = 160
   let frame = 0
-  let wave: number | null = null
 
   const measure = () => {
     for (const g of glyphs) {
@@ -38,7 +37,7 @@ export function kinetic(root: HTMLElement) {
     g.el.style.fontVariationSettings = `"wght" ${wght.toFixed(1)}, "ROND" ${rond.toFixed(1)}`
   }
 
-  const tick = (now: number) => {
+  const tick = () => {
     let moving = false
     for (const g of glyphs) {
       let target = 0
@@ -46,23 +45,18 @@ export function kinetic(root: HTMLElement) {
         const d = Math.hypot(pointer.x - g.x, pointer.y - g.y)
         target = Math.exp(-((d / radius) ** 2))
       }
-      if (wave !== null) {
-        // The load wave: a crest that crosses the poster from left to right once.
-        const crest = ((now - wave) / 1400) * (innerWidth + radius * 4) - radius * 2
-        target = Math.max(target, Math.exp(-(((g.x - scrollX - crest) / (radius * 1.4)) ** 2)) * 0.85)
-      }
       g.t += (target - g.t) * 0.14
       if (Math.abs(target - g.t) > 0.002) moving = true
       paint(g)
     }
-    if (wave !== null && now - wave > 1400) wave = null
-    frame = moving || wave !== null ? requestAnimationFrame(tick) : 0
+    frame = moving ? requestAnimationFrame(tick) : 0
   }
   const wake = () => {
     if (!frame) frame = requestAnimationFrame(tick)
   }
 
   const onMove = (event: PointerEvent) => {
+    if (event.pointerType !== "mouse") return
     pointer = { x: event.pageX, y: event.pageY }
     wake()
   }
@@ -77,13 +71,7 @@ export function kinetic(root: HTMLElement) {
 
   measure()
   glyphs.forEach(paint)
-  document.fonts?.ready.then(() => {
-    measure()
-    setTimeout(() => {
-      wave = performance.now()
-      wake()
-    }, 350)
-  })
+  document.fonts?.ready.then(measure)
   root.addEventListener("pointermove", onMove)
   root.addEventListener("pointerleave", onLeave)
   addEventListener("resize", onResize)

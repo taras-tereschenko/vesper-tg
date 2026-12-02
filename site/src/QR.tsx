@@ -2,6 +2,7 @@ import * as stylex from "@stylexjs/stylex"
 import { createMemo } from "solid-js"
 import { encode } from "uqr"
 
+// Dark modules on Vesper's orange: still a high-contrast code for any camera, and it reads as the theme.
 export function QR(props: { text: string; label: string }) {
   const code = createMemo(() => encode(props.text, { ecc: "M", border: 0 }))
   const path = createMemo(() => {
@@ -16,12 +17,11 @@ export function QR(props: { text: string; label: string }) {
   return (
     <svg
       {...stylex.attrs(styles.qr)}
-      viewBox={`-2 -2 ${code().size + 4} ${code().size + 4}`}
+      viewBox={`0 0 ${code().size} ${code().size}`}
       role="img"
       aria-label={props.label}
       shape-rendering="crispEdges"
     >
-      <rect x="-2" y="-2" width={code().size + 4} height={code().size + 4} rx="3" fill="#ffffff" />
       <path d={path()} fill="#101010" />
     </svg>
   )
@@ -30,7 +30,7 @@ export function QR(props: { text: string; label: string }) {
 const styles = stylex.create({
   qr: {
     display: "block",
-    width: 148,
-    height: 148,
+    width: 132,
+    height: 132,
   },
 })
