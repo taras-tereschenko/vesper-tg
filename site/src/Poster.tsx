@@ -275,18 +275,17 @@ const styles = stylex.create({
     top: { default: u(1), [narrow]: "40vw" },
     width: { default: u(21), [narrow]: "40vw" },
     translate: { default: "-50% 0", [narrow]: "0 0" },
-    rotate: "-7deg",
+    transform: "perspective(1400px) rotateY(32deg)",
   },
   phoneB: {
     left: { default: "63%", [narrow]: "54%" },
     top: { default: u(8), [narrow]: "54vw" },
     width: { default: u(19), [narrow]: "38vw" },
-    rotate: "-7deg",
+    transform: "perspective(1400px) rotateY(-32deg)",
   },
-  // A plain label, held level while the phone above it leans.
+  // A plain label under each phone.
   caption: {
     justifySelf: "center",
-    rotate: "7deg",
     fontSize: { default: 13, [narrow]: 12 },
     fontWeight: 500,
     letterSpacing: "0.01em",
