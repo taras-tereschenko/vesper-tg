@@ -352,7 +352,10 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 12,
+    gap: {
+      default: 12,
+      [narrow]: 8,
+    },
   },
   // Telegram's bar material, sampled from the macOS client: #1C1C1C, a touch lighter towards the top, a
   // bright hairline along the top edge that fades down the sides, and almost none at the bottom.
@@ -368,7 +371,10 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: 11,
-    minWidth: "min(268px, 100% - 122px)",
+    // Wider than its name, as in Telegram; on a phone it takes the rest of the row, so the gap to the
+    // icons matches the message bar's.
+    flex: { default: "0 1 auto", [narrow]: "1 1 0" },
+    minWidth: { default: "min(268px, 100% - 122px)", [narrow]: 0 },
     height: bar,
     paddingInlineStart: 5,
     paddingInlineEnd: 22,
@@ -546,7 +552,11 @@ const styles = stylex.create({
     insetInlineEnd: 10,
     bottom: 10,
     float: "none",
-    margin: 0,
+    // Longhands, so they beat the caption's margins, which would push the pill off its corner.
+    marginTop: 0,
+    marginBottom: 0,
+    marginInlineStart: 0,
+    marginInlineEnd: 0,
     paddingBlock: 2,
     paddingInline: 7,
     borderRadius: 99,
@@ -745,7 +755,7 @@ const styles = stylex.create({
     marginTop: 6,
     marginBottom: 2,
     paddingBlock: 4,
-    paddingInlineStart: 13,
+    paddingInlineStart: 12,
     paddingInlineEnd: 10,
     borderRadius: 6,
     backgroundImage: `linear-gradient(to right, ${color.orange} 3px, rgb(255 199 153 / 0.06) 3px)`,
@@ -791,7 +801,7 @@ const styles = stylex.create({
     alignItems: "center",
     gap: {
       default: 12,
-      "@media (max-width: 519px)": 8,
+      [narrow]: 8,
     },
   },
   round: {

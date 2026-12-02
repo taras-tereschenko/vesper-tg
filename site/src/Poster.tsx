@@ -159,7 +159,11 @@ const styles = stylex.create({
       default: 28,
       [narrow]: 20,
     },
-    paddingTop: "max(28px, env(safe-area-inset-top))",
+    // The same inset above the title as below the install bar.
+    paddingTop: {
+      default: "max(40px, env(safe-area-inset-top))",
+      [narrow]: "max(28px, env(safe-area-inset-top))",
+    },
   },
   title: {
     outline: "none",
@@ -287,9 +291,11 @@ const styles = stylex.create({
   option: {
     display: "grid",
     gap: 2,
+    // The text's visible edges sit as far from the top and bottom as from the side: a line box carries
+    // a few pixels of air above the small label's caps and below the name's baseline.
     paddingInline: { default: 22, [narrow]: 16 },
-    paddingTop: 18,
-    paddingBottom: 16,
+    paddingTop: { default: 18, [narrow]: 13 },
+    paddingBottom: { default: 16, [narrow]: 11 },
     backgroundColor: {
       default: color.canvas,
       ":hover": { default: null, "@media (hover: hover) and (pointer: fine)": color.bar },

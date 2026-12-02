@@ -59,7 +59,7 @@ const styles = stylex.create({
       default: "repeat(3, minmax(0, 1fr))",
       [narrow]: "repeat(2, minmax(0, 1fr))",
     },
-    gap: 3,
+    gap: 4,
     marginTop: 10,
     marginBottom: 4,
   },
@@ -77,20 +77,20 @@ const styles = stylex.create({
     textAlign: "start",
     fontFamily: "inherit",
     cursor: "copy",
-    // Each tile rounds its own outer corner (8px, concentric with the 18px bubble 12px outside it) and keeps
+    // Each tile rounds its own outer corner (6px, concentric with the 18px bubble 12px outside it) and keeps
     // 2px inner corners, so its hairline follows its own edge instead of being cut by a clip on the grid.
-    borderStartStartRadius: { default: 2, ":first-child": 8 },
+    borderStartStartRadius: { default: 2, ":first-child": 6 },
     borderStartEndRadius: {
       default: 2,
-      ":nth-child(3)": { default: 8, [narrow]: 2 },
-      ":nth-child(2)": { default: 2, [narrow]: 8 },
+      ":nth-child(3)": { default: 6, [narrow]: 2 },
+      ":nth-child(2)": { default: 2, [narrow]: 6 },
     },
     borderEndStartRadius: {
       default: 2,
-      ":nth-child(4)": { default: 8, [narrow]: 2 },
-      ":nth-child(5)": { default: 2, [narrow]: 8 },
+      ":nth-child(4)": { default: 6, [narrow]: 2 },
+      ":nth-child(5)": { default: 2, [narrow]: 6 },
     },
-    borderEndEndRadius: { default: 2, ":last-child": 8 },
+    borderEndEndRadius: { default: 2, ":last-child": 6 },
     boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.06)",
     scale: {
       default: 1,
