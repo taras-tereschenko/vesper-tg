@@ -37,9 +37,6 @@ function Tile(props: { entry: Entry }) {
       <span {...stylex.attrs(styles.hex)} translate="no">
         {copied() ? "Copied" : props.entry.hex}
       </span>
-      <span {...stylex.attrs(styles.token)} translate="no">
-        {props.entry.token}
-      </span>
     </Button>
   )
 }
