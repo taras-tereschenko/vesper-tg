@@ -6,7 +6,7 @@
     "dev": "node scripts/prepare.mjs && vite",
     "prepare:assets": "node scripts/prepare.mjs",
     "font": "bash scripts/allo.sh",
-    "build": "node scripts/prepare.mjs && tsc --noEmit -p tsconfig.json && vite build",
+    "build": "node scripts/prepare.mjs && tsc --noEmit -p tsconfig.json && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "deploy": "npm run build && wrangler deploy"

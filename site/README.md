@@ -9,11 +9,13 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # links, QR, Clean/Pattern keys, copy and agent tests (jsdom)
 npm run font       # rebuilds the two Allo cuts in public/fonts/ (needs uv)
-npm run build      # dist/
+npm run build      # dist/, with the page prerendered into index.html
 npm run preview    # serve dist/
 ```
 
 `npm run dev` and `npm run build` first run `scripts/prepare.mjs`, which encodes `../showcase/shots/*.png` (the privacy-checked set, the only screenshots the page uses) to AVIF and WebP in `src/shots/` (generated, ignored).
+
+`npm run build` ends with `scripts/prerender.mjs`, which renders the page on the server (Solid's `renderToString`, through `src/entry-server.tsx`) and writes it into `dist/index.html`, so the first paint is the page and not an empty document; `src/main.tsx` then hydrates it. Solid's hydration bootstrap is served as a file, since the CSP allows no inline scripts. Anything that depends on the device (iOS, touch) starts out as a computer on both sides and is updated after hydration.
 
 ## Edit
 

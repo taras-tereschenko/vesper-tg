@@ -1,9 +1,9 @@
 import * as stylex from "@stylexjs/stylex"
 import { QrCodeIcon } from "@hugeicons/core-free-icons"
-import { createSignal, For, onSettled, Show } from "solid-js"
+import { For, onSettled, Show } from "solid-js"
 import { variantName, vesper, type Platform, type Variant } from "./content"
 import { Icon } from "./Icon"
-import { canScan, InstallLink } from "./InstallLink"
+import { InstallLink, onIOS } from "./InstallLink"
 import { kinetic } from "./kinetic"
 import { Shot } from "./Shots"
 import { color, ease } from "./tokens.stylex"
@@ -57,15 +57,6 @@ function Type(props: { line: Line; layer: stylex.StyleXStyles }) {
 
 export function Poster() {
   let root: HTMLElement | undefined
-  let art: HTMLDivElement | undefined
-  // The art waits for its three phones: the codes and the screenshots appear together, instead of the
-  // text first and each phone popping in as it decodes. A slow image holds it back for at most 1.2s.
-  const [ready, setReady] = createSignal(false)
-  onSettled(() => {
-    const images = [...(art?.querySelectorAll("img") ?? [])]
-    const decoded = Promise.all(images.map((img) => Promise.resolve(img.decode?.()).catch(() => {})))
-    Promise.race([decoded, new Promise((done) => setTimeout(done, 1200))]).then(() => setReady(true))
-  })
   onSettled(() => (root ? kinetic(root) : undefined))
   return (
     <section ref={(el) => (root = el)} {...stylex.attrs(styles.poster)} aria-labelledby="title">
@@ -83,7 +74,7 @@ export function Poster() {
           </p>
         </header>
 
-        <div ref={(el) => (art = el)} {...stylex.attrs(styles.art, ready() ? styles.artShown : styles.artHidden)}>
+        <div {...stylex.attrs(styles.art)}>
           <p {...stylex.attrs(styles.srOnly)}>#FFC799 and #99FFE4</p>
           <Type line="orange" layer={styles.behind} />
           <div {...stylex.attrs(styles.phone, styles.phoneLeft)}>
@@ -114,7 +105,7 @@ export function Poster() {
               <InstallLink platform={o.platform} variant={o.variant} style={styles.option}>
                 <span {...stylex.attrs(styles.optionPlatform)}>
                   {o.name}
-                  <Show when={o.platform === "ios" && canScan}>
+                  <Show when={o.platform === "ios" && !onIOS()}>
                     <Icon icon={QrCodeIcon} size={17} label="Shows a code to scan" style={styles.scan} />
                   </Show>
                 </span>
@@ -208,18 +199,6 @@ const styles = stylex.create({
       default: u(50),
       [narrow]: "120vw",
     },
-  },
-  artHidden: {
-    opacity: 0,
-  },
-  artShown: {
-    opacity: 1,
-    transitionProperty: "opacity",
-    transitionDuration: {
-      default: "240ms",
-      "@media (prefers-reduced-motion: reduce)": "0s",
-    },
-    transitionTimingFunction: ease.out,
   },
   srOnly: {
     position: "absolute",
@@ -336,7 +315,14 @@ const styles = stylex.create({
     fontSize: 13,
     color: color.faint,
   },
+  // Shown on a computer: CSS knows the pointer before any script runs, so the prerendered page already has
+  // the hint, and an iPad with a trackpad drops it once the device is detected.
   scan: {
+    // The same test as the scan detection: any pointer that isn't a finger.
+    display: {
+      default: "block",
+      "@media (pointer: coarse)": "none",
+    },
     color: color.faint,
   },
   optionName: {

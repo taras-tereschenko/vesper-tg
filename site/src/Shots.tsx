@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex"
-import { For } from "solid-js"
+import { createSignal, For, onSettled } from "solid-js"
 import type { Variant } from "./content"
 import { ease } from "./tokens.stylex"
 
@@ -32,18 +32,32 @@ const size = (name: string) => (name.startsWith("mac-") ? { width: 2200, height:
 
 export function Shot(props: ShotProps) {
   const shown = () => props.shown ?? true
+  // The page is prerendered, so a cached image paints with everything else. One still loading when the
+  // page comes alive (a first visit) fades in when it arrives instead of popping in.
+  let img: HTMLImageElement | undefined
+  const [arriving, setArriving] = createSignal(false)
+  onSettled(() => {
+    if (!img || img.complete) return
+    setArriving(true)
+    const done = () => setArriving(false)
+    img.addEventListener("load", done, { once: true })
+    img.addEventListener("error", done, { once: true })
+  })
   return (
-    <picture {...stylex.attrs(styles.layer, shown() ? styles.shown : styles.hidden, props.style)}>
+    <picture
+      {...stylex.attrs(styles.layer, shown() ? styles.shown : styles.hidden, arriving() && styles.arriving, props.style)}
+    >
       <source type="image/avif" srcset={srcset(props.name, "avif")} sizes={props.sizes} />
       <source type="image/webp" srcset={srcset(props.name, "webp")} sizes={props.sizes} />
       <img
+        ref={(el) => (img = el)}
         {...stylex.attrs(styles.img)}
         src={sources(props.name, "webp").at(-1)!.url}
         alt={shown() ? props.alt : ""}
         aria-hidden={shown() ? undefined : "true"}
         width={size(props.name).width}
         height={size(props.name).height}
-        decoding="async"
+        decoding={props.priority ? "sync" : "async"}
         loading={props.lazy ? "lazy" : undefined}
         fetchpriority={props.priority ? "high" : shown() ? undefined : "low"}
         draggable={false}
@@ -96,6 +110,9 @@ const styles = stylex.create({
       "@media (prefers-reduced-motion: reduce)": "120ms",
     },
     transitionTimingFunction: ease.out,
+  },
+  arriving: {
+    opacity: 0,
   },
   hidden: {
     zIndex: 0,

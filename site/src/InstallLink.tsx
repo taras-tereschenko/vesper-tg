@@ -1,18 +1,26 @@
 import * as stylex from "@stylexjs/stylex"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui-sdk/solid/hover-card"
 import type { JSX } from "@solidjs/web"
-import { Show } from "solid-js"
+import { createSignal, Show } from "solid-js"
 import { links, platformName, variantName, type Platform, type Variant } from "./content"
 import { QR } from "./QR"
 import { ease } from "./tokens.stylex"
 
-// iPadOS reports a Mac user agent; touch points tell them apart.
-export const onIOS =
-  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+// What the device can do is only known in the browser. The prerendered page assumes a computer with no
+// way to scan, the same as the browser's first render, and `detectDevice` updates both after hydration.
+const [onIOS, setOnIOS] = createSignal(false)
+const [canScan, setCanScan] = createSignal(false)
+export { canScan, onIOS }
 
-// A computer can't open an iOS link in Telegram for iOS, so its iOS links show a code to scan.
-export const canScan = !onIOS && !matchMedia("(pointer: coarse)").matches
+export function detectDevice() {
+  // iPadOS reports a Mac user agent; touch points tell them apart.
+  const ios =
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+  setOnIOS(ios)
+  // A computer can't open an iOS link in Telegram for iOS, so its iOS links show a code to scan.
+  setCanScan(!ios && !matchMedia("(pointer: coarse)").matches)
+}
 
 type Props = {
   platform: Platform
@@ -27,7 +35,7 @@ export function InstallLink(props: Props) {
   const label = () => props.label ?? `${platformName[props.platform]}, ${variantName[props.variant]}`
   return (
     <Show
-      when={props.platform === "ios" && canScan}
+      when={props.platform === "ios" && canScan()}
       fallback={
         <a {...stylex.attrs(props.style)} href={href()} aria-label={label()}>
           {props.children}

@@ -10,7 +10,8 @@ const stylexDevCss = (): Plugin => ({
 })
 
 export default defineConfig({
-  plugins: [stylex.vite({ useCSSLayers: true }), solid(), stylexDevCss()],
+  // `ssr: true` compiles hydratable client code and the server render that prerenders index.html.
+  plugins: [stylex.vite({ useCSSLayers: true }), solid({ ssr: true }), stylexDevCss()],
   optimizeDeps: { exclude: ["@ui-sdk/core"] },
   server: { allowedHosts: [".ts.net"] },
   preview: { allowedHosts: [".ts.net"] },
