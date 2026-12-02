@@ -47,7 +47,7 @@ export function InstallLink(props: Props) {
   )
 }
 
-// One dark tile: the code in orange and a line under it. It opens the moment the pointer arrives, from the link.
+// One dark tile: the code and a line under it. It opens the moment the pointer arrives, from the link.
 const styles = stylex.create({
   card: {
     display: "grid",
