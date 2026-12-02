@@ -311,7 +311,12 @@ const styles = stylex.create({
     borderTopStyle: "solid",
     borderTopColor: color.selection,
   },
+  // Both bars stay put while the messages scroll between them, as in Telegram. The thread is isolated, so
+  // nothing inside it (photo layers, the time pill) can paint over them.
   head: {
+    position: "sticky",
+    top: 0,
+    zIndex: 20,
     backgroundColor: color.bar,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -355,6 +360,7 @@ const styles = stylex.create({
     color: color.orange,
   },
   thread: {
+    isolation: "isolate",
     width: "min(720px, 100% - 32px)",
     marginInline: "auto",
     display: "grid",
@@ -710,6 +716,9 @@ const styles = stylex.create({
   // Telegram's message bar, as in the macOS client: a #161616 strip with a paperclip, the text, an emoji
   // button and send.
   composer: {
+    position: "sticky",
+    bottom: 0,
+    zIndex: 20,
     backgroundColor: color.bar,
     borderTopWidth: 1,
     borderTopStyle: "solid",
