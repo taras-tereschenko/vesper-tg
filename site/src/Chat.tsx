@@ -305,11 +305,15 @@ const styles = stylex.create({
   // nothing inside it (photo layers, the time pill) can paint over them.
   // Both bars float as frosted capsules, like Telegram's on iOS: the messages scroll under them, blurred,
   // and a hairline edge catches a little light along the top.
+  // Both bars stop 5px short of the screen edge, with 5px less padding, so they sit where they did. Safari 26
+  // colours its toolbars from a fixed or sticky element touching the edge, and keeps that colour after the
+  // element has scrolled away: a bar that touched the edge left a solid band under the URL bar over the
+  // poster. Off the edge, the toolbars stay clear glass.
   head: {
     position: "sticky",
-    top: 0,
+    top: 5,
     zIndex: 20,
-    paddingTop: "calc(10px + env(safe-area-inset-top))",
+    paddingTop: "calc(5px + env(safe-area-inset-top))",
     paddingBottom: 10,
   },
   headInner: {
@@ -677,10 +681,10 @@ const styles = stylex.create({
   // button and send.
   composer: {
     position: "sticky",
-    bottom: 0,
+    bottom: 5,
     zIndex: 20,
     paddingTop: 10,
-    paddingBottom: "calc(10px + env(safe-area-inset-bottom))",
+    paddingBottom: "calc(5px + env(safe-area-inset-bottom))",
   },
   // On a phone the emoji gives its room to the credit, so "Source" isn't cut off.
   composerIcon: {

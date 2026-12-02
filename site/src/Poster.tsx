@@ -134,9 +134,12 @@ const styles = stylex.create({
       default: 40,
       [narrow]: 16,
     },
+    // Below the install bar, the space a mobile toolbar takes (the large viewport less the small one, 0 on a
+    // desktop): the bar clears the toolbar, and the chat begins past the bottom of the screen, not behind
+    // Safari's floating URL bar.
     paddingBottom: {
-      default: 40,
-      [narrow]: 28,
+      default: "calc(40px + 100lvh - 100svh)",
+      [narrow]: "calc(28px + 100lvh - 100svh)",
     },
     overflow: "hidden",
   },
@@ -197,7 +200,7 @@ const styles = stylex.create({
     alignSelf: "center",
     height: {
       default: u(50),
-      [narrow]: "120vw",
+      [narrow]: "106vw",
     },
   },
   srOnly: {
@@ -262,16 +265,16 @@ const styles = stylex.create({
   },
   phoneCentre: {
     zIndex: 3,
-    top: { default: u(3), [narrow]: "44vw" },
+    top: { default: u(3), [narrow]: "30vw" },
     translate: "-50% 0",
   },
   phoneLeft: {
-    top: { default: u(6.5), [narrow]: "48vw" },
+    top: { default: u(6.5), [narrow]: "34vw" },
     translate: "-140% 0",
     rotate: "-10deg",
   },
   phoneRight: {
-    top: { default: u(6.5), [narrow]: "48vw" },
+    top: { default: u(6.5), [narrow]: "34vw" },
     translate: "40% 0",
     rotate: "10deg",
   },
