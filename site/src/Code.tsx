@@ -53,18 +53,18 @@ export function Code() {
   )
 }
 
+const narrow = "@media (max-width: 519px)"
+
 const styles = stylex.create({
   album: {
     display: "grid",
     gridTemplateColumns: {
       default: "repeat(3, minmax(0, 1fr))",
-      "@media (max-width: 519px)": "repeat(2, minmax(0, 1fr))",
+      [narrow]: "repeat(2, minmax(0, 1fr))",
     },
     gap: 3,
     marginTop: 10,
     marginBottom: 4,
-    borderRadius: 14,
-    overflow: "hidden",
   },
   tile: {
     appearance: "none",
@@ -80,6 +80,20 @@ const styles = stylex.create({
     textAlign: "start",
     fontFamily: "inherit",
     cursor: "copy",
+    // Each tile rounds its own outer corner (8px, concentric with the 18px bubble 12px outside it) and keeps
+    // 2px inner corners, so its hairline follows its own edge instead of being cut by a clip on the grid.
+    borderStartStartRadius: { default: 2, ":first-child": 8 },
+    borderStartEndRadius: {
+      default: 2,
+      ":nth-child(3)": { default: 8, [narrow]: 2 },
+      ":nth-child(2)": { default: 2, [narrow]: 8 },
+    },
+    borderEndStartRadius: {
+      default: 2,
+      ":nth-child(4)": { default: 8, [narrow]: 2 },
+      ":nth-child(5)": { default: 2, [narrow]: 8 },
+    },
+    borderEndEndRadius: { default: 2, ":last-child": 8 },
     boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.06)",
     scale: {
       default: 1,

@@ -7,7 +7,7 @@ import {
 } from "@ui-sdk/solid/segmented-control"
 import { createSignal, For, Show } from "solid-js"
 import { author, vesper, type Platform, type Variant, variantName } from "./content"
-import { ArrowUp02Icon, TickDouble02Icon } from "@hugeicons/core-free-icons"
+import { ArrowUp02Icon, Attachment01Icon, MoreVerticalIcon, Search01Icon, SmileIcon, TickDouble02Icon } from "@hugeicons/core-free-icons"
 import { Code } from "./Code"
 import { Icon } from "./Icon"
 import { canScan, InstallLink } from "./InstallLink"
@@ -23,6 +23,7 @@ type BubbleProps = {
   wide?: boolean
   onPhoto?: boolean
   block?: boolean
+  first?: boolean
   gap?: boolean
   children: JSX.Element
   after?: JSX.Element
@@ -42,6 +43,12 @@ function Bubble(props: BubbleProps) {
   const me = () => props.from === "me"
   const tailMe = () => props.tail === true && props.from === "me"
   const tailThem = () => props.tail === true && props.from === "them"
+  // Telegram joins consecutive bubbles from one sender: the corners between them shrink to 6px on the
+  // sender's side, and only the last one has the tail. `gap` starts a new group; the first bubble does too.
+  const joinTopMe = () => props.gap === undefined && props.first === undefined && props.from === "me"
+  const joinTopThem = () => props.gap === undefined && props.first === undefined && props.from === "them"
+  const joinBottomMe = () => props.tail === undefined && props.from === "me"
+  const joinBottomThem = () => props.tail === undefined && props.from === "them"
   return (
     <div
       {...stylex.attrs(
@@ -57,6 +64,10 @@ function Bubble(props: BubbleProps) {
           me() ? styles.me : styles.them,
           tailMe() && styles.tailMe,
           tailThem() && styles.tailThem,
+          joinTopMe() && styles.joinTopMe,
+          joinTopThem() && styles.joinTopThem,
+          joinBottomMe() && styles.joinBottomMe,
+          joinBottomThem() && styles.joinBottomThem,
           props.flush && styles.flush,
           props.wide === true && styles.wideBubble,
         )}
@@ -132,11 +143,20 @@ export function Chat() {
     <section {...stylex.attrs(styles.chat)} aria-label="About Vesper for Telegram">
       <header {...stylex.attrs(styles.head)}>
         <div {...stylex.attrs(styles.headInner)}>
-          <img src="/favicon.svg" width="40" height="40" alt="" {...stylex.attrs(styles.avatar)} />
+          <span {...stylex.attrs(styles.avatar)} aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+              <path stroke="#FFC799" d="m11.985 15.408l3.242 3.686c1.2 1.365 1.801 2.048 2.43 1.881c.628-.166.844-1.064 1.275-2.861l2.39-9.968c.665-2.768.997-4.151.259-4.834s-2.017-.175-4.575.84L5.14 8.865c-2.046.813-3.069 1.219-3.134 1.917a1 1 0 0 0 0 .214c.063.699 1.084 1.108 3.128 1.927c.925.371 1.388.557 1.72.912q.056.06.108.124c.306.38.436.88.697 1.876l.489 1.867c.253.97.38 1.456.713 1.522s.622-.336 1.201-1.141z" />
+              <path stroke="#99FFE4" d="m11.985 15.408l-.317-.33c-.362-.378-.543-.566-.543-.8s.18-.423.543-.8l3.573-3.724" />
+            </svg>
+          </span>
           <div {...stylex.attrs(styles.headText)}>
             <p {...stylex.attrs(styles.headName)}>Vesper for Telegram</p>
-            <p {...stylex.attrs(styles.headStatus)}>theme for macOS and iOS</p>
+            <p {...stylex.attrs(styles.headStatus)}>online</p>
           </div>
+          <span {...stylex.attrs(styles.headIcons)} aria-hidden="true">
+            <Icon icon={Search01Icon} size={20} />
+            <Icon icon={MoreVerticalIcon} size={20} />
+          </span>
         </div>
       </header>
 
@@ -146,6 +166,7 @@ export function Chat() {
         <Bubble
           from="them"
           time="00:38"
+          first
           tail
           flush
           after={
@@ -241,11 +262,11 @@ export function Chat() {
           Where do the colours come from?
         </Bubble>
 
-        <Bubble from="them" time="00:43" tail gap wide block>
+        <Bubble from="them" time="00:43" gap wide block>
           Every colour is a Vesper token doing the same job:
           <Code />
         </Bubble>
-        <Bubble from="them" time="00:44" tail gap block>
+        <Bubble from="them" time="00:44" tail block>
           The original, by Rauno Freiberg:
           <a {...stylex.attrs(styles.preview)} href={vesper}>
             <span {...stylex.attrs(styles.previewSite)}>GitHub</span>
@@ -258,6 +279,7 @@ export function Chat() {
 
       <footer {...stylex.attrs(styles.composer)}>
         <div {...stylex.attrs(styles.composerInner)}>
+          <Icon icon={Attachment01Icon} size={22} style={styles.composerIcon} />
           <p {...stylex.attrs(styles.field)}>
             Ported by{" "}
             <a {...stylex.attrs(styles.fieldLink)} href={author}>
@@ -269,6 +291,7 @@ export function Chat() {
             </a>
             . Not affiliated with Telegram.
           </p>
+          <Icon icon={SmileIcon} size={22} style={styles.composerIcon} />
           <a {...stylex.attrs(styles.send)} href="#title" aria-label="Back to the top">
             <Icon icon={ArrowUp02Icon} size={20} />
           </a>
@@ -304,11 +327,23 @@ const styles = stylex.create({
     paddingBlock: 12,
   },
   avatar: {
+    display: "grid",
+    placeItems: "center",
+    width: 40,
+    height: 40,
+    flexShrink: 0,
     borderRadius: "50%",
+    backgroundColor: color.input,
   },
   headText: {
     display: "grid",
+    flex: 1,
     lineHeight: 1.3,
+  },
+  headIcons: {
+    display: "flex",
+    gap: 20,
+    color: color.faint,
   },
   headName: {
     fontSize: 15,
@@ -382,6 +417,10 @@ const styles = stylex.create({
   tailThem: {
     borderEndStartRadius: 0,
   },
+  joinTopThem: { borderStartStartRadius: 6 },
+  joinBottomThem: { borderEndStartRadius: 6 },
+  joinTopMe: { borderStartEndRadius: 6 },
+  joinBottomMe: { borderEndEndRadius: 6 },
   tailMe: {
     borderEndEndRadius: 0,
   },
@@ -469,23 +508,22 @@ const styles = stylex.create({
     paddingInline: 9,
     paddingBottom: 2,
   },
-  // The iPhone captures carry a transparent margin round the frame (76px above it at 650px wide, 15px at
-  // the sides, 17px below); trimmed here so the phones sit evenly in the bubble.
+  // The iPhone captures carry a transparent margin round the frame: 76px above it at 650px wide, 15px at
+  // the sides and 17px below. Only the extra 61px on top is trimmed, and the album gets padding of one side
+  // margin, so the space round each phone and between the two is the same.
   albumItem: {
     display: "grid",
     minWidth: 0,
     overflow: "hidden",
-    paddingTop: "1.5%",
   },
   albumShot: {
-    marginTop: "-11.7%",
-    marginInline: "-2.3%",
-    marginBottom: "-2.6%",
+    marginTop: "-9.4%",
   },
   album: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
-    gap: 3,
+    gap: 0,
+    padding: "1.15%",
     overflow: "hidden",
     borderRadius: 15,
   },
@@ -669,25 +707,30 @@ const styles = stylex.create({
     fontSize: 14,
     color: color.muted,
   },
+  // Telegram's message bar, as in the macOS client: a #161616 strip with a paperclip, the text, an emoji
+  // button and send.
   composer: {
-    paddingTop: 8,
-    paddingBottom: "calc(40px + env(safe-area-inset-bottom))",
+    backgroundColor: color.bar,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: color.selection,
+    paddingBottom: "env(safe-area-inset-bottom)",
+  },
+  composerIcon: {
+    flexShrink: 0,
+    color: color.faint,
   },
   composerInner: {
     width: "min(720px, 100% - 32px)",
     marginInline: "auto",
     display: "flex",
     alignItems: "center",
-    gap: 8,
+    gap: 14,
+    paddingBlock: 10,
   },
   field: {
     flex: 1,
     minWidth: 0,
-    paddingBlock: 10,
-    paddingInline: 16,
-    borderRadius: 20,
-    backgroundColor: color.input,
-    boxShadow: `inset 0 0 0 1px ${color.border}`,
     fontSize: 14,
     lineHeight: 1.4,
     color: color.muted,
@@ -705,8 +748,8 @@ const styles = stylex.create({
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    width: 42,
-    height: 42,
+    width: 36,
+    height: 36,
     borderRadius: "50%",
     backgroundColor: color.orange,
     color: color.onAccent,
