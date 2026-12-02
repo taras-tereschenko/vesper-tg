@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex"
 import { createMemo } from "solid-js"
 import { encode } from "uqr"
 
-// Dark modules on Vesper's orange: still a high-contrast code for any camera, and it reads as the theme.
+// Orange modules on the dark card. The iPhone camera reads light-on-dark codes as well as dark-on-light.
 export function QR(props: { text: string; label: string }) {
   const code = createMemo(() => encode(props.text, { ecc: "M", border: 0 }))
   const path = createMemo(() => {
@@ -22,7 +22,7 @@ export function QR(props: { text: string; label: string }) {
       aria-label={props.label}
       shape-rendering="crispEdges"
     >
-      <path d={path()} fill="#101010" />
+      <path d={path()} fill="#ffc799" />
     </svg>
   )
 }
