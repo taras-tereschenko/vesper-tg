@@ -22,7 +22,8 @@
 
 html {
   color-scheme: dark;
-  background: #080808;
+  /* The poster's black, so the frame painted before the page renders is the same colour as the page. */
+  background: #000000;
   color: #ffffff;
   font-family: "Allo", system-ui, sans-serif;
   font-optical-sizing: auto;

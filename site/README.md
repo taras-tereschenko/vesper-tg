@@ -23,7 +23,7 @@ npm run preview    # serve dist/
 - Colours, fonts and easing: `src/tokens.stylex.ts`. The page's chrome uses the theme's own values.
 - StyleX drops `border`, `borderTop` and other border shorthands without a warning, longhands beat shorthands like `padding`, and it tries to evaluate helpers called inside `stylex.attrs()`: keep those to plain `a && b` checks.
 - Fonts: `scripts/allo.sh` cuts two files from the `allo-font` package: text with roundness pinned at 30 (159 kB), and the poster's seven hex glyphs with weight and roundness (11 kB). Every number uses ss03 (open 4, straight-tailed 6 and 9) and cv01 (footed 1); times add tabular figures.
-- `public/og.png` is a screenshot of the poster at 1600×840, saved at 1200×630.
+- `public/og.png` is a screenshot of the poster at 1600×840 (1.5× pixel density), scaled to 1200×630.
 
 ## Deploy
 

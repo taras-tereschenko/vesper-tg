@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex"
 import { QrCodeIcon } from "@hugeicons/core-free-icons"
-import { For, onSettled, Show } from "solid-js"
+import { createSignal, For, onSettled, Show } from "solid-js"
 import { variantName, vesper, type Platform, type Variant } from "./content"
 import { Icon } from "./Icon"
 import { canScan, InstallLink } from "./InstallLink"
@@ -57,6 +57,15 @@ function Type(props: { line: Line; layer: stylex.StyleXStyles }) {
 
 export function Poster() {
   let root: HTMLElement | undefined
+  let art: HTMLDivElement | undefined
+  // The art waits for its three phones: the codes and the screenshots appear together, instead of the
+  // text first and each phone popping in as it decodes. A slow image holds it back for at most 1.2s.
+  const [ready, setReady] = createSignal(false)
+  onSettled(() => {
+    const images = [...(art?.querySelectorAll("img") ?? [])]
+    const decoded = Promise.all(images.map((img) => Promise.resolve(img.decode?.()).catch(() => {})))
+    Promise.race([decoded, new Promise((done) => setTimeout(done, 1200))]).then(() => setReady(true))
+  })
   onSettled(() => (root ? kinetic(root) : undefined))
   return (
     <section ref={(el) => (root = el)} {...stylex.attrs(styles.poster)} aria-labelledby="title">
@@ -74,7 +83,7 @@ export function Poster() {
           </p>
         </header>
 
-        <div {...stylex.attrs(styles.art)}>
+        <div ref={(el) => (art = el)} {...stylex.attrs(styles.art, ready() ? styles.artShown : styles.artHidden)}>
           <p {...stylex.attrs(styles.srOnly)}>#FFC799 and #99FFE4</p>
           <Type line="orange" layer={styles.behind} />
           <div {...stylex.attrs(styles.phone, styles.phoneLeft)}>
@@ -90,6 +99,7 @@ export function Poster() {
               name="ios-pattern-dm"
               alt="Telegram for iOS in Vesper Pattern: a direct message on the doodle wallpaper."
               sizes="(min-width: 720px) 17vw, 34vw"
+              priority
             />
           </div>
           <div {...stylex.attrs(styles.phone, styles.phoneCentre)}>
@@ -198,6 +208,18 @@ const styles = stylex.create({
       default: u(50),
       [narrow]: "120vw",
     },
+  },
+  artHidden: {
+    opacity: 0,
+  },
+  artShown: {
+    opacity: 1,
+    transitionProperty: "opacity",
+    transitionDuration: {
+      default: "240ms",
+      "@media (prefers-reduced-motion: reduce)": "0s",
+    },
+    transitionTimingFunction: ease.out,
   },
   srOnly: {
     position: "absolute",
