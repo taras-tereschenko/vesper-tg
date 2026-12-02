@@ -380,9 +380,9 @@ const styles = stylex.create({
     height: 38,
     flexShrink: 0,
     borderRadius: "50%",
-    // Telegram's dark avatar, sampled from the macOS client: a touch lighter at the top than the bottom,
-    // with a white glyph.
-    backgroundImage: "linear-gradient(#343434, #282828)",
+    // Telegram's dark avatar, sampled down a letter avatar: it loses most of its light in the top quarter
+    // and then levels off, so it isn't a straight two-stop ramp. The glyph is white.
+    backgroundImage: "linear-gradient(#353535, #323232 10%, #303030 25%, #2c2c2c 50%, #2a2a2a 75%, #282828)",
   },
   headText: {
     display: "grid",
