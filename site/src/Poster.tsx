@@ -62,7 +62,7 @@ export function Poster() {
     <section ref={(el) => (root = el)} {...stylex.attrs(styles.poster)} aria-labelledby="title">
       <div {...stylex.attrs(styles.frame)}>
         <header {...stylex.attrs(styles.top)}>
-          <h1 id="title" {...stylex.attrs(styles.title)}>
+          <h1 id="title" tabindex={-1} {...stylex.attrs(styles.title)}>
             <strong {...stylex.attrs(styles.strong)}>Vesper</strong> for Telegram
           </h1>
           <p {...stylex.attrs(styles.credit)}>
@@ -162,6 +162,7 @@ const styles = stylex.create({
     paddingTop: "max(28px, env(safe-area-inset-top))",
   },
   title: {
+    outline: "none",
     fontSize: 15,
     fontWeight: 400,
     color: color.muted,

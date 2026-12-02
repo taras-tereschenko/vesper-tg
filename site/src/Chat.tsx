@@ -299,7 +299,7 @@ export function Chat() {
             </p>
             <Icon icon={SmileIcon} size={22} style={styles.composerIcon} />
           </div>
-          <a {...stylex.attrs(styles.send)} href="#title" aria-label="Back to the top">
+          <a {...stylex.attrs(styles.send)} href="#title" aria-label="Back to the top" onClick={toTop}>
             <Icon icon={ArrowUp02Icon} size={20} />
           </a>
         </div>
@@ -310,6 +310,15 @@ export function Chat() {
 }
 
 const narrow = "@media (max-width: 719px)"
+
+// Back to the very top of the page, not just to the title, gliding there unless motion is reduced. Focus
+// moves to the title so keyboard and screen reader users land where the page now shows.
+function toTop(event: MouseEvent) {
+  event.preventDefault()
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+  scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" })
+  document.getElementById("title")?.focus({ preventScroll: true })
+}
 
 const styles = stylex.create({
   chat: {
