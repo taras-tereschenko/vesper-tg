@@ -1,9 +1,9 @@
 // Allo's weight and roundness axes, driven by the pointer: each glyph swells and rounds off as the pointer
 // nears it, and eases back when it leaves. Glyphs keep their own widths, so a heavier one makes room for
-// itself and never runs into its neighbours.
+// itself within its column and never runs into its neighbours.
 
-const rest = { wght: 700, rond: 35 }
-const peak = { wght: 860, rond: 90 }
+const rest = { wght: 760, rond: 60 }
+const peak = { wght: 860, rond: 100 }
 
 type Glyph = { el: HTMLElement; x: number; y: number; t: number; target: number }
 

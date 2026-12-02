@@ -120,6 +120,7 @@ export function Poster() {
 // on one screen.
 const u = (n: number) => `calc(min(1vw, (100svh - 220px) / 56) * ${n})`
 const narrow = "@media (max-width: 719px)"
+const CELL = 0.64
 
 
 const styles = stylex.create({
@@ -206,18 +207,21 @@ const styles = stylex.create({
     margin: 0,
     fontFamily: '"Allo Display", "Allo", system-ui, sans-serif',
     fontFeatureSettings: '"ss03"',
-    fontVariationSettings: '"wght" 700, "ROND" 35',
+    fontVariationSettings: '"wght" 760, "ROND" 60',
     whiteSpace: "nowrap",
+    // Nine columns fill the poster on desktop (the second line starts two columns in); seven fill a phone.
     fontSize: {
-      default: u(17.6),
-      [narrow]: "21vw",
+      default: `calc(${u(100)} / ${9 * CELL})`,
+      [narrow]: `calc((100vw - 32px) / ${7 * CELL})`,
     },
-    lineHeight: 0.84,
-    letterSpacing: "-0.04em",
+    lineHeight: 0.86,
     userSelect: "none",
   },
   second: {
-    textAlign: "end",
+    paddingInlineStart: {
+      default: `${2 * CELL}em`,
+      [narrow]: 0,
+    },
     marginTop: {
       default: "0.06em",
       [narrow]: "0.12em",
@@ -226,8 +230,10 @@ const styles = stylex.create({
   placeholder: {
     visibility: "hidden",
   },
+  // Every character gets the same column, so the two codes line up character over character.
   glyph: {
     display: "inline-block",
+    width: `${CELL}em`,
     textAlign: "center",
   },
   hash: {},
