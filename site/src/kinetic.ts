@@ -1,9 +1,9 @@
 // Allo's weight and roundness axes, driven by the pointer: each glyph swells and rounds off as the pointer
-// nears it, and eases back when it leaves. Every glyph sits in a cell measured at its resting weight, so a
-// heavier neighbour never pushes the others sideways.
+// nears it, and eases back when it leaves. Glyphs keep their own widths, so a heavier one makes room for
+// itself and never runs into its neighbours.
 
-const rest = { wght: 620, rond: 12 }
-const peak = { wght: 900, rond: 100 }
+const rest = { wght: 480, rond: 60 }
+const peak = { wght: 700, rond: 100 }
 
 type Glyph = { el: HTMLElement; x: number; y: number; t: number; target: number }
 
@@ -23,10 +23,8 @@ export function kinetic(root: HTMLElement) {
   let wave: number | null = null
 
   const measure = () => {
-    for (const g of glyphs) g.el.style.width = ""
     for (const g of glyphs) {
       const box = g.el.getBoundingClientRect()
-      g.el.style.width = `${box.width}px`
       g.x = box.left + box.width / 2 + scrollX
       g.y = box.top + box.height / 2 + scrollY
     }

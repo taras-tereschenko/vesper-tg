@@ -18,26 +18,19 @@ const options: { platform: Platform; variant: Variant; name: string }[] = [
 type Line = "orange" | "mint"
 const text: Record<Line, string> = { orange: "#FFC799", mint: "#99FFE4" }
 
-// The red, green and blue parts of each colour. Stacked with `screen` they add back up to the colour; pulled
-// apart sideways they leave red and blue fringes, the way an out-of-focus lens splits light.
-const channels: Record<Line, [string, string, string]> = {
-  orange: ["rgb(255 0 0)", "rgb(0 199 0)", "rgb(0 0 153)"],
-  mint: ["rgb(153 0 0)", "rgb(0 255 0)", "rgb(0 0 228)"],
-}
-
 // Both lines in every layer, so each layer lays them out exactly like the others; only `line` is drawn.
-function Lines(props: { line: Line; ink?: string }) {
+function Lines(props: { line: Line }) {
   return (
     <For each={["orange", "mint"] as Line[]}>
       {(l) => (
         <p
           {...stylex.attrs(styles.hex, l === "mint" && styles.second, l !== props.line && styles.placeholder)}
-          style={l === props.line ? { color: props.ink ?? (l === "orange" ? "#ffc799" : "#99ffe4") } : undefined}
+          style={l === props.line ? { color: l === "orange" ? "#ffc799" : "#99ffe4" } : undefined}
           aria-hidden="true"
         >
           <For each={[...text[l]]}>
             {(c) => (
-              <span {...stylex.attrs(styles.glyph)} data-glyph={l === props.line ? "" : undefined}>
+              <span {...stylex.attrs(styles.glyph, c === "#" && styles.hash)} data-glyph={l === props.line ? "" : undefined}>
                 {c}
               </span>
             )}
@@ -48,7 +41,8 @@ function Lines(props: { line: Line; ink?: string }) {
   )
 }
 
-// A line in focus away from the phones, and out of focus near them: the phones are the focal plane.
+// Both lines sit behind the phones, sharp away from them and softly out of focus around them, so the
+// phones read as what the camera is focused on.
 function Type(props: { line: Line; layer: stylex.StyleXStyles }) {
   return (
     <>
@@ -56,13 +50,7 @@ function Type(props: { line: Line; layer: stylex.StyleXStyles }) {
         <Lines line={props.line} />
       </div>
       <div {...stylex.attrs(styles.layer, styles.soft, props.layer)}>
-        <For each={[0, 1, 2]}>
-          {(i) => (
-            <div {...stylex.attrs(styles.channel, i === 0 && styles.red, i === 2 && styles.blue)}>
-              <Lines line={props.line} ink={channels[props.line][i]} />
-            </div>
-          )}
-        </For>
+        <Lines line={props.line} />
       </div>
     </>
   )
@@ -115,7 +103,7 @@ export function Poster() {
               Pattern, Telegram's doodles
             </figcaption>
           </figure>
-          <Type line="mint" layer={styles.front} />
+          <Type line="mint" layer={styles.behind} />
         </div>
 
         <nav {...stylex.attrs(styles.install)} aria-label="Install">
@@ -146,7 +134,7 @@ const narrow = "@media (max-width: 719px)"
 // Where the phones are, for the focus masks: their centres and a little more than half their size.
 // Desktop: A is u(21) wide at (50%, u(1)), B is u(19) wide at (63%, u(8)); phones are 1436/650 tall.
 const focus = {
-  wide: [`ellipse ${u(15)} ${u(28)} at 50% ${u(24.2)}`, `ellipse ${u(14)} ${u(26)} at calc(63% + ${u(9.5)}) ${u(29)}`],
+  wide: [`ellipse ${u(17)} ${u(30)} at 50% ${u(24.2)}`, `ellipse ${u(16)} ${u(28)} at calc(63% + ${u(9.5)}) ${u(29)}`],
   narrow: ["ellipse 27vw 52vw at calc(6% + 20vw) 60.2vw", "ellipse 26vw 50vw at calc(54% + 19vw) 72vw"],
 }
 const inside = (e: string) => `radial-gradient(${e}, black 0%, black 30%, transparent 78%)`
@@ -232,7 +220,6 @@ const styles = stylex.create({
     pointerEvents: "none",
   },
   behind: { zIndex: 1 },
-  front: { zIndex: 3 },
   sharp: {
     maskImage: {
       default: `${outside(focus.wide[0])}, ${outside(focus.wide[1])}`,
@@ -241,40 +228,27 @@ const styles = stylex.create({
     maskComposite: "intersect",
   },
   soft: {
-    isolation: "isolate",
     filter: {
-      default: `blur(${u(0.7)})`,
-      [narrow]: "blur(0.9vw)",
+      default: `blur(${u(0.9)})`,
+      [narrow]: "blur(1.1vw)",
     },
     maskImage: {
       default: `${inside(focus.wide[0])}, ${inside(focus.wide[1])}`,
       [narrow]: `${inside(focus.narrow[0])}, ${inside(focus.narrow[1])}`,
     },
   },
-  channel: {
-    position: "absolute",
-    inset: 0,
-    paddingTop: "inherit",
-    mixBlendMode: "screen",
-  },
-  red: {
-    translate: { default: `${u(-0.55)} 0`, [narrow]: "-0.7vw 0" },
-  },
-  blue: {
-    translate: { default: `${u(0.55)} 0`, [narrow]: "0.7vw 0" },
-  },
   hex: {
     margin: 0,
     fontFamily: '"Allo Display", "Allo", system-ui, sans-serif',
     fontFeatureSettings: '"ss03"',
-    fontVariationSettings: '"wght" 620, "ROND" 12',
+    fontVariationSettings: '"wght" 480, "ROND" 60',
     whiteSpace: "nowrap",
     fontSize: {
       default: u(17.6),
       [narrow]: "21vw",
     },
-    lineHeight: 0.8,
-    letterSpacing: "-0.04em",
+    lineHeight: 0.84,
+    letterSpacing: "-0.015em",
     userSelect: "none",
   },
   second: {
@@ -290,6 +264,12 @@ const styles = stylex.create({
   glyph: {
     display: "inline-block",
     textAlign: "center",
+  },
+  // A smaller, raised hash: it marks the value as a colour without outweighing the digits.
+  hash: {
+    fontSize: "0.55em",
+    verticalAlign: "0.42em",
+    marginInlineEnd: "0.04em",
   },
   phone: {
     position: "absolute",

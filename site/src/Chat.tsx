@@ -249,7 +249,7 @@ export function Chat() {
         </Bubble>
 
         <Bubble from="them" time="00:43" tail gap wide>
-          Vesper's own tokens, one for each job:
+          Every colour is a Vesper token doing the same job:
           <Code />
         </Bubble>
         <Bubble from="them" time="00:44" tail gap>
