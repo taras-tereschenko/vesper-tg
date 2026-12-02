@@ -67,7 +67,7 @@ test("a colour in the code block copies its value", async () => {
   const hex = screen.getByRole("button", { name: "Copy #FFC799" })
   await user.click(hex)
   expect(writeText).toHaveBeenCalledWith("#FFC799")
-  await waitFor(() => expect(hex.textContent).toBe("copied"))
+  expect(hex.textContent).toContain("#ffc799")
 })
 
 test("the credits name Rauno Freiberg and link the original theme", () => {

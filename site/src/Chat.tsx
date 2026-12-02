@@ -8,6 +8,7 @@ import {
 import { createSignal, For, onSettled, Show } from "solid-js"
 import { author, vesper, type Platform, type Variant, variantName } from "./content"
 import { ArrowUp02Icon, TickDouble02Icon } from "@hugeicons/core-free-icons"
+import { Code } from "./Code"
 import { Icon } from "./Icon"
 import { canScan, InstallLink } from "./InstallLink"
 import { Pair, Shot } from "./Shots"
@@ -40,6 +41,7 @@ type BubbleProps = {
   time: string
   tail?: boolean
   flush?: boolean
+  wide?: boolean
   onPhoto?: boolean
   gap?: boolean
   children: JSX.Element
@@ -68,6 +70,7 @@ function Bubble(props: BubbleProps) {
           tailMe() && styles.tailMe,
           tailThem() && styles.tailThem,
           props.flush && styles.flush,
+          props.wide === true && styles.wideBubble,
         )}
       >
         {props.children}
@@ -245,27 +248,9 @@ export function Chat() {
           Where do the colours come from?
         </Bubble>
 
-        <Bubble from="them" time="00:43" tail gap>
+        <Bubble from="them" time="00:43" tail gap wide>
           Vesper's own tokens, one for each job:
-          <div {...stylex.attrs(styles.code)}>
-            <p {...stylex.attrs(styles.codeHead)} translate="no">
-              vesper.palette
-            </p>
-            <div {...stylex.attrs(styles.codeBody)}>
-              <For each={palette}>
-                {(line) => (
-                  <div translate="no">
-                    <p {...stylex.attrs(styles.codeComment)}>// {line.token}</p>
-                    <p {...stylex.attrs(styles.codeLine)}>
-                      <span {...stylex.attrs(styles.codeKey)}>{line.key}</span>
-                      <span {...stylex.attrs(styles.codeOp)}> = </span>
-                      <Hex value={line.hex} />
-                    </p>
-                  </div>
-                )}
-              </For>
-            </div>
-          </div>
+          <Code />
         </Bubble>
         <Bubble from="them" time="00:44" tail gap>
           The original, by Rauno Freiberg:
@@ -321,7 +306,7 @@ const styles = stylex.create({
     paddingTop: "env(safe-area-inset-top)",
   },
   headInner: {
-    width: "min(640px, 100% - 32px)",
+    width: "min(720px, 100% - 32px)",
     marginInline: "auto",
     display: "flex",
     alignItems: "center",
@@ -345,7 +330,7 @@ const styles = stylex.create({
     color: color.orange,
   },
   thread: {
-    width: "min(640px, 100% - 32px)",
+    width: "min(720px, 100% - 32px)",
     marginInline: "auto",
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
@@ -417,6 +402,13 @@ const styles = stylex.create({
   },
   tailMe: {
     borderEndEndRadius: 6,
+  },
+  wideBubble: {
+    width: {
+      default: "100%",
+      [narrow]: "100%",
+    },
+    maxWidth: "100%",
   },
   flush: {
     paddingTop: 3,
@@ -687,7 +679,7 @@ const styles = stylex.create({
     backgroundImage: `linear-gradient(transparent, ${color.canvas} 45%)`,
   },
   composerInner: {
-    width: "min(640px, 100% - 32px)",
+    width: "min(720px, 100% - 32px)",
     marginInline: "auto",
     display: "flex",
     alignItems: "center",
