@@ -230,10 +230,7 @@ const styles = stylex.create({
     display: "inline-block",
     textAlign: "center",
   },
-  // The hash stays whole but recedes, so the digits carry the line.
-  hash: {
-    opacity: 0.55,
-  },
+  hash: {},
   phone: {
     position: "absolute",
     zIndex: 2,
