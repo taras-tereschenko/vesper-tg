@@ -24,16 +24,13 @@ function Lines(props: { line: Line }) {
     <For each={["orange", "mint"] as Line[]}>
       {(l) => (
         <p
-          {...stylex.attrs(styles.hex, l === "mint" && styles.second, l !== props.line && styles.placeholder)}
+          {...stylex.attrs(styles.hex, l === "orange" && styles.first, l === "mint" && styles.second, l !== props.line && styles.placeholder)}
           style={l === props.line ? { color: l === "orange" ? "#ffc799" : "#99ffe4" } : undefined}
           aria-hidden="true"
         >
           <For each={[...text[l]]}>
             {(c, i) => (
               <>
-                <Show when={i() === SPLIT}>
-                  <span {...stylex.attrs(styles.split)} />
-                </Show>
                 <span {...stylex.attrs(styles.glyph)} data-glyph={l === props.line ? "" : undefined}>
                   {c}
                 </span>
@@ -46,8 +43,8 @@ function Lines(props: { line: Line }) {
   )
 }
 
-// Both codes run behind the phones: on desktop each line opens a gap after its fourth character and the
-// phones stand in it, their edges over the letters on either side, so the codes read straight through.
+// Both codes run behind a fan of three phones, the orange one set a little left and the mint one a little
+// right, so together they lean the way the fan does.
 function Type(props: { line: Line; layer: stylex.StyleXStyles }) {
   return (
     <>
@@ -82,23 +79,24 @@ export function Poster() {
         <div {...stylex.attrs(styles.art)}>
           <p {...stylex.attrs(styles.srOnly)}>#FFC799 and #99FFE4</p>
           <Type line="orange" layer={styles.behind} />
-          <figure {...stylex.attrs(styles.phone, styles.phoneA)}>
+          <div {...stylex.attrs(styles.phone, styles.phoneLeft)}>
             <Shot
               name="ios-clean-group"
               alt="Telegram for iOS in Vesper Clean: a group chat with a code block, a poll and a voice message."
-              sizes="(min-width: 720px) 24vw, 44vw"
+              sizes="(min-width: 720px) 17vw, 34vw"
               priority
             />
-            <figcaption {...stylex.attrs(styles.caption)}>Clean</figcaption>
-          </figure>
-          <figure {...stylex.attrs(styles.phone, styles.phoneB)}>
+          </div>
+          <div {...stylex.attrs(styles.phone, styles.phoneRight)}>
             <Shot
               name="ios-pattern-dm"
               alt="Telegram for iOS in Vesper Pattern: a direct message on the doodle wallpaper."
-              sizes="(min-width: 720px) 22vw, 41vw"
+              sizes="(min-width: 720px) 17vw, 34vw"
             />
-            <figcaption {...stylex.attrs(styles.caption)}>Pattern</figcaption>
-          </figure>
+          </div>
+          <div {...stylex.attrs(styles.phone, styles.phoneCentre)}>
+            <Shot name="ios-list" alt="Telegram for iOS in Vesper: the chat list." sizes="(min-width: 720px) 17vw, 34vw" priority />
+          </div>
           <Type line="mint" layer={styles.behind} />
         </div>
 
@@ -127,8 +125,6 @@ export function Poster() {
 const u = (n: number) => `calc(min(1vw, (100svh - 220px) / 56) * ${n})`
 const narrow = "@media (max-width: 719px)"
 const CELL = 0.64
-const SPLIT = 4 // characters before the phones
-const GAP = 1.92 // em: the phones' width, less the overlap at each edge
 
 
 const styles = stylex.create({
@@ -190,7 +186,7 @@ const styles = stylex.create({
     position: "relative",
     minHeight: {
       default: u(50),
-      [narrow]: "158vw",
+      [narrow]: "120vw",
     },
   },
   srOnly: {
@@ -205,7 +201,7 @@ const styles = stylex.create({
     position: "absolute",
     inset: 0,
     paddingTop: {
-      default: u(9.5),
+      default: u(9),
       [narrow]: "6vw",
     },
     pointerEvents: "none",
@@ -217,16 +213,21 @@ const styles = stylex.create({
     fontFeatureSettings: '"ss03"',
     fontVariationSettings: '"wght" 760, "ROND" 60',
     whiteSpace: "nowrap",
-    // On desktop seven columns and the gap fill the poster; on a phone seven columns fill the width.
+    // The full width of the poster, behind the phones; on a phone they fill the width.
     fontSize: {
-      default: `calc(${u(100)} / ${7 * CELL + GAP})`,
+      default: `calc(${u(100)} / ${7 * CELL})`,
       [narrow]: `calc((100vw - 32px) / ${7 * CELL})`,
     },
     lineHeight: 0.86,
     userSelect: "none",
   },
+  first: {
+    textAlign: { default: "center", [narrow]: "start" },
+    translate: { default: `-${CELL * 0.5}em 0`, [narrow]: "0 0" },
+  },
   second: {
-
+    textAlign: { default: "center", [narrow]: "start" },
+    translate: { default: `${CELL * 0.5}em 0`, [narrow]: "0 0" },
     marginTop: {
       default: "0.06em",
       [narrow]: "0.12em",
@@ -234,10 +235,6 @@ const styles = stylex.create({
   },
   placeholder: {
     visibility: "hidden",
-  },
-  split: {
-    display: { default: "inline-block", [narrow]: "none" },
-    width: `${GAP}em`,
   },
   // Every character gets the same column, so the two codes line up character over character.
   glyph: {
@@ -248,29 +245,25 @@ const styles = stylex.create({
   phone: {
     position: "absolute",
     zIndex: 2,
-    margin: 0,
     display: "grid",
-    gap: { default: u(1.2), [narrow]: "3vw" },
+    left: "50%",
+    width: { default: u(16.5), [narrow]: "30vw" },
+    filter: "drop-shadow(0 30px 50px rgb(0 0 0 / 0.6))",
   },
-  phoneA: {
-    left: { default: "37.5%", [narrow]: "6%" },
-    top: { default: u(1), [narrow]: "40vw" },
-    width: { default: u(19.5), [narrow]: "40vw" },
-    transform: "perspective(1400px) rotateY(32deg)",
+  phoneCentre: {
+    zIndex: 3,
+    top: { default: u(3), [narrow]: "44vw" },
+    translate: "-50% 0",
   },
-  phoneB: {
-    left: { default: "54%", [narrow]: "54%" },
-    top: { default: u(5), [narrow]: "54vw" },
-    width: { default: u(18.5), [narrow]: "38vw" },
-    transform: "perspective(1400px) rotateY(-32deg)",
+  phoneLeft: {
+    top: { default: u(6.5), [narrow]: "48vw" },
+    translate: "-140% 0",
+    rotate: "-10deg",
   },
-  // A plain label under each phone.
-  caption: {
-    justifySelf: "center",
-    fontSize: { default: 13, [narrow]: 12 },
-    fontWeight: 500,
-    letterSpacing: "0.01em",
-    color: color.muted,
+  phoneRight: {
+    top: { default: u(6.5), [narrow]: "48vw" },
+    translate: "40% 0",
+    rotate: "10deg",
   },
   install: {
     position: "relative",
