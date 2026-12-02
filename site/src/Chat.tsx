@@ -22,6 +22,7 @@ type BubbleProps = {
   flush?: boolean
   wide?: boolean
   onPhoto?: boolean
+  block?: boolean
   gap?: boolean
   children: JSX.Element
   after?: JSX.Element
@@ -70,6 +71,7 @@ function Bubble(props: BubbleProps) {
             me() && styles.metaMe,
             props.flush && styles.metaCaption,
             props.onPhoto === true && styles.metaFlush,
+            props.block === true && styles.metaBlock,
           )}
         >
           {props.time}
@@ -187,10 +189,11 @@ export function Chat() {
         <Bubble from="them" time="00:41" tail flush onPhoto>
           <div {...stylex.attrs(styles.album)}>
             <div {...stylex.attrs(styles.albumItem)}>
-              <Shot name="ios-list" alt="Telegram for iOS in Vesper: the chat list." sizes="(min-width: 720px) 240px, 40vw" lazy />
+              <Shot name="ios-list" alt="Telegram for iOS in Vesper: the chat list." sizes="(min-width: 720px) 240px, 40vw" lazy style={styles.albumShot} />
             </div>
             <div {...stylex.attrs(styles.albumItem)}>
               <Shot
+                style={styles.albumShot}
                 name="ios-pattern-group"
                 alt="Telegram for iOS in Vesper Pattern: a group chat on the doodle wallpaper."
                 sizes="(min-width: 720px) 240px, 40vw"
@@ -238,11 +241,11 @@ export function Chat() {
           Where do the colours come from?
         </Bubble>
 
-        <Bubble from="them" time="00:43" tail gap wide>
+        <Bubble from="them" time="00:43" tail gap wide block>
           Every colour is a Vesper token doing the same job:
           <Code />
         </Bubble>
-        <Bubble from="them" time="00:44" tail gap>
+        <Bubble from="them" time="00:44" tail gap block>
           The original, by Rauno Freiberg:
           <a {...stylex.attrs(styles.preview)} href={vesper}>
             <span {...stylex.attrs(styles.previewSite)}>GitHub</span>
@@ -429,6 +432,11 @@ const styles = stylex.create({
   metaMe: {
     color: color.outgoingMuted,
   },
+  // After a block (the tiles, a link preview) the time takes its own line; keep it 6px off the bottom like
+  // every other bubble.
+  metaBlock: {
+    marginBottom: -1,
+  },
   metaCaption: {
     marginInlineEnd: 9,
     marginBottom: 3,
@@ -461,9 +469,18 @@ const styles = stylex.create({
     paddingInline: 9,
     paddingBottom: 2,
   },
+  // The iPhone captures carry a transparent margin round the frame (76px above it at 650px wide, 15px at
+  // the sides, 17px below); trimmed here so the phones sit evenly in the bubble.
   albumItem: {
     display: "grid",
     minWidth: 0,
+    overflow: "hidden",
+    paddingTop: "1.5%",
+  },
+  albumShot: {
+    marginTop: "-11.7%",
+    marginInline: "-2.3%",
+    marginBottom: "-2.6%",
   },
   album: {
     display: "grid",
