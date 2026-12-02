@@ -181,7 +181,7 @@ const styles = stylex.create({
   art: {
     position: "relative",
     minHeight: {
-      default: u(55),
+      default: u(52),
       [narrow]: "158vw",
     },
   },
@@ -197,7 +197,7 @@ const styles = stylex.create({
     position: "absolute",
     inset: 0,
     paddingTop: {
-      default: u(1.5),
+      default: u(16),
       [narrow]: "6vw",
     },
     pointerEvents: "none",
@@ -209,9 +209,10 @@ const styles = stylex.create({
     fontFeatureSettings: '"ss03"',
     fontVariationSettings: '"wght" 760, "ROND" 60',
     whiteSpace: "nowrap",
-    // Nine columns fill the poster on desktop (the second line starts two columns in); seven fill a phone.
+    // On desktop nine columns (the second line starts two columns in) take the left 63% of the poster and
+    // the phones stand in the rest; on a phone seven columns fill the width.
     fontSize: {
-      default: `calc(${u(100)} / ${9 * CELL})`,
+      default: `calc(${u(63)} / ${9 * CELL})`,
       [narrow]: `calc((100vw - 32px) / ${7 * CELL})`,
     },
     lineHeight: 0.86,
@@ -245,16 +246,15 @@ const styles = stylex.create({
     gap: { default: u(1.2), [narrow]: "3vw" },
   },
   phoneA: {
-    left: { default: "50%", [narrow]: "6%" },
+    left: { default: "65%", [narrow]: "6%" },
     top: { default: u(1), [narrow]: "40vw" },
-    width: { default: u(21), [narrow]: "40vw" },
-    translate: { default: "-50% 0", [narrow]: "0 0" },
+    width: { default: u(19.5), [narrow]: "40vw" },
     transform: "perspective(1400px) rotateY(32deg)",
   },
   phoneB: {
-    left: { default: "63%", [narrow]: "54%" },
-    top: { default: u(8), [narrow]: "54vw" },
-    width: { default: u(19), [narrow]: "38vw" },
+    left: { default: "80.5%", [narrow]: "54%" },
+    top: { default: u(5), [narrow]: "54vw" },
+    width: { default: u(18.5), [narrow]: "38vw" },
     transform: "perspective(1400px) rotateY(-32deg)",
   },
   // A plain label under each phone.
