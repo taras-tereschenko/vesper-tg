@@ -134,12 +134,9 @@ const styles = stylex.create({
       default: 40,
       [narrow]: 16,
     },
-    // Below the install bar, the space a mobile toolbar takes (the large viewport less the small one, 0 on a
-    // desktop): the bar clears the toolbar, and the chat begins past the bottom of the screen, not behind
-    // Safari's floating URL bar.
     paddingBottom: {
-      default: "calc(40px + 100lvh - 100svh)",
-      [narrow]: "calc(28px + 100lvh - 100svh)",
+      default: 40,
+      [narrow]: 28,
     },
     overflow: "hidden",
   },
