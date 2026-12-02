@@ -160,6 +160,7 @@ export function Chat() {
         </div>
       </header>
 
+      <div {...stylex.attrs(styles.body)}>
       <div {...stylex.attrs(styles.thread)}>
         <p {...stylex.attrs(styles.day)}>Today</p>
 
@@ -196,16 +197,16 @@ export function Chat() {
             />
           </div>
           <p {...stylex.attrs(styles.caption)}>
-            here's my mac with the {variantName[variant()].toLowerCase()} one
+            ported vesper to telegram, this is the {variantName[variant()].toLowerCase()} one
           </p>
         </Bubble>
 
         <Bubble from="me" time="00:40" tail gap>
-          wait is there one with the doodles
+          wait do you have one with the doodle wallpaper?
         </Bubble>
 
         <Bubble from="them" time="00:41" gap>
-          yep that's pattern. same colors, just telegram's doodles behind
+          yeah that's pattern. same colors with the doodles
         </Bubble>
         <Bubble from="them" time="00:41" tail flush onPhoto>
           <div {...stylex.attrs(styles.album)}>
@@ -227,9 +228,9 @@ export function Chat() {
         <Bubble from="me" time="00:42" tail gap>
           <span {...stylex.attrs(styles.reply)}>
             <span {...stylex.attrs(styles.replyName)}>Vesper for Telegram</span>
-            <span {...stylex.attrs(styles.replyText)}>yep that's pattern. same colors, just telegram's doodles behind</span>
+            <span {...stylex.attrs(styles.replyText)}>yeah that's pattern. same colors with the doodles</span>
           </span>
-          ok how do i get it
+          need this, how do i get it?
         </Bubble>
 
         <Bubble
@@ -255,19 +256,19 @@ export function Chat() {
             </nav>
           }
         >
-          tap yours and hit apply
+          pick whichever one and telegram will ask to apply it
         </Bubble>
 
         <Bubble from="me" time="00:43" tail gap>
-          where'd the colors come from tho
+          where'd the colors come from?
         </Bubble>
 
         <Bubble from="them" time="00:43" gap wide block>
-          all straight from vesper, each one does the same job as in the editor
+          straight from the vesper editor theme, each color does the same job here
           <Code />
         </Bubble>
         <Bubble from="them" time="00:44" tail block>
-          Rauno Freiberg made the original btw
+          Rauno Freiberg made the original
           <a {...stylex.attrs(styles.preview)} href={vesper}>
             <span {...stylex.attrs(styles.previewSite)}>GitHub</span>
             <span {...stylex.attrs(styles.previewTitle)}>raunofreiberg/vesper</span>
@@ -296,6 +297,7 @@ export function Chat() {
           </a>
         </div>
       </footer>
+      </div>
     </section>
   )
 }
@@ -315,9 +317,7 @@ const styles = stylex.create({
   head: {
     position: "sticky",
     top: 0,
-    // Above the message bar: while the chat is still scrolling into view the two bars meet, and the header
-    // stays on top.
-    zIndex: 21,
+    zIndex: 20,
     backgroundColor: color.bar,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -359,6 +359,11 @@ const styles = stylex.create({
   headStatus: {
     fontSize: 13,
     color: color.orange,
+  },
+  // The message bar is pinned within this, which starts below the header, so the bar can never ride up over
+  // the header: while the chat scrolls in, the header pushes it down.
+  body: {
+    display: "grid",
   },
   thread: {
     isolation: "isolate",
