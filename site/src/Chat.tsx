@@ -146,9 +146,9 @@ export function Chat() {
         <div {...stylex.attrs(styles.headInner)}>
           <div {...stylex.attrs(styles.glass, styles.headChat)}>
           <span {...stylex.attrs(styles.avatar)} aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
-              <path stroke="#FFC799" d="m11.985 15.408l3.242 3.686c1.2 1.365 1.801 2.048 2.43 1.881c.628-.166.844-1.064 1.275-2.861l2.39-9.968c.665-2.768.997-4.151.259-4.834s-2.017-.175-4.575.84L5.14 8.865c-2.046.813-3.069 1.219-3.134 1.917a1 1 0 0 0 0 .214c.063.699 1.084 1.108 3.128 1.927c.925.371 1.388.557 1.72.912q.056.06.108.124c.306.38.436.88.697 1.876l.489 1.867c.253.97.38 1.456.713 1.522s.622-.336 1.201-1.141z" />
-              <path stroke="#99FFE4" d="m11.985 15.408l-.317-.33c-.362-.378-.543-.566-.543-.8s.18-.423.543-.8l3.573-3.724" />
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+              <path d="m11.985 15.408l3.242 3.686c1.2 1.365 1.801 2.048 2.43 1.881c.628-.166.844-1.064 1.275-2.861l2.39-9.968c.665-2.768.997-4.151.259-4.834s-2.017-.175-4.575.84L5.14 8.865c-2.046.813-3.069 1.219-3.134 1.917a1 1 0 0 0 0 .214c.063.699 1.084 1.108 3.128 1.927c.925.371 1.388.557 1.72.912q.056.06.108.124c.306.38.436.88.697 1.876l.489 1.867c.253.97.38 1.456.713 1.522s.622-.336 1.201-1.141z" />
+              <path d="m11.985 15.408l-.317-.33c-.362-.378-.543-.566-.543-.8s.18-.423.543-.8l3.573-3.724" />
             </svg>
           </span>
           <div {...stylex.attrs(styles.headText)}>
@@ -157,8 +157,8 @@ export function Chat() {
           </div>
           </div>
           <span {...stylex.attrs(styles.glass, styles.headIcons)} aria-hidden="true">
-            <Icon icon={Search01Icon} size={20} />
-            <Icon icon={MoreHorizontalIcon} size={20} />
+            <Icon icon={Search01Icon} size={22} />
+            <Icon icon={MoreHorizontalIcon} size={22} />
           </span>
         </div>
       </header>
@@ -284,7 +284,7 @@ export function Chat() {
       <footer {...stylex.attrs(styles.composer)}>
         <div {...stylex.attrs(styles.composerInner)}>
           <span {...stylex.attrs(styles.glass, styles.round)} aria-hidden="true">
-            <Icon icon={Attachment01Icon} size={20} />
+            <Icon icon={Attachment01Icon} size={22} />
           </span>
           <div {...stylex.attrs(styles.glass, styles.field)}>
             <p {...stylex.attrs(styles.fieldText)}>
@@ -297,7 +297,7 @@ export function Chat() {
                 Source
               </a>
             </p>
-            <Icon icon={SmileIcon} size={22} style={styles.composerIcon} />
+            <Icon icon={SmileIcon} size={24} style={styles.composerIcon} />
           </div>
           <a {...stylex.attrs(styles.send)} href="#title" aria-label="Back to the top" onClick={toTop}>
             <Icon icon={ArrowUp02Icon} size={20} />
@@ -319,6 +319,11 @@ function toTop(event: MouseEvent) {
   scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" })
   document.getElementById("title")?.focus({ preventScroll: true })
 }
+
+// Every control in both bars is one height, as in Telegram's macOS client (39pt there), with its
+// proportions kept: the avatar sits 5px in, and the emoji 12px from the field's end, level with its inset
+// from the top, so it's concentric with the field's rounded end.
+const bar = 48
 
 const styles = stylex.create({
   chat: {
@@ -362,18 +367,20 @@ const styles = stylex.create({
     alignItems: "center",
     gap: 12,
     minWidth: 0,
-    paddingBlock: 6,
-    paddingInlineStart: 6,
+    height: bar,
+    paddingInlineStart: 5,
     paddingInlineEnd: 22,
   },
   avatar: {
     display: "grid",
     placeItems: "center",
-    width: 40,
-    height: 40,
+    width: 38,
+    height: 38,
     flexShrink: 0,
     borderRadius: "50%",
-    backgroundColor: color.input,
+    // Telegram's own orange avatar: lighter at the top, deeper at the bottom, with a white glyph.
+    backgroundImage: "linear-gradient(#FFCD6A, #FFA85C)",
+    color: "#FFFFFF",
   },
   headText: {
     display: "grid",
@@ -383,8 +390,8 @@ const styles = stylex.create({
   headIcons: {
     display: "flex",
     alignItems: "center",
-    gap: 20,
-    height: 52,
+    gap: 22,
+    height: bar,
     paddingInline: 18,
     color: color.muted,
   },
@@ -774,14 +781,14 @@ const styles = stylex.create({
     marginInline: "auto",
     display: "flex",
     alignItems: "center",
-    gap: 10,
+    gap: 12,
   },
   round: {
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    width: 44,
-    height: 44,
+    width: bar,
+    height: bar,
     color: color.muted,
   },
   field: {
@@ -790,9 +797,9 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: 12,
-    height: 44,
+    height: bar,
     paddingInlineStart: 18,
-    paddingInlineEnd: 10,
+    paddingInlineEnd: 12,
   },
   fieldText: {
     flex: 1,
@@ -816,8 +823,8 @@ const styles = stylex.create({
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    width: 44,
-    height: 44,
+    width: bar,
+    height: bar,
     borderRadius: "50%",
     backgroundColor: color.orange,
     color: color.onAccent,
