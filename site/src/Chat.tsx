@@ -1,6 +1,5 @@
 import * as stylex from "@stylexjs/stylex"
 import type { JSX } from "@solidjs/web"
-import { Button } from "@ui-sdk/solid/button"
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -10,9 +9,9 @@ import { author, repo, vesper, type Platform, type Variant, variantName } from "
 import { ArrowUp02Icon, Attachment01Icon, MoreHorizontalIcon, Search01Icon, SmileIcon, TickDouble02Icon } from "@hugeicons/core-free-icons"
 import { Code } from "./Code"
 import { Icon } from "./Icon"
-import { canScan, InstallLink } from "./InstallLink"
+import { InstallLink } from "./InstallLink"
 import { Pair, Shot } from "./Shots"
-import { color, ease } from "./tokens.stylex"
+import { color } from "./tokens.stylex"
 
 
 type BubbleProps = {
@@ -95,39 +94,6 @@ function Bubble(props: BubbleProps) {
     </div>
   )
 }
-
-function Hex(props: { value: string }) {
-  const [copied, setCopied] = createSignal(false)
-  let timer: ReturnType<typeof setTimeout> | undefined
-  return (
-    <Button
-      {...stylex.attrs(styles.hex)}
-      aria-label={`Copy ${props.value}`}
-      onClick={async () => {
-        clearTimeout(timer)
-        try {
-          await navigator.clipboard.writeText(props.value)
-          setCopied(true)
-          timer = setTimeout(() => setCopied(false), 1200)
-        } catch {
-          setCopied(false)
-        }
-      }}
-    >
-      <span {...stylex.attrs(styles.chip)} style={{ "background-color": props.value }} />
-      <span translate="no">{copied() ? "copied" : props.value.toLowerCase()}</span>
-    </Button>
-  )
-}
-
-const palette: { key: string; hex: string; token: string }[] = [
-  { key: "chatBackground", hex: "#101010", token: "editor.background" },
-  { key: "background", hex: "#161616", token: "tab.activeBackground" },
-  { key: "bubbleBackgroundTop_outgoing", hex: "#1B2421", token: "diffEditor.insertedLineBackground" },
-  { key: "accent", hex: "#FFC799", token: "button.background" },
-  { key: "greenUI", hex: "#99FFE4", token: "editorGutter.addedBackground" },
-  { key: "grayText", hex: "#A0A0A0", token: "sideBarTitle.foreground" },
-]
 
 // iOS first: its QR cards open upwards, and in the top row they cover the message instead of the macOS keys.
 const keys: { platform: Platform; variant: Variant; name: string }[] = [
@@ -680,79 +646,6 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     overflow: "hidden",
     textOverflow: "ellipsis",
-  },
-  code: {
-    marginTop: 8,
-    marginBottom: 2,
-    borderRadius: 8,
-    overflow: "hidden",
-    backgroundImage: `linear-gradient(to right, ${color.orange} 3px, ${color.canvas} 3px)`,
-    paddingInlineStart: 3,
-  },
-  codeHead: {
-    paddingBlock: 4,
-    paddingInline: 10,
-    fontSize: 12,
-    fontWeight: 500,
-    color: color.orange,
-    backgroundColor: "rgb(255 199 153 / 0.08)",
-  },
-  codeBody: {
-    paddingBlock: 8,
-    paddingInline: 10,
-    overflowX: "auto",
-    fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-    fontSize: 13,
-    lineHeight: 1.75,
-  },
-  codeLine: {
-    display: "flex",
-    alignItems: "center",
-    whiteSpace: "pre",
-    width: "max-content",
-  },
-  codeKey: {
-    color: color.text,
-  },
-  codeOp: {
-    color: color.faint,
-  },
-  codeComment: {
-    color: "#8b8b8b",
-    whiteSpace: "nowrap",
-  },
-  hex: {
-    appearance: "none",
-    borderWidth: 0,
-    borderStyle: "none",
-    margin: 0,
-    padding: 0,
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 6,
-    backgroundColor: "transparent",
-    color: {
-      default: color.orange,
-      ":hover": color.text,
-    },
-    fontFamily: "inherit",
-    fontSize: "inherit",
-    cursor: "copy",
-    transitionProperty: "color",
-    transitionDuration: "140ms",
-  },
-  chip: {
-    width: 10,
-    height: 10,
-    borderRadius: 3,
-    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.12)",
-  },
-  link: {
-    color: color.orange,
-    textDecoration: "none",
-    ":hover": {
-      textDecorationLine: "underline",
-    },
   },
   preview: {
     display: "grid",

@@ -118,11 +118,4 @@ const styles = stylex.create({
     letterSpacing: "-0.01em",
     fontFeatureSettings: '"tnum", "ss03"',
   },
-  token: {
-    fontSize: 11,
-    opacity: 0.55,
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-  },
 })

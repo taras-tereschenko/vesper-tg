@@ -4,7 +4,7 @@ import type { JSX } from "@solidjs/web"
 import { Show } from "solid-js"
 import { links, platformName, variantName, type Platform, type Variant } from "./content"
 import { QR } from "./QR"
-import { color, ease } from "./tokens.stylex"
+import { ease } from "./tokens.stylex"
 
 // iPadOS reports a Mac user agent; touch points tell them apart.
 export const onIOS =

@@ -29,7 +29,7 @@ function Lines(props: { line: Line }) {
           aria-hidden="true"
         >
           <For each={[...text[l]]}>
-            {(c, i) => (
+            {(c) => (
               <>
                 <span {...stylex.attrs(styles.glyph)} data-glyph={l === props.line ? "" : undefined}>
                   {c}
