@@ -315,7 +315,9 @@ const styles = stylex.create({
   head: {
     position: "sticky",
     top: 0,
-    zIndex: 20,
+    // Above the message bar: while the chat is still scrolling into view the two bars meet, and the header
+    // stays on top.
+    zIndex: 21,
     backgroundColor: color.bar,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
