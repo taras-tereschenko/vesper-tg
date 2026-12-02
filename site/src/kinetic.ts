@@ -2,8 +2,8 @@
 // nears it, and eases back when it leaves. Glyphs keep their own widths, so a heavier one makes room for
 // itself and never runs into its neighbours.
 
-const rest = { wght: 480, rond: 60 }
-const peak = { wght: 700, rond: 100 }
+const rest = { wght: 700, rond: 35 }
+const peak = { wght: 860, rond: 90 }
 
 type Glyph = { el: HTMLElement; x: number; y: number; t: number; target: number }
 

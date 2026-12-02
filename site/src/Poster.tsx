@@ -135,7 +135,7 @@ const narrow = "@media (max-width: 719px)"
 // Desktop: A is u(21) wide at (50%, u(1)), B is u(19) wide at (63%, u(8)); phones are 1436/650 tall.
 const focus = {
   wide: [`ellipse ${u(17)} ${u(30)} at 50% ${u(24.2)}`, `ellipse ${u(16)} ${u(28)} at calc(63% + ${u(9.5)}) ${u(29)}`],
-  narrow: ["ellipse 27vw 52vw at calc(6% + 20vw) 60.2vw", "ellipse 26vw 50vw at calc(54% + 19vw) 72vw"],
+  narrow: ["ellipse 27vw 52vw at calc(6% + 20vw) 84.2vw", "ellipse 26vw 50vw at calc(54% + 19vw) 96vw"],
 }
 const inside = (e: string) => `radial-gradient(${e}, black 0%, black 30%, transparent 78%)`
 const outside = (e: string) => `radial-gradient(${e}, transparent 0%, transparent 30%, black 78%)`
@@ -199,7 +199,7 @@ const styles = stylex.create({
     position: "relative",
     minHeight: {
       default: u(55),
-      [narrow]: "134vw",
+      [narrow]: "158vw",
     },
   },
   srOnly: {
@@ -241,21 +241,21 @@ const styles = stylex.create({
     margin: 0,
     fontFamily: '"Allo Display", "Allo", system-ui, sans-serif',
     fontFeatureSettings: '"ss03"',
-    fontVariationSettings: '"wght" 480, "ROND" 60',
+    fontVariationSettings: '"wght" 700, "ROND" 35',
     whiteSpace: "nowrap",
     fontSize: {
       default: u(17.6),
       [narrow]: "21vw",
     },
     lineHeight: 0.84,
-    letterSpacing: "-0.015em",
+    letterSpacing: "-0.04em",
     userSelect: "none",
   },
   second: {
     textAlign: "end",
     marginTop: {
       default: "0.06em",
-      [narrow]: "0.5em",
+      [narrow]: "0.12em",
     },
   },
   placeholder: {
@@ -265,11 +265,9 @@ const styles = stylex.create({
     display: "inline-block",
     textAlign: "center",
   },
-  // A smaller, raised hash: it marks the value as a colour without outweighing the digits.
+  // The hash stays whole but recedes, so the digits carry the line.
   hash: {
-    fontSize: "0.55em",
-    verticalAlign: "0.42em",
-    marginInlineEnd: "0.04em",
+    opacity: 0.55,
   },
   phone: {
     position: "absolute",
@@ -280,14 +278,14 @@ const styles = stylex.create({
   },
   phoneA: {
     left: { default: "50%", [narrow]: "6%" },
-    top: { default: u(1), [narrow]: "16vw" },
+    top: { default: u(1), [narrow]: "40vw" },
     width: { default: u(21), [narrow]: "40vw" },
     translate: { default: "-50% 0", [narrow]: "0 0" },
     rotate: "-4deg",
   },
   phoneB: {
     left: { default: "63%", [narrow]: "54%" },
-    top: { default: u(8), [narrow]: "30vw" },
+    top: { default: u(8), [narrow]: "54vw" },
     width: { default: u(19), [narrow]: "38vw" },
     rotate: "5deg",
   },
