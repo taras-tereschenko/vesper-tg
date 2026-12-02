@@ -124,7 +124,7 @@ export function Poster() {
 // on one screen.
 const u = (n: number) => `calc(min(1vw, (100svh - 220px) / 56) * ${n})`
 const narrow = "@media (max-width: 719px)"
-const LINE = 4.05 // em: the width of #FFC799 and of #99FFE4 at this weight and spacing, measured
+const LINE = 4.4 // em: the width of #FFC799 and of #99FFE4 at this weight and spacing, measured
 const STEP = 0.08 // of the poster's width: how far the bottom code is set right of the top one
 
 
@@ -201,8 +201,11 @@ const styles = stylex.create({
   layer: {
     position: "absolute",
     inset: 0,
+    display: { default: "flex", [narrow]: "block" },
+    flexDirection: "column",
+    justifyContent: "center",
     paddingTop: {
-      default: u(9),
+      default: 0,
       [narrow]: "6vw",
     },
     pointerEvents: "none",
@@ -221,17 +224,17 @@ const styles = stylex.create({
       default: `calc(${u(100 * (1 - STEP))} / ${LINE})`,
       [narrow]: `calc((100vw - 32px) / ${LINE})`,
     },
-    letterSpacing: "-0.02em",
-    lineHeight: 0.86,
+    // One gap everywhere: the space between letters and the space between the two lines are both about
+    // 0.07em, and the block sits centred between the header and the install bar.
+    letterSpacing: "0.03em",
+    lineHeight: 0.8,
     userSelect: "none",
   },
   first: {},
   second: {
     textAlign: { default: "end", [narrow]: "start" },
-    marginTop: {
-      default: "0.06em",
-      [narrow]: "0.12em",
-    },
+    // The last letter's own spacing would otherwise keep it short of the edge.
+    marginInlineEnd: { default: "-0.03em", [narrow]: 0 },
   },
   placeholder: {
     visibility: "hidden",
@@ -305,7 +308,9 @@ const styles = stylex.create({
   optionName: {
     fontSize: { default: 21, [narrow]: 18 },
     fontWeight: 550,
-    letterSpacing: "-0.02em",
+    // One gap everywhere: the space between letters and the space between the two lines are both about
+    // 0.07em, and the block sits centred between the header and the install bar.
+    letterSpacing: "0.03em",
     color: {
       default: color.text,
       ":is(a:hover > *)": color.orange,
