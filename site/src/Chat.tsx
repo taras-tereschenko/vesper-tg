@@ -6,7 +6,7 @@ import {
   SegmentedControlItem,
 } from "@ui-sdk/solid/segmented-control"
 import { createSignal, For, Show } from "solid-js"
-import { author, vesper, type Platform, type Variant, variantName } from "./content"
+import { author, repo, vesper, type Platform, type Variant, variantName } from "./content"
 import { ArrowUp02Icon, Attachment01Icon, MoreVerticalIcon, Search01Icon, SmileIcon, TickDouble02Icon } from "@hugeicons/core-free-icons"
 import { Code } from "./Code"
 import { Icon } from "./Icon"
@@ -281,15 +281,14 @@ export function Chat() {
         <div {...stylex.attrs(styles.composerInner)}>
           <Icon icon={Attachment01Icon} size={22} style={styles.composerIcon} />
           <p {...stylex.attrs(styles.field)}>
-            Ported by{" "}
+            By{" "}
             <a {...stylex.attrs(styles.fieldLink)} href={author}>
               Taras Tereschenko
+            </a>{" "}
+            ·{" "}
+            <a {...stylex.attrs(styles.fieldLink)} href={repo}>
+              Source
             </a>
-            . Set in{" "}
-            <a {...stylex.attrs(styles.fieldLink)} href="https://allo.joshpuckett.me">
-              Allo
-            </a>
-            . Not affiliated with Telegram.
           </p>
           <Icon icon={SmileIcon} size={22} style={styles.composerIcon} />
           <a {...stylex.attrs(styles.send)} href="#title" aria-label="Back to the top">
