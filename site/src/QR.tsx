@@ -2,8 +2,8 @@ import * as stylex from "@stylexjs/stylex"
 import { createMemo, For } from "solid-js"
 import { encode } from "uqr"
 
-// Round grey dots with the three corner markers in orange: one accent, and a code the iPhone camera reads
-// as easily as a plain black one.
+// Round dots and rounded corner markers, all in Vesper's orange on the dark card. The iPhone camera reads
+// light-on-dark codes as easily as black-on-white.
 export function QR(props: { text: string; label: string }) {
   const code = createMemo(() => encode(props.text, { ecc: "M", border: 0 }))
   const n = () => code().size
@@ -18,7 +18,7 @@ export function QR(props: { text: string; label: string }) {
   )
   return (
     <svg {...stylex.attrs(styles.qr)} viewBox={`-0.5 -0.5 ${n() + 1} ${n() + 1}`} role="img" aria-label={props.label}>
-      <For each={dots()}>{([x, y]) => <circle cx={x + 0.5} cy={y + 0.5} r="0.42" fill="#a0a0a0" />}</For>
+      <For each={dots()}>{([x, y]) => <circle cx={x + 0.5} cy={y + 0.5} r="0.42" fill="#ffc799" />}</For>
       <For each={corners()}>
         {([x, y]) => (
           <>
