@@ -141,9 +141,14 @@ const styles = stylex.create({
     },
     overflow: "hidden",
   },
+  // The poster fills the first screen: header at the top, install at the bottom, and the codes and phones
+  // centred in the space between.
   frame: {
     maxWidth: { default: u(100), [narrow]: "none" },
     marginInline: "auto",
+    minHeight: { default: "calc(100svh - 40px)", [narrow]: "calc(100svh - 28px)" },
+    display: "grid",
+    gridTemplateRows: "auto 1fr auto",
   },
   top: {
     display: "flex",
@@ -185,7 +190,8 @@ const styles = stylex.create({
   },
   art: {
     position: "relative",
-    minHeight: {
+    alignSelf: "center",
+    height: {
       default: u(50),
       [narrow]: "120vw",
     },
@@ -274,7 +280,7 @@ const styles = stylex.create({
       [narrow]: "repeat(2, minmax(0, 1fr))",
     },
     gap: 1,
-    marginTop: { default: u(2), [narrow]: 20 },
+    marginTop: { default: 24, [narrow]: 20 },
     borderRadius: 16,
     overflow: "hidden",
     backgroundColor: color.input,
