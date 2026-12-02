@@ -157,8 +157,8 @@ export function Chat() {
           </div>
           </div>
           <span {...stylex.attrs(styles.glass, styles.headIcons)} aria-hidden="true">
-            <Icon icon={Search01Icon} size={30} />
-            <Icon icon={MoreHorizontalIcon} size={35} />
+            <Icon icon={Search01Icon} size={icon} />
+            <Icon icon={MoreHorizontalIcon} size={icon} />
           </span>
         </div>
       </header>
@@ -284,7 +284,7 @@ export function Chat() {
       <footer {...stylex.attrs(styles.composer)}>
         <div {...stylex.attrs(styles.composerInner)}>
           <span {...stylex.attrs(styles.glass, styles.round)} aria-hidden="true">
-            <Icon icon={Attachment01Icon} size={31} />
+            <Icon icon={Attachment01Icon} size={icon} />
           </span>
           <div {...stylex.attrs(styles.glass, styles.field)}>
             <p {...stylex.attrs(styles.fieldText)}>
@@ -297,10 +297,10 @@ export function Chat() {
                 Source
               </a>
             </p>
-            <Icon icon={SmileIcon} size={34} style={styles.composerIcon} />
+            <Icon icon={SmileIcon} size={icon} style={styles.composerIcon} />
           </div>
           <a {...stylex.attrs(styles.send)} href="#title" aria-label="Back to the top" onClick={toTop}>
-            <Icon icon={ArrowUp02Icon} size={28} />
+            <Icon icon={ArrowUp02Icon} size={icon} />
           </a>
         </div>
       </footer>
@@ -324,6 +324,8 @@ function toTop(event: MouseEvent) {
 // proportions kept: the avatar sits 5px in, and the emoji 12px from the field's end, level with its inset
 // from the top, so it's concentric with the field's rounded end.
 const bar = 48
+// One size for every icon in the bars, so their 1.5 strokes all render at the same weight.
+const icon = 26
 
 const styles = stylex.create({
   chat: {
@@ -390,9 +392,9 @@ const styles = stylex.create({
   headIcons: {
     display: "flex",
     alignItems: "center",
-    gap: 17,
+    gap: 16,
     height: bar,
-    paddingInlineStart: 15,
+    paddingInlineStart: 14,
     paddingInlineEnd: 12,
     color: color.muted,
   },
@@ -812,7 +814,7 @@ const styles = stylex.create({
       "@media (max-width: 519px)": 14,
     },
     paddingInlineEnd: {
-      default: 7,
+      default: 11,
       "@media (max-width: 519px)": 14,
     },
   },
