@@ -1,169 +1,276 @@
 import * as stylex from "@stylexjs/stylex"
 import type { JSX } from "@solidjs/web"
 import { Button } from "@ui-sdk/solid/button"
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@ui-sdk/solid/segmented-control"
 import { createSignal, For, Show } from "solid-js"
-import { author, vesper } from "./content"
-import { Shot } from "./Shots"
-import { color } from "./tokens.stylex"
+import { author, vesper, type Platform, type Variant, variantName } from "./content"
+import { ArrowUp02Icon, TickDouble02Icon } from "@hugeicons/core-free-icons"
+import { Code } from "./Code"
+import { Icon } from "./Icon"
+import { canScan, InstallLink } from "./InstallLink"
+import { Pair, Shot } from "./Shots"
+import { color, ease } from "./tokens.stylex"
 
-// Telegram's incoming-bubble tail: the bubble's bottom-left corner curls out into a point.
-function Tail() {
+
+type BubbleProps = {
+  from: "them" | "me"
+  time: string
+  tail?: boolean
+  flush?: boolean
+  wide?: boolean
+  onPhoto?: boolean
+  gap?: boolean
+  children: JSX.Element
+  after?: JSX.Element
+}
+
+// Telegram's bubble tail: the last bubble's bottom corner curls out into a point.
+function Tail(props: { me: boolean }) {
   return (
-    <svg {...stylex.attrs(styles.tail)} viewBox="0 0 14 18" aria-hidden="true">
+    <svg {...stylex.attrs(styles.tail, props.me ? styles.tailRight : styles.tailLeft)} viewBox="0 0 14 18" aria-hidden="true">
       <path d="M8 0v9c0 4.5-3 8-8 9h14V0z" fill="currentColor" />
     </svg>
   )
 }
 
-type BubbleProps = { time: string; tail?: boolean; next?: boolean; photo?: JSX.Element; children: JSX.Element }
-
 function Bubble(props: BubbleProps) {
+
+  const me = () => props.from === "me"
+  const tailMe = () => props.tail === true && props.from === "me"
+  const tailThem = () => props.tail === true && props.from === "them"
   return (
     <div
       {...stylex.attrs(
-        styles.bubble,
-        props.tail !== true && styles.grouped,
-        props.next === true && styles.groupedNext,
-        props.tail === true && styles.withTail,
-        props.photo !== undefined && styles.photoBubble,
+        styles.row,
+        me() ? styles.rowMe : styles.rowThem,
+        props.gap && styles.rowGap,
+
       )}
     >
-      <Show when={props.photo}>
-        <div {...stylex.attrs(styles.photo)}>{props.photo}</div>
-      </Show>
-      <div {...stylex.attrs(styles.text, props.photo !== undefined && styles.caption)}>
+      <div
+        {...stylex.attrs(
+          styles.bubble,
+          me() ? styles.me : styles.them,
+          tailMe() && styles.tailMe,
+          tailThem() && styles.tailThem,
+          props.flush && styles.flush,
+          props.wide === true && styles.wideBubble,
+        )}
+      >
+        <Show when={props.tail}>
+          <Tail me={me()} />
+        </Show>
         {props.children}
-        <span {...stylex.attrs(styles.time)}>{props.time}</span>
+        <span
+          {...stylex.attrs(
+            styles.meta,
+            me() && styles.metaMe,
+            props.flush && styles.metaCaption,
+            props.onPhoto === true && styles.metaFlush,
+          )}
+        >
+          {props.time}
+          <Show when={me()}>
+            <Icon icon={TickDouble02Icon} size={15} label="Read" style={styles.ticks} />
+          </Show>
+        </span>
       </div>
-      <Show when={props.tail}>
-        <Tail />
-      </Show>
+      {props.after}
     </div>
   )
 }
 
-const [status, setStatus] = createSignal("")
-
-// Telegram copies inline code when you tap it; so does this.
-function Code(props: { value: string }) {
+function Hex(props: { value: string }) {
   const [copied, setCopied] = createSignal(false)
   let timer: ReturnType<typeof setTimeout> | undefined
   return (
     <Button
-      {...stylex.attrs(styles.code)}
+      {...stylex.attrs(styles.hex)}
       aria-label={`Copy ${props.value}`}
       onClick={async () => {
         clearTimeout(timer)
         try {
           await navigator.clipboard.writeText(props.value)
           setCopied(true)
-          setStatus(`Copied ${props.value}`)
+          timer = setTimeout(() => setCopied(false), 1200)
         } catch {
-          setStatus(`Couldn't copy ${props.value}`)
-        }
-        timer = setTimeout(() => {
           setCopied(false)
-          setStatus("")
-        }, 1200)
+        }
       }}
     >
-      <span translate="no">{props.value}</span>
-      <span {...stylex.attrs(styles.copied, copied() && styles.copiedOn)} aria-hidden="true">
-        Copied
-      </span>
+      <span {...stylex.attrs(styles.chip)} style={{ "background-color": props.value }} />
+      <span translate="no">{copied() ? "copied" : props.value.toLowerCase()}</span>
     </Button>
   )
 }
 
-const palette: { hex: string; role: string }[] = [
-  { hex: "#FFC799", role: "links, buttons, badges" },
-  { hex: "#99FFE4", role: "replies, code, read ticks" },
-  { hex: "#1B2421", role: "your messages" },
-  { hex: "#1C1C1C", role: "their messages" },
-  { hex: "#161616", role: "bars and sidebar" },
-  { hex: "#101010", role: "the chat background" },
+const palette: { key: string; hex: string; token: string }[] = [
+  { key: "chatBackground", hex: "#101010", token: "editor.background" },
+  { key: "background", hex: "#161616", token: "tab.activeBackground" },
+  { key: "bubbleBackgroundTop_outgoing", hex: "#1B2421", token: "diffEditor.insertedLineBackground" },
+  { key: "accent", hex: "#FFC799", token: "button.background" },
+  { key: "greenUI", hex: "#99FFE4", token: "editorGutter.addedBackground" },
+  { key: "grayText", hex: "#A0A0A0", token: "sideBarTitle.foreground" },
+]
+
+const keys: { platform: Platform; variant: Variant; name: string }[] = [
+  { platform: "macos", variant: "clean", name: "macOS" },
+  { platform: "macos", variant: "pattern", name: "macOS" },
+  { platform: "ios", variant: "clean", name: "iOS" },
+  { platform: "ios", variant: "pattern", name: "iOS" },
 ]
 
 export function Chat() {
+  const [variant, setVariant] = createSignal<Variant>("clean")
+
   return (
-    <section {...stylex.attrs(styles.chat)} aria-labelledby="chat">
-      <div {...stylex.attrs(styles.column)}>
-        <header {...stylex.attrs(styles.head)}>
-          <img src="/favicon.svg" width="38" height="38" alt="" {...stylex.attrs(styles.avatar)} />
+    <section {...stylex.attrs(styles.chat)} aria-label="About Vesper for Telegram">
+      <header {...stylex.attrs(styles.head)}>
+        <div {...stylex.attrs(styles.headInner)}>
+          <img src="/favicon.svg" width="40" height="40" alt="" {...stylex.attrs(styles.avatar)} />
           <div {...stylex.attrs(styles.headText)}>
-            <h2 id="chat" {...stylex.attrs(styles.name)}>
-              Vesper for Telegram
-            </h2>
-            <p {...stylex.attrs(styles.sub)}>theme</p>
+            <p {...stylex.attrs(styles.headName)}>Vesper for Telegram</p>
+            <p {...stylex.attrs(styles.headStatus)}>theme for macOS and iOS</p>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <div {...stylex.attrs(styles.thread)}>
-          <p {...stylex.attrs(styles.day)}>Today</p>
+      <div {...stylex.attrs(styles.thread)}>
+        <p {...stylex.attrs(styles.day)}>Today</p>
 
-          <Bubble
-            time="00:38"
-            photo={
-              <div {...stylex.attrs(styles.album)}>
-                <Shot
-                  name="mac-clean-group"
-                  alt="Telegram for macOS in Vesper Clean: the chat list and a group chat."
-                  sizes="(min-width: 760px) 640px, calc(100vw - 32px)"
-                  lazy
-                />
-                <Shot
-                  name="mac-pattern-group"
-                  alt="Telegram for macOS in Vesper Pattern: the same group chat on the doodle wallpaper."
-                  sizes="(min-width: 760px) 640px, calc(100vw - 32px)"
-                  lazy
-                />
-              </div>
-            }
-          >
-            Telegram for macOS. Clean on top, Pattern below.
-          </Bubble>
-
-          <Bubble time="00:39" next>
-            The colours come straight from Vesper:
-            <span {...stylex.attrs(styles.list)}>
-              <For each={palette}>
-                {(line) => (
-                  <span {...stylex.attrs(styles.line)}>
-                    <Code value={line.hex} /> {line.role}
-                  </span>
+        <Bubble
+          from="them"
+          time="00:38"
+          tail
+          flush
+          after={
+            <SegmentedControl
+              {...stylex.attrs(styles.keyboard, styles.keyboardTwo)}
+              aria-label="Variant shown"
+              value={variant()}
+              onValueChange={(next) => next && setVariant(next as Variant)}
+            >
+              <For each={["clean", "pattern"] as Variant[]}>
+                {(v) => (
+                  <SegmentedControlItem {...stylex.attrs(styles.key, styles.toggleKey)} value={v}>
+                    {variantName[v]}
+                  </SegmentedControlItem>
                 )}
               </For>
-            </span>
-          </Bubble>
+            </SegmentedControl>
+          }
+        >
+          <div {...stylex.attrs(styles.photo)}>
+            <Pair
+              variant={variant()}
+              name={(v) => `mac-${v}-group`}
+              alt={(v) => `Telegram for macOS in Vesper ${variantName[v]}: the chat list and a group chat.`}
+              sizes="(min-width: 720px) 600px, calc(100vw - 32px)"
+              lazy
+            />
+          </div>
+          <p {...stylex.attrs(styles.caption)}>
+            Telegram for macOS, in {variantName[variant()]}.
+          </p>
+        </Bubble>
 
-          <Bubble time="00:39" next tail>
-            The original theme, by Rauno Freiberg:{" "}
-            <a {...stylex.attrs(styles.link)} href={vesper}>
-              github.com/raunofreiberg/vesper
-            </a>
-            <a {...stylex.attrs(styles.preview)} href={vesper}>
-              <span {...stylex.attrs(styles.previewSite)}>GitHub</span>
-              <span {...stylex.attrs(styles.previewTitle)}>raunofreiberg/vesper</span>
-              <span {...stylex.attrs(styles.previewText)}>Peppermint and orange flavored dark theme</span>
-            </a>
-          </Bubble>
-        </div>
+        <Bubble from="me" time="00:40" tail gap>
+          Is there one with the doodles?
+        </Bubble>
 
-        <footer {...stylex.attrs(styles.footer)}>
-          Ported by{" "}
-          <a {...stylex.attrs(styles.footLink)} href={author}>
-            Taras Tereschenko
+        <Bubble from="them" time="00:41" gap>
+          Pattern. Same colours, Telegram's doodles.
+        </Bubble>
+        <Bubble from="them" time="00:41" tail flush onPhoto>
+          <div {...stylex.attrs(styles.album)}>
+            <div {...stylex.attrs(styles.albumItem)}>
+              <Shot name="ios-list" alt="Telegram for iOS in Vesper: the chat list." sizes="(min-width: 720px) 240px, 40vw" lazy />
+            </div>
+            <div {...stylex.attrs(styles.albumItem)}>
+              <Shot
+                name="ios-pattern-group"
+                alt="Telegram for iOS in Vesper Pattern: a group chat on the doodle wallpaper."
+                sizes="(min-width: 720px) 240px, 40vw"
+                lazy
+              />
+            </div>
+          </div>
+        </Bubble>
+
+        <Bubble from="me" time="00:42" tail gap>
+          <span {...stylex.attrs(styles.reply)}>
+            <span {...stylex.attrs(styles.replyName)}>Vesper for Telegram</span>
+            <span {...stylex.attrs(styles.replyText)}>Pattern. Same colours, Telegram's doodles.</span>
+          </span>
+          How do I get it?
+        </Bubble>
+
+        <Bubble
+          from="them"
+          time="00:42"
+          tail
+          gap
+          after={
+            <nav {...stylex.attrs(styles.keyboard, styles.keyboardTwo)} aria-label="Install from the chat">
+              <For each={keys}>
+                {(k) => (
+                  <InstallLink
+                    platform={k.platform}
+                    variant={k.variant}
+                    style={[styles.key, styles.linkKey]}
+                    label={`Install ${k.name} ${variantName[k.variant]}`}
+                  >
+                    <span {...stylex.attrs(styles.keyPlatform)}>{k.name}</span>
+                    <span {...stylex.attrs(styles.keyName)}>{variantName[k.variant]}</span>
+                  </InstallLink>
+                )}
+              </For>
+            </nav>
+          }
+        >
+          Open one on the device you use.
+        </Bubble>
+
+        <Bubble from="me" time="00:43" tail gap>
+          Where do the colours come from?
+        </Bubble>
+
+        <Bubble from="them" time="00:43" tail gap wide>
+          Every colour is a Vesper token doing the same job:
+          <Code />
+        </Bubble>
+        <Bubble from="them" time="00:44" tail gap>
+          The original, by Rauno Freiberg:
+          <a {...stylex.attrs(styles.preview)} href={vesper}>
+            <span {...stylex.attrs(styles.previewSite)}>GitHub</span>
+            <span {...stylex.attrs(styles.previewTitle)}>raunofreiberg/vesper</span>
+            <span {...stylex.attrs(styles.previewText)}>Peppermint and orange flavored dark theme</span>
           </a>
-          . Set in{" "}
-          <a {...stylex.attrs(styles.footLink)} href="https://allo.joshpuckett.me">
-            Allo
-          </a>
-          . Not affiliated with Telegram.
-        </footer>
+        </Bubble>
+
       </div>
-      <p role="status" {...stylex.attrs(styles.status)}>
-        {status()}
-      </p>
+
+      <footer {...stylex.attrs(styles.composer)}>
+        <div {...stylex.attrs(styles.composerInner)}>
+          <p {...stylex.attrs(styles.field)}>
+            Ported by{" "}
+            <a {...stylex.attrs(styles.fieldLink)} href={author}>
+              Taras Tereschenko
+            </a>
+            . Set in{" "}
+            <a {...stylex.attrs(styles.fieldLink)} href="https://allo.joshpuckett.me">
+              Allo
+            </a>
+            . Not affiliated with Telegram.
+          </p>
+          <a {...stylex.attrs(styles.send)} href="#title" aria-label="Back to the top">
+            <Icon icon={ArrowUp02Icon} size={20} />
+          </a>
+        </div>
+      </footer>
     </section>
   )
 }
@@ -172,160 +279,348 @@ const narrow = "@media (max-width: 719px)"
 
 const styles = stylex.create({
   chat: {
+    position: "relative",
     backgroundColor: color.canvas,
-  },
-  column: {
-    width: "min(680px, 100% - 32px)",
-    marginInline: "auto",
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: color.selection,
   },
   head: {
+    backgroundColor: color.bar,
+    borderBottomWidth: 1,
+    borderBottomStyle: "solid",
+    borderBottomColor: color.selection,
+    paddingTop: "env(safe-area-inset-top)",
+  },
+  headInner: {
+    width: "min(720px, 100% - 32px)",
+    marginInline: "auto",
     display: "flex",
     alignItems: "center",
     gap: 12,
-    paddingBlock: 14,
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.bar,
+    paddingBlock: 12,
   },
   avatar: {
     borderRadius: "50%",
   },
   headText: {
     display: "grid",
-    lineHeight: 1.25,
+    lineHeight: 1.3,
   },
-  name: {
-    fontSize: 16,
+  headName: {
+    fontSize: 15,
     fontWeight: 600,
     color: color.text,
   },
-  sub: {
+  headStatus: {
     fontSize: 13,
-    color: color.muted,
+    color: color.orange,
   },
   thread: {
+    width: "min(720px, 100% - 32px)",
+    marginInline: "auto",
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    justifyItems: "start",
     rowGap: 4,
-    paddingTop: 20,
-    paddingBottom: 40,
+    paddingTop: 24,
+    paddingBottom: 48,
   },
   day: {
     justifySelf: "center",
-    marginBottom: 8,
+    marginBlock: 10,
     paddingBlock: 3,
     paddingInline: 10,
     borderRadius: 99,
     backgroundColor: color.input,
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: 500,
     color: color.muted,
   },
-  // As in the theme: #1C1C1C, no outline, 18px corners.
+  row: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gap: 4,
+  },
+  rowThem: {
+    justifyItems: "start",
+    transformOrigin: "bottom left",
+  },
+  rowMe: {
+    justifyItems: "end",
+    transformOrigin: "bottom right",
+  },
+  rowGap: {
+    marginTop: 14,
+  },
   bubble: {
     position: "relative",
     minWidth: 0,
     maxWidth: {
-      default: "86%",
-      [narrow]: "92%",
+      default: "82%",
+      [narrow]: "88%",
     },
+    paddingTop: 8,
+    paddingInline: 12,
+    paddingBottom: 7,
     borderRadius: 18,
+    fontSize: 16,
+    lineHeight: 1.42,
+    color: color.text,
+    overflowWrap: "anywhere",
+  },
+  // As in the theme: no outlines, 18px corners, and the tail's corner squared off into the tail.
+  them: {
     backgroundColor: color.input,
     color: color.text,
-    marginInlineStart: 6,
   },
-  // Consecutive messages from one sender join on the left, as in Telegram; the last one has the tail.
-  withTail: {
-    borderStartStartRadius: 6,
+  me: {
+    backgroundColor: color.outgoing,
+  },
+  tailThem: {
     borderEndStartRadius: 0,
   },
-  grouped: {
-    borderEndStartRadius: 6,
-  },
-  groupedNext: {
-    borderStartStartRadius: 6,
-  },
-  photoBubble: {
-    width: {
-      default: "86%",
-      [narrow]: "92%",
-    },
-    overflow: "hidden",
+  tailMe: {
+    borderEndEndRadius: 0,
   },
   tail: {
     position: "absolute",
     bottom: 0,
-    left: -8,
     width: 14,
     height: 18,
+    pointerEvents: "none",
+  },
+  tailLeft: {
+    left: -8,
     color: color.input,
+  },
+  tailRight: {
+    right: -8,
+    transform: "scaleX(-1)",
+    color: color.outgoing,
+  },
+  wideBubble: {
+    width: {
+      default: "100%",
+      [narrow]: "100%",
+    },
+    maxWidth: "100%",
+  },
+  flush: {
+    paddingTop: 3,
+    paddingInline: 3,
+    paddingBottom: 3,
+    width: {
+      default: "82%",
+      [narrow]: "88%",
+    },
+  },
+  meta: {
+    float: "right",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 3,
+    marginTop: 8,
+    marginBottom: -4,
+    marginInlineStart: 10,
+    fontSize: 11,
+    fontVariantNumeric: "tabular-nums",
+    color: color.faint,
+  },
+  metaMe: {
+    color: color.outgoingMuted,
+  },
+  metaCaption: {
+    marginInlineEnd: 9,
+    marginBottom: 3,
+  },
+  // On a photo, the time sits on the image in a dark pill, as Telegram draws it.
+  metaFlush: {
+    position: "absolute",
+    zIndex: 2,
+    insetInlineEnd: 10,
+    bottom: 10,
+    float: "none",
+    margin: 0,
+    paddingBlock: 2,
+    paddingInline: 7,
+    borderRadius: 99,
+    backgroundColor: "rgb(0 0 0 / 0.55)",
+    color: "#ffffff",
+  },
+  ticks: {
+    color: color.mint,
+    marginInlineStart: 1,
   },
   photo: {
     display: "grid",
+    overflow: "hidden",
+    borderRadius: 15,
+  },
+  caption: {
+    paddingTop: 7,
+    paddingInline: 9,
+    paddingBottom: 2,
+  },
+  albumItem: {
+    display: "grid",
+    minWidth: 0,
   },
   album: {
     display: "grid",
-    gap: 2,
+    gridTemplateColumns: "1fr 1fr",
+    gap: 3,
+    overflow: "hidden",
+    borderRadius: 15,
   },
-  text: {
-    paddingTop: 7,
-    paddingInline: 12,
-    paddingBottom: 7,
-    fontSize: 17,
-    lineHeight: 1.35,
-    overflowWrap: "anywhere",
+  keyboard: {
+    display: "grid",
+    gap: 4,
+    width: {
+      default: "82%",
+      [narrow]: "88%",
+    },
   },
-  caption: {
-    paddingTop: 8,
+  keyboardTwo: {
+    gridTemplateColumns: "1fr 1fr",
   },
-  time: {
-    float: "right",
-    marginTop: 7,
-    marginBottom: -3,
-    marginInlineStart: 10,
+  key: {
+    appearance: "none",
+    borderWidth: 0,
+    borderStyle: "none",
+    margin: 0,
+    display: "grid",
+    placeItems: "center",
+    textAlign: "center",
+    paddingBlock: 10,
+    paddingInline: 8,
+    borderRadius: 12,
+    backgroundColor: {
+      default: color.input,
+      ":hover": { default: null, "@media (hover: hover) and (pointer: fine)": color.selection },
+    },
+    color: color.text,
+    fontFamily: "inherit",
+    fontSize: 14,
+    fontWeight: 500,
+    textDecoration: "none",
+    cursor: "pointer",
+    userSelect: "none",
+    transitionProperty: "background-color, color",
+    transitionDuration: "140ms",
+  },
+  toggleKey: {
+    color: {
+      default: color.muted,
+      ":is([data-checked])": color.orange,
+    },
+  },
+  linkKey: {
+    gap: 1,
+    paddingBlock: 9,
+  },
+  keyPlatform: {
     fontSize: 12,
-    fontFeatureSettings: '"tnum", "ss03"',
+    fontWeight: 400,
     color: color.faint,
   },
-  list: {
-    display: "grid",
-    marginTop: 6,
-    rowGap: 2,
+  keyName: {
+    color: {
+      default: color.text,
+      ":is(a:hover > *)": color.orange,
+      ":is([data-open] > *)": color.orange,
+    },
   },
-  line: {
-    display: "block",
+  reply: {
+    display: "grid",
+    marginBottom: 6,
+    paddingBlock: 4,
+    paddingInlineStart: 9,
+    paddingInlineEnd: 10,
+    borderRadius: 6,
+    borderInlineStartWidth: 3,
+    borderInlineStartStyle: "solid",
+    borderInlineStartColor: color.mint,
+    backgroundColor: "#24332f",
+    fontSize: 14,
+    lineHeight: 1.35,
+  },
+  replyName: {
+    color: color.mint,
+    fontWeight: 600,
+    fontSize: 13,
+  },
+  replyText: {
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
+  code: {
+    marginTop: 8,
+    marginBottom: 2,
+    borderRadius: 8,
+    overflow: "hidden",
+    backgroundColor: color.canvas,
+    borderInlineStartWidth: 3,
+    borderInlineStartStyle: "solid",
+    borderInlineStartColor: color.orange,
+  },
+  codeHead: {
+    paddingBlock: 4,
+    paddingInline: 10,
+    fontSize: 12,
+    fontWeight: 500,
+    color: color.orange,
+    backgroundColor: "rgb(255 199 153 / 0.08)",
+  },
+  codeBody: {
+    paddingBlock: 8,
+    paddingInline: 10,
+    overflowX: "auto",
+    fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
+    fontSize: 13,
+    lineHeight: 1.75,
+  },
+  codeLine: {
+    display: "flex",
+    alignItems: "center",
+    whiteSpace: "pre",
+    width: "max-content",
+  },
+  codeKey: {
     color: color.text,
   },
-  // Telegram's inline code in this theme: monospaced, in peppermint.
-  code: {
-    position: "relative",
+  codeOp: {
+    color: color.faint,
+  },
+  codeComment: {
+    color: "#8b8b8b",
+    whiteSpace: "nowrap",
+  },
+  hex: {
     appearance: "none",
     borderWidth: 0,
     borderStyle: "none",
     margin: 0,
     padding: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
     backgroundColor: "transparent",
-    color: color.mint,
-    fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-    fontSize: 15,
+    color: {
+      default: color.orange,
+      ":hover": color.text,
+    },
+    fontFamily: "inherit",
+    fontSize: "inherit",
     cursor: "copy",
+    transitionProperty: "color",
+    transitionDuration: "140ms",
   },
-  copied: {
-    position: "absolute",
-    insetInlineStart: "calc(100% + 8px)",
-    top: 0,
-    fontFamily: '"Allo", system-ui, sans-serif',
-    fontSize: 13,
-    color: color.mint,
-    whiteSpace: "nowrap",
-    opacity: 0,
-    pointerEvents: "none",
-    transitionProperty: "opacity",
-    transitionDuration: "120ms",
-  },
-  copiedOn: {
-    opacity: 1,
+  chip: {
+    width: 10,
+    height: 10,
+    borderRadius: 3,
+    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.12)",
   },
   link: {
     color: color.orange,
@@ -337,20 +632,21 @@ const styles = stylex.create({
   preview: {
     display: "grid",
     marginTop: 6,
-    paddingBlock: 5,
+    marginBottom: 2,
+    paddingBlock: 4,
     paddingInlineStart: 10,
     paddingInlineEnd: 10,
     borderRadius: 6,
     borderInlineStartWidth: 3,
     borderInlineStartStyle: "solid",
     borderInlineStartColor: color.orange,
-    backgroundColor: "rgb(255 199 153 / 0.08)",
+    backgroundColor: "rgb(255 199 153 / 0.06)",
     color: color.text,
     textDecoration: "none",
     lineHeight: 1.35,
   },
   previewSite: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: 600,
     color: color.orange,
   },
@@ -359,20 +655,33 @@ const styles = stylex.create({
     fontWeight: 600,
   },
   previewText: {
-    fontSize: 15,
+    fontSize: 14,
     color: color.muted,
   },
-  footer: {
-    paddingTop: 20,
+  composer: {
+    paddingTop: 8,
     paddingBottom: "calc(40px + env(safe-area-inset-bottom))",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.bar,
-    fontSize: 14,
-    lineHeight: 1.5,
-    color: color.faint,
   },
-  footLink: {
+  composerInner: {
+    width: "min(720px, 100% - 32px)",
+    marginInline: "auto",
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+  },
+  field: {
+    flex: 1,
+    minWidth: 0,
+    paddingBlock: 10,
+    paddingInline: 16,
+    borderRadius: 20,
+    backgroundColor: color.input,
+    boxShadow: `inset 0 0 0 1px ${color.border}`,
+    fontSize: 14,
+    lineHeight: 1.4,
+    color: color.muted,
+  },
+  fieldLink: {
     color: color.muted,
     textDecorationLine: "underline",
     textDecorationColor: color.raised,
@@ -381,12 +690,20 @@ const styles = stylex.create({
       color: color.text,
     },
   },
-  status: {
-    position: "absolute",
-    width: 1,
-    height: 1,
-    overflow: "hidden",
-    clipPath: "inset(50%)",
-    whiteSpace: "nowrap",
+  send: {
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    width: 42,
+    height: 42,
+    borderRadius: "50%",
+    backgroundColor: color.orange,
+    color: color.onAccent,
+    transitionProperty: "scale",
+    transitionDuration: "140ms",
+    scale: {
+      default: 1,
+      ":active": 0.94,
+    },
   },
 })
