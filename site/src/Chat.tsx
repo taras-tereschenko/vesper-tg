@@ -334,11 +334,12 @@ const styles = stylex.create({
   // bright hairline along the top edge that fades down the sides, and almost none at the bottom.
   glass: {
     // Clear, not frosted: a short blur, so what passes underneath stays recognisable. The backdrop is
-    // dimmed, which keeps white text readable even over the peach and mint tiles, and a faint white tint
-    // lifts it back, so over the empty #101010 background the capsule is Telegram's #1C1C1C.
-    backgroundColor: "rgb(255 255 255 / 0.09)",
+    // dimmed to a fifth, so the peach and mint tiles show through as a dark tint (#FFC799 reads #473D35),
+    // and a faint white tint lifts it back, so over the empty #101010 background the capsule is
+    // Telegram's #1C1C1C.
+    backgroundColor: "rgb(255 255 255 / 0.1)",
     backgroundImage: "linear-gradient(rgb(255 255 255 / 0.03), transparent 50%)",
-    backdropFilter: "blur(10px) saturate(150%) brightness(0.35)",
+    backdropFilter: "blur(10px) saturate(150%) brightness(0.2)",
     textShadow: "0 0 10px rgb(0 0 0 / 0.55)",
     boxShadow:
       "inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.05), 0 6px 20px rgb(0 0 0 / 0.25)",
