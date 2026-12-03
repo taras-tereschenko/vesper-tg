@@ -19,6 +19,10 @@
 </p>
 
 <p align="center">
+  <a href="https://vesper.taras.page">vesper.taras.page</a>
+</p>
+
+<p align="center">
   <img src="assets/preview.svg" alt="Vesper for Telegram preview" width="880">
 </p>
 
@@ -58,6 +62,10 @@ A few colours aren't in Vesper. Telegram hardcodes white icons on some fills, an
 ## Editing
 
 Edit only `vesper.palette` and `vesper.tgios-theme`, then run `python3 scripts/sync-pattern.py` to rebuild the Pattern variants.
+
+## Website
+
+The page at [vesper.taras.page](https://vesper.taras.page) lives in [`site/`](./site); see its README.
 
 ## Credits
 

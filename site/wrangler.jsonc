@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vesper-tg",
+  "compatibility_date": "2026-11-20",
+  // Static files only: no Worker script runs, so every request is a free static-asset hit.
+  // `npm run build` writes Vite's output to ./dist.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // The zone is taras.page, in the same Cloudflare account as the taras-page Worker.
+  "routes": [{ "pattern": "vesper.taras.page", "custom_domain": true }]
+}

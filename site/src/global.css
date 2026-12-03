@@ -1,0 +1,55 @@
+/* Base rules sit in the lowest layer, so StyleX, which emits its rules in later layers, always wins. */
+@layer base, ui-sdk;
+
+/* Allo, with roundness fixed at 30 and weight and optical size kept as axes (scripts/allo.sh). */
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/allo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+@font-face {
+  font-family: "Allo Display";
+  src: url("/fonts/allo-display.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  /* The poster's black, so the frame painted before the page renders is the same colour as the page. */
+  background: #000000;
+  color: #ffffff;
+  font-family: "Allo", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  /* Allo's open 4 and straight-tailed 6 and 9 (ss03) and the footed 1 (cv01), for every number on the page. */
+  font-feature-settings: "ss03", "cv01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: #343434 #080808;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body { margin: 0; min-height: 100dvh; }
+
+/* Once the chat reaches the bottom of the screen, the root is the chat's colour, which Safari shows past the
+   end of the page under its toolbar (App.tsx). */
+html[data-chat] { background: #101010; }
+
+::selection { background: #345048; color: #ffffff; }
+
+:focus-visible { outline: 2px solid #99ffe4; outline-offset: 3px; border-radius: 6px; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, p { margin: 0; }
+p { text-wrap: pretty; }
+}
