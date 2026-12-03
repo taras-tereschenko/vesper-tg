@@ -249,10 +249,10 @@ export function Chat() {
 
       <footer {...stylex.attrs(styles.composer)}>
         <div {...stylex.attrs(styles.composerInner)}>
-          <span {...stylex.attrs(styles.glass, styles.round)} aria-hidden="true">
+          <span {...stylex.attrs(styles.glass, styles.unlifted, styles.round)} aria-hidden="true">
             <Icon icon={Attachment01Icon} size={icon} />
           </span>
-          <div {...stylex.attrs(styles.glass, styles.field)}>
+          <div {...stylex.attrs(styles.glass, styles.unlifted, styles.field)}>
             <p {...stylex.attrs(styles.fieldText)}>
               By{" "}
               <a {...stylex.attrs(styles.fieldLink)} href={author}>
@@ -344,6 +344,13 @@ const styles = stylex.create({
     boxShadow:
       "inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.05), 0 6px 20px rgb(0 0 0 / 0.25)",
     borderRadius: 999,
+  },
+  // The message bar's capsules cast no shadow. Safari cuts what a sticky element paints at the bottom of
+  // the viewport, 10px below them, and shows the page without it under its toolbar, so the shadow ended in
+  // a hard line across whatever passed underneath.
+  unlifted: {
+    boxShadow:
+      "inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.05)",
   },
   headChat: {
     display: "flex",
